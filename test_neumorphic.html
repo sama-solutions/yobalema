@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Thème Neumorphique</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-md mx-auto space-y-6">
+            <h1 class="text-3xl font-bold text-center mb-8">Test Thème Neumorphique</h1>
+            
+            <!-- Test des boutons -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold mb-4">Boutons</h2>
+                <div class="space-y-4">
+                    <button class="neu-button w-full">Bouton Normal</button>
+                    <button class="neu-button-primary w-full">Bouton Primary</button>
+                    <button class="neu-button-secondary w-full">Bouton Secondary</button>
+                </div>
+            </div>
+            
+            <!-- Test des inputs -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold mb-4">Inputs</h2>
+                <div class="space-y-4">
+                    <input type="text" class="neu-input w-full" placeholder="Input neumorphique">
+                    <select class="neu-select w-full">
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Test des icônes -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold mb-4">Icônes</h2>
+                <div class="flex space-x-4">
+                    <div class="neu-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z"></path>
+                        </svg>
+                    </div>
+                    <div class="neu-icon-small">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test mode sombre -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold mb-4">Contrôles</h2>
+                <div class="space-y-4">
+                    <button onclick="toggleDarkMode()" class="neu-button w-full">
+                        Basculer Mode Sombre
+                    </button>
+                    <button onclick="toggleNeumorphic()" class="neu-button w-full">
+                        Basculer Neumorphique
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Charger le service de thème
+        try {
+            const { themeService, themeUtils } = await import('./app/src/services/theme.js');
+            window.themeService = themeService;
+            window.themeUtils = themeUtils;
+            console.log('✅ Services de thème chargés');
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+        }
+        
+        function toggleDarkMode() {
+            const body = document.body;
+            const root = document.documentElement;
+            
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                root.classList.remove('dark');
+                root.classList.add('light');
+                
+                // Variables CSS pour mode clair
+                root.style.setProperty('--bg-primary', '#f0f0f3');
+                root.style.setProperty('--bg-secondary', '#ffffff');
+                root.style.setProperty('--text-primary', '#2d3748');
+                root.style.setProperty('--neu-shadow-dark', '#d1d9e6');
+                root.style.setProperty('--neu-shadow-light', '#ffffff');
+                root.style.setProperty('--neu-outset', '3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff');
+                root.style.setProperty('--neu-inset-dark', 'inset 2px 2px 5px #d1d9e6');
+                root.style.setProperty('--neu-inset-light', 'inset -2px -2px 5px #ffffff');
+            } else {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                root.classList.remove('light');
+                root.classList.add('dark');
+                
+                // Variables CSS pour mode sombre
+                root.style.setProperty('--bg-primary', '#1a1a1a');
+                root.style.setProperty('--bg-secondary', '#2d2d2d');
+                root.style.setProperty('--text-primary', '#ffffff');
+                root.style.setProperty('--neu-shadow-dark', '#0d0d0d');
+                root.style.setProperty('--neu-shadow-light', '#404040');
+                root.style.setProperty('--neu-outset', '3px 3px 6px #0d0d0d, -3px -3px 6px #404040');
+                root.style.setProperty('--neu-inset-dark', 'inset 2px 2px 5px #0d0d0d');
+                root.style.setProperty('--neu-inset-light', 'inset -2px -2px 5px #404040');
+            }
+        }
+        
+        function toggleNeumorphic() {
+            const body = document.body;
+            
+            if (body.classList.contains('neumorphic')) {
+                body.classList.remove('neumorphic');
+                body.classList.add('flat');
+            } else {
+                body.classList.remove('flat');
+                body.classList.add('neumorphic');
+            }
+        }
+        
+        // Initialiser les variables CSS
+        toggleDarkMode();
+        toggleDarkMode();
+    </script>
+    
+    <script src="/debug_theme.js"></script>
+</body>
+</html>

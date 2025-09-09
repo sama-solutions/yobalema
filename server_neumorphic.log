@@ -15,3 +15,10 @@
 127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/tracking.js HTTP/1.1" 200 -
 127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/services/realtime-location.js HTTP/1.1" 200 -
 127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:27:13] "GET /app/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:28:29] "HEAD /app/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:29:00] "HEAD /test_neumorphic.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:29:05] "GET /test_neumorphic.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:29:05] "GET /app/src/styles/neumorphic.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:29:09] code 404, message File not found
+127.0.0.1 - - [09/Sep/2025 15:29:09] "GET /favicon.ico HTTP/1.1" 404 -

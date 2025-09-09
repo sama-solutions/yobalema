@@ -297,15 +297,19 @@ function initializeThemeSelector(container) {
 
 function updateThemeSelector(container) {
   // Recharger le contenu du sélecteur
-  const isCompact = container.querySelector('.theme-selector').children.length === 1;
+  const themeSelector = container.querySelector('.theme-selector');
+  if (!themeSelector) return;
+  
+  const isCompact = themeSelector.children.length === 1;
   const showNeumorphic = container.querySelector('#neumorphic-toggle') !== null;
   
+  // Vider et recréer le contenu
+  themeSelector.innerHTML = '';
+  
   if (isCompact) {
-    const cardContainer = container.querySelector('.theme-selector > div');
-    renderCompactSelector(cardContainer, showNeumorphic);
+    renderCompactSelector(themeSelector, showNeumorphic);
   } else {
-    const cardContainer = container.querySelector('.theme-selector > div');
-    renderFullSelector(cardContainer, showNeumorphic);
+    renderFullSelector(themeSelector, showNeumorphic);
   }
   
   // Réinitialiser les événements
