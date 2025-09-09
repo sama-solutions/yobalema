@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FF7A00" />
+    <title>Yobaléma PWA</title>
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="icon" href="/app/public/icons/icon-192.png" />
+    <!-- Tailwind CSS via CDN (DÉVELOPPEMENT SEULEMENT - À remplacer en production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Config Tailwind: couleurs principales du tdr
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Leaflet (carte interactive) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-900">
+    <div id="app">
+      <div class="min-h-screen flex items-center justify-center">
+        <div class="text-center">
+          <h1 class="text-3xl font-bold text-primary mb-4">Yobaléma</h1>
+          <p class="text-gray-600">Chargement en cours...</p>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module">
+      console.log('Starting Yobaléma PWA...');
+      
+      // Import avec gestion d'erreur
+      try {
+        const { mountSearch } = await import('./src/pages/search.js');
+        const { mountSearchResults } = await import('./src/pages/search-results.js');
+        const { mountTripDetails } = await import('./src/pages/trip-details.js');
+        const { mountConfirm } = await import('./src/pages/confirm.js');
+        
+        console.log('All modules loaded successfully');
+        
+        const routes = {
+          '#/search': mountSearch,
+          '#/results': mountSearchResults,
+          '#/confirm': mountConfirm,
+        };
+
+        function parseRoute(hash) {
+          // Supporte routes dynamiques: #/trip/:id
+          if (hash.startsWith('#/trip/')) {
+            const id = decodeURIComponent(hash.split('#/trip/')[1] || '');
+            return { name: 'trip', params: { id } };
+          }
+          return { name: hash || '#/search', params: {} };
+        }
+
+        function render() {
+          const outlet = document.getElementById('app');
+          outlet.innerHTML = '';
+          const hash = window.location.hash || '#/search';
+          const r = parseRoute(hash);
+          
+          try {
+            if (r.name === 'trip') {
+              mountTripDetails(outlet, r.params);
+            } else {
+              const page = routes[r.name] || routes['#/search'];
+              page(outlet);
+            }
+          } catch (err) {
+            console.error('Error rendering page:', err);
+            outlet.innerHTML = `
+              <div class="min-h-screen flex items-center justify-center">
+                <div class="text-center text-red-600">
+                  <h1 class="text-2xl font-bold mb-4">Erreur de chargement</h1>
+                  <p>${err.message}</p>
+                  <button onclick="location.reload()" class="mt-4 bg-primary text-white px-4 py-2 rounded">
+                    Recharger
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        window.addEventListener('hashchange', render);
+        
+        // Initial render
+        render();
+        
+        // PWA registration
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/app/src/sw.js').catch(console.warn);
+        }
+        
+        console.log('Yobaléma PWA initialized successfully');
+        
+      } catch (err) {
+        console.error('Failed to load modules:', err);
+        document.getElementById('app').innerHTML = `
+          <div class="min-h-screen flex items-center justify-center">
+            <div class="text-center">
+              <h1 class="text-3xl font-bold text-red-600 mb-4">Erreur de chargement</h1>
+              <p class="text-gray-600 mb-4">Impossible de charger l'application</p>
+              <p class="text-sm text-gray-500">${err.message}</p>
+              <button onclick="location.reload()" class="mt-4 bg-primary text-white px-4 py-2 rounded">
+                Recharger
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>
