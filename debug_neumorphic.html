@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Neumorphique - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .debug-section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .test-element {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        button {
+            background: linear-gradient(45deg, #FF7A00, #e66900);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .code-block {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="neu-container">
+    <div class="container">
+        <h1>🔍 Debug du Design Neumorphique</h1>
+        <p>Cette page diagnostique pourquoi le design neumorphique a disparu.</p>
+        
+        <div class="debug-section">
+            <h3>📊 État Actuel</h3>
+            <div id="current-state" class="code-block">Chargement...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🎛️ Actions de Test</h3>
+            <button onclick="checkThemeService()">Vérifier Service de Thème</button>
+            <button onclick="checkCSSClasses()">Vérifier Classes CSS</button>
+            <button onclick="forceNeumorphic()">Forcer Neumorphique</button>
+            <button onclick="testElements()">Tester Éléments</button>
+            <button onclick="fixClasses()">Corriger Classes</button>
+            <button onclick="reloadCSS()">Recharger CSS</button>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🧪 Éléments de Test</h3>
+            <div id="test-elements">
+                <div class="test-element">
+                    <h4>Test Carte Neumorphique</h4>
+                    <div class="neu-card" style="padding: 20px; margin: 10px 0;">
+                        <p>Cette carte devrait avoir un effet neumorphique</p>
+                        <button class="neu-button">Bouton Neumorphique</button>
+                    </div>
+                </div>
+                
+                <div class="test-element">
+                    <h4>Test Input Neumorphique</h4>
+                    <input class="neu-input" placeholder="Input neumorphique" style="width: 100%; padding: 10px; margin: 10px 0;">
+                </div>
+                
+                <div class="test-element">
+                    <h4>Test Icône Neumorphique</h4>
+                    <div class="neu-icon" style="width: 50px; height: 50px; margin: 10px;">
+                        <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>📋 Informations CSS</h3>
+            <div id="css-info" class="code-block">Chargement...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🔧 Logs de Debug</h3>
+            <div id="debug-logs" class="code-block">Initialisation...\n</div>
+        </div>
+    </div>
+
+    <script type="module">
+        let themeService;
+        
+        function log(message) {
+            const logsEl = document.getElementById('debug-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logsEl.textContent += `[${timestamp}] ${message}\n`;
+            logsEl.scrollTop = logsEl.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateCurrentState() {
+            const stateEl = document.getElementById('current-state');
+            const htmlClasses = document.documentElement.className;
+            const bodyClasses = document.body.className;
+            
+            let state = `HTML Classes: ${htmlClasses || 'aucune'}\n`;
+            state += `Body Classes: ${bodyClasses || 'aucune'}\n`;
+            state += `Largeur écran: ${window.innerWidth}px\n`;
+            
+            if (themeService) {
+                const themeState = themeService.getState();
+                state += `\nService de thème:\n`;
+                state += `  - Thème: ${themeState.theme}\n`;
+                state += `  - Thème effectif: ${themeState.effectiveTheme}\n`;
+                state += `  - Neumorphique: ${themeState.isNeumorphic}\n`;
+                state += `  - Thème système: ${themeState.systemTheme}\n`;
+            } else {
+                state += `\nService de thème: Non chargé\n`;
+            }
+            
+            stateEl.textContent = state;
+        }
+        
+        function updateCSSInfo() {
+            const cssEl = document.getElementById('css-info');
+            const root = document.documentElement;
+            
+            let info = `Variables CSS importantes:\n`;
+            info += `  --bg-primary: ${getComputedStyle(root).getPropertyValue('--bg-primary')}\n`;
+            info += `  --bg-secondary: ${getComputedStyle(root).getPropertyValue('--bg-secondary')}\n`;
+            info += `  --neu-shadow-dark: ${getComputedStyle(root).getPropertyValue('--neu-shadow-dark')}\n`;
+            info += `  --neu-shadow-light: ${getComputedStyle(root).getPropertyValue('--neu-shadow-light')}\n`;
+            info += `  --neu-outset: ${getComputedStyle(root).getPropertyValue('--neu-outset')}\n`;
+            
+            info += `\nCSS chargés:\n`;
+            const links = document.querySelectorAll('link[rel="stylesheet"]');
+            links.forEach(link => {
+                info += `  - ${link.href}\n`;
+            });
+            
+            cssEl.textContent = info;
+        }
+        
+        async function initialize() {
+            try {
+                log('🚀 Initialisation du debug...');
+                
+                // Charger le service de thème
+                const themeModule = await import('./app/src/services/theme.js');
+                themeService = themeModule.themeService;
+                log('✅ Service de thème chargé');
+                
+                // S'abonner aux changements
+                themeService.subscribe((state) => {
+                    log(`🎨 Changement de thème: ${state.effectiveTheme}, Neumorphique: ${state.isNeumorphic}`);
+                    updateCurrentState();
+                    updateCSSInfo();
+                });
+                
+                updateCurrentState();
+                updateCSSInfo();
+                log('✅ Initialisation terminée');
+                
+            } catch (error) {
+                log(`❌ Erreur d'initialisation: ${error.message}`);
+            }
+        }
+        
+        // Fonctions de test
+        window.checkThemeService = function() {
+            if (!themeService) {
+                log('❌ Service de thème non disponible');
+                return;
+            }
+            
+            const state = themeService.getState();
+            log(`📊 État du service: Thème=${state.effectiveTheme}, Neumorphique=${state.isNeumorphic}`);
+            updateCurrentState();
+        };
+        
+        window.checkCSSClasses = function() {
+            const html = document.documentElement;
+            const body = document.body;
+            
+            log(`🔍 Classes HTML: ${html.className || 'aucune'}`);
+            log(`🔍 Classes Body: ${body.className || 'aucune'}`);
+            
+            // Vérifier si les classes neumorphiques sont présentes
+            const hasNeumorphicOnHtml = html.classList.contains('neumorphic');
+            const hasNeumorphicOnBody = body.classList.contains('neumorphic');
+            
+            log(`📋 Neumorphique sur HTML: ${hasNeumorphicOnHtml}`);
+            log(`📋 Neumorphique sur Body: ${hasNeumorphicOnBody}`);
+            
+            updateCurrentState();
+        };
+        
+        window.forceNeumorphic = function() {
+            if (!themeService) {
+                log('❌ Service de thème non disponible');
+                return;
+            }
+            
+            log('🔧 Forçage du mode neumorphique...');
+            themeService.setNeumorphic(true);
+            
+            // Appliquer aussi sur le body
+            document.body.classList.add('neumorphic');
+            document.body.classList.remove('flat');
+            
+            log('✅ Mode neumorphique forcé');
+            updateCurrentState();
+        };
+        
+        window.testElements = function() {
+            log('🧪 Test des éléments neumorphiques...');
+            
+            const elements = document.querySelectorAll('.neu-card, .neu-button, .neu-input, .neu-icon');
+            log(`📊 ${elements.length} éléments neumorphiques trouvés`);
+            
+            elements.forEach((el, index) => {
+                const styles = getComputedStyle(el);
+                const boxShadow = styles.boxShadow;
+                const background = styles.backgroundColor;
+                
+                log(`  ${index + 1}. ${el.className}:`);
+                log(`     Box-shadow: ${boxShadow}`);
+                log(`     Background: ${background}`);
+            });
+        };
+        
+        window.fixClasses = function() {
+            log('🔧 Correction des classes...');
+            
+            const html = document.documentElement;
+            const body = document.body;
+            
+            // Copier les classes de HTML vers Body
+            if (html.classList.contains('neumorphic')) {
+                body.classList.add('neumorphic');
+                body.classList.remove('flat');
+                log('✅ Classe neumorphic ajoutée au body');
+            }
+            
+            if (html.classList.contains('light')) {
+                body.classList.add('light');
+                body.classList.remove('dark');
+                log('✅ Classe light ajoutée au body');
+            } else if (html.classList.contains('dark')) {
+                body.classList.add('dark');
+                body.classList.remove('light');
+                log('✅ Classe dark ajoutée au body');
+            }
+            
+            updateCurrentState();
+        };
+        
+        window.reloadCSS = function() {
+            log('🔄 Rechargement des CSS...');
+            
+            const links = document.querySelectorAll('link[rel=\"stylesheet\"]');
+            links.forEach(link => {
+                const href = link.href;
+                const newLink = document.createElement('link');
+                newLink.rel = 'stylesheet';
+                newLink.href = href + '?v=' + Date.now();
+                
+                newLink.onload = () => {
+                    link.remove();
+                    log(`✅ CSS rechargé: ${href}`);
+                };
+                
+                document.head.appendChild(newLink);
+            });
+            
+            setTimeout(() => {
+                updateCSSInfo();
+            }, 1000);
+        };
+        
+        // Mise à jour périodique
+        setInterval(() => {
+            updateCurrentState();
+            updateCSSInfo();
+        }, 5000);
+        
+        // Initialisation
+        initialize();
+    </script>
+</body>
+</html>

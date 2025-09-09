@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Neumorphique Corrigé - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+</head>
+<body class="neu-container font-sans transition-colors duration-300">
+    <div class="min-h-screen p-6">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold neu-text-primary mb-8 text-center">
+                🎨 Test du Design Neumorphique
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Carte 1 -->
+                <div class="neu-card">
+                    <h3 class="text-xl font-semibold neu-text-primary mb-4">Carte Neumorphique</h3>
+                    <p class="neu-text-secondary mb-4">Cette carte utilise le design neumorphique avec des ombres douces.</p>
+                    <button class="neu-button w-full py-2 neu-text-primary">
+                        Bouton Neumorphique
+                    </button>
+                </div>
+                
+                <!-- Carte 2 -->
+                <div class="neu-card">
+                    <h3 class="text-xl font-semibold neu-text-primary mb-4">Formulaire</h3>
+                    <div class="space-y-4">
+                        <input class="neu-input w-full py-3 px-4 neu-text-primary" placeholder="Nom complet" />
+                        <input class="neu-input w-full py-3 px-4 neu-text-primary" placeholder="Email" type="email" />
+                        <button class="neu-button-primary w-full py-3 text-white font-semibold">
+                            Envoyer
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Carte 3 -->
+                <div class="neu-card">
+                    <h3 class="text-xl font-semibold neu-text-primary mb-4">Icônes</h3>
+                    <div class="flex space-x-4 justify-center">
+                        <div class="neu-icon">
+                            <svg class="w-6 h-6 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="neu-icon">
+                            <svg class="w-6 h-6 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="neu-icon">
+                            <svg class="w-6 h-6 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section de navigation -->
+            <div class="neu-card mb-8">
+                <h3 class="text-xl font-semibold neu-text-primary mb-4">Navigation Neumorphique</h3>
+                <div class="neu-nav">
+                    <button class="neu-nav-item active">Accueil</button>
+                    <button class="neu-nav-item">Trajets</button>
+                    <button class="neu-nav-item">Messages</button>
+                    <button class="neu-nav-item">Profil</button>
+                </div>
+            </div>
+            
+            <!-- Section de contrôles -->
+            <div class="neu-card mb-8">
+                <h3 class="text-xl font-semibold neu-text-primary mb-4">Contrôles de Test</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="toggleTheme()" class="neu-button py-3 neu-text-primary">
+                        🌙 Basculer Thème
+                    </button>
+                    <button onclick="toggleNeumorphic()" class="neu-button py-3 neu-text-primary">
+                        ✨ Toggle Neumorphique
+                    </button>
+                    <button onclick="addThemeSelector()" class="neu-button py-3 neu-text-primary">
+                        🎛️ Sélecteur Thème
+                    </button>
+                    <button onclick="showInfo()" class="neu-button py-3 neu-text-primary">
+                        ℹ️ Infos Debug
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Section d'informations -->
+            <div class="neu-card">
+                <h3 class="text-xl font-semibold neu-text-primary mb-4">État du Thème</h3>
+                <div id="theme-info" class="neu-inset p-4 rounded-lg">
+                    <div class="text-sm neu-text-secondary">Chargement...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        let themeService, addThemeSelectorToPage;
+        
+        function updateThemeInfo() {
+            const infoEl = document.getElementById('theme-info');
+            
+            if (themeService) {
+                const state = themeService.getState();
+                const htmlClasses = document.documentElement.className;
+                const bodyClasses = document.body.className;
+                
+                infoEl.innerHTML = `
+                    <div class="space-y-2 text-sm">
+                        <div><strong>Thème actuel:</strong> ${state.theme}</div>
+                        <div><strong>Thème effectif:</strong> ${state.effectiveTheme}</div>
+                        <div><strong>Neumorphique:</strong> ${state.isNeumorphic ? '✅ Activé' : '❌ Désactivé'}</div>
+                        <div><strong>Classes HTML:</strong> ${htmlClasses || 'aucune'}</div>
+                        <div><strong>Classes Body:</strong> ${bodyClasses || 'aucune'}</div>
+                        <div><strong>Largeur écran:</strong> ${window.innerWidth}px</div>
+                    </div>
+                `;
+            } else {
+                infoEl.innerHTML = '<div class="text-red-500">Service de thème non chargé</div>';
+            }
+        }
+        
+        async function initialize() {
+            try {
+                console.log('🚀 Initialisation...');
+                
+                // Charger le service de thème
+                const themeModule = await import('./app/src/services/theme.js');
+                themeService = themeModule.themeService;
+                console.log('✅ Service de thème chargé');
+                
+                // Charger le sélecteur de thème
+                const selectorModule = await import('./app/src/components/theme-selector.js');
+                addThemeSelectorToPage = selectorModule.addThemeSelectorToPage;
+                console.log('✅ Sélecteur de thème chargé');
+                
+                // S'abonner aux changements
+                themeService.subscribe(() => {
+                    updateThemeInfo();
+                });
+                
+                updateThemeInfo();
+                console.log('✅ Initialisation terminée');
+                
+            } catch (error) {
+                console.error('❌ Erreur d\\'initialisation:', error);
+                document.getElementById('theme-info').innerHTML = `
+                    <div class="text-red-500">Erreur: ${error.message}</div>
+                `;
+            }
+        }
+        
+        // Fonctions globales
+        window.toggleTheme = function() {
+            if (themeService) {
+                themeService.toggleTheme();
+                console.log('🌙 Thème basculé');
+            }
+        };
+        
+        window.toggleNeumorphic = function() {
+            if (themeService) {
+                themeService.toggleNeumorphic();
+                console.log('✨ Neumorphique basculé');
+            }
+        };
+        
+        window.addThemeSelector = function() {
+            if (addThemeSelectorToPage) {
+                // Supprimer les sélecteurs existants
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                
+                // Ajouter un nouveau sélecteur
+                addThemeSelectorToPage({ compact: false, position: 'top-right' });
+                console.log('🎛️ Sélecteur de thème ajouté');
+            }
+        };
+        
+        window.showInfo = function() {
+            const state = themeService ? themeService.getState() : null;
+            const info = `
+État du thème:
+- Thème: ${state?.theme || 'N/A'}
+- Effectif: ${state?.effectiveTheme || 'N/A'}
+- Neumorphique: ${state?.isNeumorphic || 'N/A'}
+
+Classes DOM:
+- HTML: ${document.documentElement.className || 'aucune'}
+- Body: ${document.body.className || 'aucune'}
+
+Variables CSS:
+- --bg-primary: ${getComputedStyle(document.documentElement).getPropertyValue('--bg-primary')}
+- --neu-outset: ${getComputedStyle(document.documentElement).getPropertyValue('--neu-outset')}
+            `;
+            alert(info);
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateThemeInfo, 3000);
+        
+        // Initialisation
+        initialize();
+    </script>
+</body>
+</html>

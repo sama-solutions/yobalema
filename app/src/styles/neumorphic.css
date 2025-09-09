@@ -32,27 +32,19 @@
 }
 
 /* Classes de base neumorphiques */
-.neu-default {
+.neu-default,
+.neumorphic .neu-default,
+html.neumorphic .neu-default,
+body.neumorphic .neu-default {
   background: var(--bg-secondary);
   box-shadow: var(--neu-outset);
   border: none;
 }
 
-.neumorphic .neu-default {
-  background: var(--bg-secondary);
-  box-shadow: var(--neu-outset);
-  border: none;
-}
-
-.neu-card {
-  background: var(--bg-secondary);
-  box-shadow: var(--neu-outset);
-  border: none;
-  border-radius: 16px;
-  padding: 1.5rem;
-}
-
-.neumorphic .neu-card {
+.neu-card,
+.neumorphic .neu-card,
+html.neumorphic .neu-card,
+body.neumorphic .neu-card {
   background: var(--bg-secondary);
   box-shadow: var(--neu-outset);
   border: none;
@@ -60,7 +52,10 @@
   padding: 1.5rem;
 }
 
-.neu-button {
+.neu-button,
+.neumorphic .neu-button,
+html.neumorphic .neu-button,
+body.neumorphic .neu-button {
   background: var(--bg-secondary);
   box-shadow: var(--neu-outset);
   border: none;
@@ -70,34 +65,22 @@
   transition: all 0.2s ease;
 }
 
-.neu-button:hover {
+.neu-button:hover,
+.neumorphic .neu-button:hover,
+html.neumorphic .neu-button:hover,
+body.neumorphic .neu-button:hover {
   box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
   transform: translateY(-1px);
 }
 
 .neu-button-pressed,
-.neu-button:active {
-  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
-  transform: translateY(0);
-}
-
-.neumorphic .neu-button {
-  background: var(--bg-secondary);
-  box-shadow: var(--neu-outset);
-  border: none;
-  border-radius: 12px;
-  padding: 0.75rem 1.5rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.neumorphic .neu-button:hover {
-  box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
-  transform: translateY(-1px);
-}
-
+.neu-button:active,
 .neumorphic .neu-button-pressed,
-.neumorphic .neu-button:active {
+.neumorphic .neu-button:active,
+html.neumorphic .neu-button-pressed,
+html.neumorphic .neu-button:active,
+body.neumorphic .neu-button-pressed,
+body.neumorphic .neu-button:active {
   box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
   transform: translateY(0);
 }

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr" class="light neumorphic">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Force Neumorphique - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+    <style>
+        /* Force les variables CSS neumorphiques */
+        :root {
+            --bg-primary: #f0f0f3;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fafafa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-tertiary: #718096;
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --highlight-color: rgba(255, 255, 255, 0.8);
+            --neu-shadow-dark: #d1d9e6;
+            --neu-shadow-light: #ffffff;
+            --neu-inset-dark: inset 2px 2px 5px #d1d9e6;
+            --neu-inset-light: inset -2px -2px 5px #ffffff;
+            --neu-outset: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+            --color-primary: #FF7A00;
+            --color-secondary: #005B7F;
+        }
+        
+        /* Force l'application des styles neumorphiques */
+        .force-neu-card {
+            background: var(--bg-secondary);
+            box-shadow: var(--neu-outset);
+            border: none;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .force-neu-button {
+            background: var(--bg-secondary);
+            box-shadow: var(--neu-outset);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-primary);
+        }
+        
+        .force-neu-button:hover {
+            box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
+            transform: translateY(-1px);
+        }
+        
+        .force-neu-input {
+            background: var(--bg-secondary);
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s ease;
+            color: var(--text-primary);
+            width: 100%;
+        }
+        
+        .force-neu-icon {
+            background: var(--bg-secondary);
+            box-shadow: var(--neu-outset);
+            border-radius: 50%;
+            padding: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="light neumorphic neu-container font-sans transition-colors duration-300" style="background: var(--bg-primary); min-height: 100vh;">
+    <div class="min-h-screen p-6">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold mb-8 text-center" style="color: var(--text-primary);">
+                🎨 Test Neumorphique Forcé
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Test avec classes CSS normales -->
+                <div class="neu-card">
+                    <h3 class="text-xl font-semibold neu-text-primary mb-4">Classes CSS Normales</h3>
+                    <p class="neu-text-secondary mb-4">Cette carte utilise les classes neu-card standard.</p>
+                    <button class="neu-button w-full py-2 neu-text-primary">
+                        Bouton neu-button
+                    </button>
+                    <input class="neu-input w-full py-2 px-3 mt-3" placeholder="Input neu-input" />
+                </div>
+                
+                <!-- Test avec classes forcées -->
+                <div class="force-neu-card">
+                    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">Classes Forcées</h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">Cette carte utilise les classes force-neu-card.</p>
+                    <button class="force-neu-button w-full py-2">
+                        Bouton force-neu-button
+                    </button>
+                    <input class="force-neu-input py-2 px-3 mt-3" placeholder="Input force-neu-input" />
+                </div>
+            </div>
+            
+            <!-- Section de comparaison -->
+            <div class="force-neu-card">
+                <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">Comparaison des Styles</h3>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="text-center">
+                        <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Icônes Normales</h4>
+                        <div class="neu-icon mx-auto">
+                            <svg class="w-6 h-6" style="color: var(--text-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Icônes Forcées</h4>
+                        <div class="force-neu-icon mx-auto">
+                            <svg class="w-6 h-6" style="color: var(--text-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="font-semibold mb-2" style="color: var(--text-primary);">Inline Styles</h4>
+                        <div style="
+                            background: var(--bg-secondary);
+                            box-shadow: var(--neu-outset);
+                            border-radius: 50%;
+                            padding: 0.75rem;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                        ">
+                            <svg class="w-6 h-6" style="color: var(--text-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="loadThemeService()" class="force-neu-button py-3">
+                        🔄 Charger Service Thème
+                    </button>
+                    <button onclick="showDebugInfo()" class="force-neu-button py-3">
+                        ℹ️ Infos Debug
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Section d'informations -->
+            <div class="force-neu-card mt-6">
+                <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">Informations de Debug</h3>
+                <div id="debug-info" style="
+                    background: var(--bg-secondary);
+                    box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+                    border-radius: 12px;
+                    padding: 1rem;
+                    font-family: monospace;
+                    font-size: 12px;
+                    color: var(--text-secondary);
+                    white-space: pre-wrap;
+                ">Cliquez sur "Infos Debug" pour voir les détails...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        let themeService;
+        
+        function updateDebugInfo() {
+            const debugEl = document.getElementById('debug-info');
+            const htmlClasses = document.documentElement.className;
+            const bodyClasses = document.body.className;
+            const computedStyles = getComputedStyle(document.documentElement);
+            
+            let info = `Classes DOM:
+HTML: ${htmlClasses || 'aucune'}
+Body: ${bodyClasses || 'aucune'}
+
+Variables CSS:
+--bg-primary: ${computedStyles.getPropertyValue('--bg-primary')}
+--bg-secondary: ${computedStyles.getPropertyValue('--bg-secondary')}
+--neu-shadow-dark: ${computedStyles.getPropertyValue('--neu-shadow-dark')}
+--neu-shadow-light: ${computedStyles.getPropertyValue('--neu-shadow-light')}
+--neu-outset: ${computedStyles.getPropertyValue('--neu-outset')}
+
+Écran:
+Largeur: ${window.innerWidth}px
+Hauteur: ${window.innerHeight}px
+`;
+            
+            if (themeService) {
+                const state = themeService.getState();
+                info += `
+Service de thème:
+Thème: ${state.theme}
+Effectif: ${state.effectiveTheme}
+Neumorphique: ${state.isNeumorphic}
+Système: ${state.systemTheme}
+`;
+            } else {
+                info += `
+Service de thème: Non chargé
+`;
+            }
+            
+            debugEl.textContent = info;
+        }
+        
+        window.loadThemeService = async function() {
+            try {
+                console.log('🔄 Chargement du service de thème...');
+                const themeModule = await import('./app/src/services/theme.js');
+                themeService = themeModule.themeService;
+                
+                // S'abonner aux changements
+                themeService.subscribe(() => {
+                    updateDebugInfo();
+                });
+                
+                console.log('✅ Service de thème chargé');
+                updateDebugInfo();
+                
+                // Forcer l'application du thème
+                themeService.applyTheme();
+                
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                document.getElementById('debug-info').textContent = `Erreur: ${error.message}`;
+            }
+        };
+        
+        window.showDebugInfo = function() {
+            updateDebugInfo();
+        };
+        
+        // Initialisation automatique
+        setTimeout(() => {
+            loadThemeService();
+        }, 1000);
+        
+        // Mise à jour périodique
+        setInterval(updateDebugInfo, 3000);
+        
+        // Première mise à jour
+        updateDebugInfo();
+    </script>
+</body>
+</html>
