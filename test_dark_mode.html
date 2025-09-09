@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mode Sombre - Page Résultats</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-md mx-auto space-y-6">
+            <!-- En-tête avec contrôles -->
+            <div class="neu-header p-6 rounded-xl">
+                <h1 class="text-2xl font-bold neu-text-primary mb-4">Test Mode Sombre - Résultats</h1>
+                <div class="flex space-x-4">
+                    <button onclick="setLightMode()" class="neu-button-primary px-4 py-2">
+                        ☀️ Mode Clair
+                    </button>
+                    <button onclick="setDarkMode()" class="neu-button-secondary px-4 py-2">
+                        🌙 Mode Sombre
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Simulation de la page de résultats -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Statistiques</h2>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm neu-text-secondary">Trajets trouvés</p>
+                        <p class="text-2xl font-bold neu-text-primary-brand">3</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm neu-text-secondary">Prix moyen</p>
+                        <p class="text-lg font-semibold neu-text-primary">2 750 F CFA</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation avec filtres -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Filtres</h2>
+                <div class="neu-nav">
+                    <button class="neu-nav-item active">Tous</button>
+                    <button class="neu-nav-item">Matin</button>
+                    <button class="neu-nav-item">Après-midi</button>
+                    <button class="neu-nav-item">Moins cher</button>
+                </div>
+            </div>
+            
+            <!-- Carte de trajet -->
+            <div class="neu-trip-card">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="neu-raised w-12 h-12 rounded-full p-1">
+                            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Moussa Diop" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-semibold neu-text-primary">Moussa Diop</h3>
+                            <div class="flex items-center space-x-1">
+                                <div class="flex text-yellow-400">★★★★★</div>
+                                <span class="text-sm neu-text-secondary">(4.9)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold neu-text-primary-brand">2 500 F</p>
+                        <p class="text-sm neu-text-secondary">par personne</p>
+                    </div>
+                </div>
+                
+                <!-- Route avec ligne -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-center">
+                            <p class="text-lg font-semibold neu-text-primary">08:30</p>
+                            <p class="text-sm neu-text-secondary">Dakar</p>
+                        </div>
+                        <div class="flex-1 flex items-center">
+                            <div class="w-2 h-2 bg-primary rounded-full"></div>
+                            <div class="flex-1 h-0.5 mx-2 route-line"></div>
+                            <div class="text-sm neu-text-tertiary">1h 15min</div>
+                            <div class="flex-1 h-0.5 mx-2 route-line"></div>
+                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-lg font-semibold neu-text-primary">09:45</p>
+                            <p class="text-sm neu-text-secondary">Thiès</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations et badges -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 919.288 0M15 7a3 3 0 11-6 0 3 3 0 616 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span class="text-sm neu-text-secondary">2 places</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 neu-text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-sm neu-text-success">Vérifié</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="amenity-badge">WiFi</span>
+                        <span class="amenity-badge">Clim</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des couleurs -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Test des Couleurs</h2>
+                <div class="space-y-2">
+                    <div class="p-2 rounded">
+                        <span class="neu-text-primary">Texte principal</span> - 
+                        <span class="neu-text-secondary">Texte secondaire</span> - 
+                        <span class="neu-text-tertiary">Texte tertiaire</span>
+                    </div>
+                    <div class="p-2 rounded">
+                        <span class="neu-text-primary-brand">Couleur marque</span> - 
+                        <span class="neu-text-success">Succès</span> - 
+                        <span class="neu-text-warning">Attention</span> - 
+                        <span class="neu-text-error">Erreur</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Variables CSS actuelles -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Variables CSS</h2>
+                <div class="space-y-1 text-sm font-mono">
+                    <div>--text-primary: <span id="text-primary-value"></span></div>
+                    <div>--text-secondary: <span id="text-secondary-value"></span></div>
+                    <div>--text-tertiary: <span id="text-tertiary-value"></span></div>
+                    <div>--bg-primary: <span id="bg-primary-value"></span></div>
+                    <div>--bg-secondary: <span id="bg-secondary-value"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Charger les services de thème
+        let themeService, themeUtils;
+        
+        try {
+            const themeModule = await import('./app/src/services/theme.js');
+            themeService = themeModule.themeService;
+            themeUtils = themeModule.themeUtils;
+            window.themeService = themeService;
+            window.themeUtils = themeUtils;
+            console.log('✅ Services de thème chargés');
+            
+            // Mettre à jour l'affichage initial
+            updateDisplay();
+            
+            // Écouter les changements de thème
+            themeService.subscribe(updateDisplay);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+        }
+        
+        function updateDisplay() {
+            // Mettre à jour les valeurs CSS
+            const root = document.documentElement;
+            const computedStyle = getComputedStyle(root);
+            
+            document.getElementById('text-primary-value').textContent = 
+                computedStyle.getPropertyValue('--text-primary');
+            document.getElementById('text-secondary-value').textContent = 
+                computedStyle.getPropertyValue('--text-secondary');
+            document.getElementById('text-tertiary-value').textContent = 
+                computedStyle.getPropertyValue('--text-tertiary');
+            document.getElementById('bg-primary-value').textContent = 
+                computedStyle.getPropertyValue('--bg-primary');
+            document.getElementById('bg-secondary-value').textContent = 
+                computedStyle.getPropertyValue('--bg-secondary');
+        }
+        
+        // Fonctions globales pour les boutons
+        window.setLightMode = function() {
+            if (themeService) {
+                themeService.setTheme('light');
+                updateDisplay();
+            }
+        };
+        
+        window.setDarkMode = function() {
+            if (themeService) {
+                themeService.setTheme('dark');
+                updateDisplay();
+            }
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateDisplay, 1000);
+    </script>
+</body>
+</html>

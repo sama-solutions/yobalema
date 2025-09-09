@@ -1,5 +1,6 @@
-// Page des résultats de recherche avec design neumorphique
-import { themeUtils } from '../services/theme.js';
+// Page des résultats de recherche avec design neumorphique et mode sombre
+import { themeUtils, themeService } from '../services/theme.js';
+import { addThemeSelectorToPage } from '../components/theme-selector.js';
 
 export function mountSearchResults(root) {
   const container = document.createElement('div');
@@ -100,9 +101,9 @@ export function mountSearchResults(root) {
                 </div>
                 <div class="flex-1 flex items-center">
                   <div class="w-2 h-2 bg-primary rounded-full"></div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="text-sm neu-text-tertiary">1h 15min</div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="w-2 h-2 bg-secondary rounded-full"></div>
                 </div>
                 <div class="text-center">
@@ -128,8 +129,8 @@ export function mountSearchResults(root) {
                 </div>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="neu-badge bg-blue-100 text-blue-800">WiFi</span>
-                <span class="neu-badge bg-green-100 text-green-800">Clim</span>
+                <span class="neu-badge amenity-badge">WiFi</span>
+                <span class="neu-badge amenity-badge">Clim</span>
               </div>
             </div>
           </div>
@@ -165,9 +166,9 @@ export function mountSearchResults(root) {
                 </div>
                 <div class="flex-1 flex items-center">
                   <div class="w-2 h-2 bg-primary rounded-full"></div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="text-sm neu-text-tertiary">1h 15min</div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="w-2 h-2 bg-secondary rounded-full"></div>
                 </div>
                 <div class="text-center">
@@ -181,7 +182,7 @@ export function mountSearchResults(root) {
               <div class="flex items-center space-x-4">
                 <div class="flex items-center space-x-1">
                   <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                   </svg>
                   <span class="text-sm neu-text-secondary">1 place</span>
                 </div>
@@ -193,8 +194,8 @@ export function mountSearchResults(root) {
                 </div>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="neu-badge bg-green-100 text-green-800">Clim</span>
-                <span class="neu-badge bg-purple-100 text-purple-800">Musique</span>
+                <span class="neu-badge amenity-badge">Clim</span>
+                <span class="neu-badge amenity-badge">Musique</span>
               </div>
             </div>
           </div>
@@ -230,9 +231,9 @@ export function mountSearchResults(root) {
                 </div>
                 <div class="flex-1 flex items-center">
                   <div class="w-2 h-2 bg-primary rounded-full"></div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="text-sm neu-text-tertiary">3h 30min</div>
-                  <div class="flex-1 h-0.5 bg-gray-300 mx-2"></div>
+                  <div class="flex-1 h-0.5 mx-2 route-line"></div>
                   <div class="w-2 h-2 bg-secondary rounded-full"></div>
                 </div>
                 <div class="text-center">
@@ -246,7 +247,7 @@ export function mountSearchResults(root) {
               <div class="flex items-center space-x-4">
                 <div class="flex items-center space-x-1">
                   <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 919.288 0M15 7a3 3 0 11-6 0 3 3 0 616 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                   </svg>
                   <span class="text-sm neu-text-secondary">3 places</span>
                 </div>
@@ -258,9 +259,9 @@ export function mountSearchResults(root) {
                 </div>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="neu-badge bg-blue-100 text-blue-800">WiFi</span>
-                <span class="neu-badge bg-green-100 text-green-800">Clim</span>
-                <span class="neu-badge bg-yellow-100 text-yellow-800">Chargeur</span>
+                <span class="neu-badge amenity-badge">WiFi</span>
+                <span class="neu-badge amenity-badge">Clim</span>
+                <span class="neu-badge amenity-badge">Chargeur</span>
               </div>
             </div>
           </div>
@@ -285,8 +286,19 @@ export function mountSearchResults(root) {
 
   root.appendChild(container);
 
+  // Ajouter le sélecteur de thème
+  addThemeSelectorToPage({ compact: true, position: 'top-right' });
+
   // Initialiser les fonctionnalités
   initializeResultsFeatures(container);
+  
+  // S'abonner aux changements de thème pour mettre à jour les couleurs
+  themeService.subscribe(() => {
+    updateDynamicColors(container);
+  });
+  
+  // Appliquer les couleurs initiales
+  updateDynamicColors(container);
 }
 
 function formatDate(dateString) {
@@ -295,6 +307,22 @@ function formatDate(dateString) {
     weekday: 'short',
     day: 'numeric',
     month: 'short'
+  });
+}
+
+function updateDynamicColors(container) {
+  // Mettre à jour les lignes de route
+  const routeLines = container.querySelectorAll('.route-line');
+  routeLines.forEach(line => {
+    line.style.backgroundColor = 'var(--text-tertiary)';
+    line.style.opacity = '0.3';
+  });
+  
+  // Mettre à jour les badges d'amenités
+  const amenityBadges = container.querySelectorAll('.amenity-badge');
+  amenityBadges.forEach(badge => {
+    badge.style.backgroundColor = 'var(--bg-tertiary)';
+    badge.style.color = 'var(--text-secondary)';
   });
 }
 
