@@ -337,17 +337,41 @@ function initializeSearchFeatures(container) {
   // Trajets populaires
   popularRoutes.forEach(route => {
     route.addEventListener('click', () => {
-      fromInput.value = route.dataset.from;
-      toInput.value = route.dataset.to;
-      showNotification(`Trajet sélectionné: ${route.dataset.from} → ${route.dataset.to}`, 'success');
+      const from = route.dataset.from;
+      const to = route.dataset.to;
+      
+      fromInput.value = from;
+      toInput.value = to;
+      
+      // Déclencher les événements input pour activer la validation
+      fromInput.dispatchEvent(new Event('input', { bubbles: true }));
+      toInput.dispatchEvent(new Event('input', { bubbles: true }));
+      
+      // Déclencher manuellement la validation après avoir rempli les champs
+      setTimeout(() => {
+        validateForm();
+      }, 100);
+      
+      showNotification(`Trajet sélectionné: ${from} → ${to}`, 'success');
     });
   });
 
   // Validation en temps réel
   function validateForm() {
-    const isValid = fromInput.value.trim() && toInput.value.trim() && dateInput.value;
-    submitBtn.classList.toggle('opacity-50', !isValid);
-    submitBtn.disabled = !isValid;
+    const from = fromInput.value.trim();
+    const to = toInput.value.trim();
+    const date = dateInput.value;
+    
+    const isValid = from && to && date;
+    
+    if (isValid) {
+      submitBtn.classList.remove('opacity-50');
+      submitBtn.disabled = false;
+    } else {
+      submitBtn.classList.add('opacity-50');
+      submitBtn.disabled = true;
+    }
+    
     return isValid;
   }
 

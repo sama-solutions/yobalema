@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Trajets Populaires</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-md mx-auto space-y-6">
+            <div class="neu-header p-6 rounded-xl">
+                <h1 class="text-2xl font-bold neu-text-primary">Test Trajets Populaires</h1>
+                <p class="neu-text-secondary">Cliquez sur un trajet et vérifiez que le bouton s'active</p>
+            </div>
+            
+            <!-- Formulaire simplifié -->
+            <div class="neu-card">
+                <div class="space-y-4">
+                    <div>
+                        <label class="neu-label">Départ</label>
+                        <input id="from" type="text" class="neu-input w-full" placeholder="D'où partez-vous ?" />
+                    </div>
+                    
+                    <div>
+                        <label class="neu-label">Arrivée</label>
+                        <input id="to" type="text" class="neu-input w-full" placeholder="Où allez-vous ?" />
+                    </div>
+                    
+                    <div>
+                        <label class="neu-label">Date</label>
+                        <input id="date" type="date" class="neu-input w-full" />
+                    </div>
+                    
+                    <button id="submit" class="neu-button-primary w-full py-3 text-white font-semibold opacity-50" disabled>
+                        Rechercher
+                    </button>
+                    
+                    <div class="neu-inset p-3 rounded-lg">
+                        <div class="text-sm">
+                            <div>État: <span id="status">Formulaire vide</span></div>
+                            <div>Bouton: <span id="button-status">Désactivé</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trajets populaires -->
+            <div class="neu-card">
+                <h3 class="text-lg font-semibold neu-text-primary mb-4">Trajets populaires</h3>
+                <div class="space-y-3">
+                    <div class="neu-trip-card p-4 cursor-pointer popular-route" data-from="Dakar" data-to="Thiès">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Thiès</div>
+                                <div class="text-sm neu-text-secondary">Cliquez pour sélectionner</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neu-trip-card p-4 cursor-pointer popular-route" data-from="Dakar" data-to="Saint-Louis">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Saint-Louis</div>
+                                <div class="text-sm neu-text-secondary">Cliquez pour sélectionner</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fromInput = document.getElementById('from');
+        const toInput = document.getElementById('to');
+        const dateInput = document.getElementById('date');
+        const submitBtn = document.getElementById('submit');
+        const statusSpan = document.getElementById('status');
+        const buttonStatusSpan = document.getElementById('button-status');
+        const popularRoutes = document.querySelectorAll('.popular-route');
+        
+        // Définir la date par défaut
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        
+        // Fonction de validation
+        function validateForm() {
+            const from = fromInput.value.trim();
+            const to = toInput.value.trim();
+            const date = dateInput.value;
+            
+            const isValid = from && to && date;
+            
+            if (isValid) {
+                submitBtn.classList.remove('opacity-50');
+                submitBtn.disabled = false;
+                statusSpan.textContent = 'Formulaire valide';
+                buttonStatusSpan.textContent = 'Activé';
+                buttonStatusSpan.className = 'neu-text-success';
+            } else {
+                submitBtn.classList.add('opacity-50');
+                submitBtn.disabled = true;
+                statusSpan.textContent = 'Formulaire incomplet';
+                buttonStatusSpan.textContent = 'Désactivé';
+                buttonStatusSpan.className = 'neu-text-error';
+            }
+            
+            return isValid;
+        }
+        
+        // Écouter les changements
+        [fromInput, toInput, dateInput].forEach(input => {
+            input.addEventListener('input', validateForm);
+        });
+        
+        // Trajets populaires
+        popularRoutes.forEach(route => {
+            route.addEventListener('click', () => {
+                const from = route.dataset.from;
+                const to = route.dataset.to;
+                
+                console.log('Trajet cliqué:', from, '→', to);
+                
+                fromInput.value = from;
+                toInput.value = to;
+                
+                // Déclencher les événements input
+                fromInput.dispatchEvent(new Event('input', { bubbles: true }));
+                toInput.dispatchEvent(new Event('input', { bubbles: true }));
+                
+                // Validation manuelle
+                setTimeout(() => {
+                    validateForm();
+                    console.log('Validation effectuée');
+                }, 100);
+                
+                // Effet visuel
+                route.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    route.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // Bouton de recherche
+        submitBtn.addEventListener('click', () => {
+            if (validateForm()) {
+                alert('Recherche lancée !');
+            } else {
+                alert('Formulaire invalide');
+            }
+        });
+        
+        // Validation initiale
+        validateForm();
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Recherche - Trajets Populaires</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-md mx-auto space-y-6">
+            <!-- En-tête -->
+            <div class="neu-header p-6 rounded-xl">
+                <h1 class="text-2xl font-bold neu-text-primary mb-4">Debug Recherche</h1>
+                <p class="neu-text-secondary">Test des trajets populaires et du bouton de recherche</p>
+            </div>
+            
+            <!-- Formulaire de recherche -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Formulaire de recherche</h2>
+                <div class="space-y-4">
+                    <!-- Départ -->
+                    <div>
+                        <label class="neu-label">Départ</label>
+                        <input id="from" type="text" class="neu-input w-full" placeholder="D'où partez-vous ?" />
+                    </div>
+                    
+                    <!-- Arrivée -->
+                    <div>
+                        <label class="neu-label">Arrivée</label>
+                        <input id="to" type="text" class="neu-input w-full" placeholder="Où allez-vous ?" />
+                    </div>
+                    
+                    <!-- Date -->
+                    <div>
+                        <label class="neu-label">Date</label>
+                        <input id="date" type="date" class="neu-input w-full" />
+                    </div>
+                    
+                    <!-- Passagers -->
+                    <div>
+                        <label class="neu-label">Passagers</label>
+                        <select id="pax" class="neu-select w-full">
+                            <option value="1">1 passager</option>
+                            <option value="2">2 passagers</option>
+                            <option value="3">3 passagers</option>
+                            <option value="4">4 passagers</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Bouton de recherche -->
+                    <button id="submit" class="neu-button-primary w-full py-3 text-white font-semibold">
+                        <span id="submit-text">Trouver un trajet</span>
+                        <div id="submit-loading" class="hidden">Recherche...</div>
+                    </button>
+                    
+                    <!-- État du formulaire -->
+                    <div class="neu-inset p-3 rounded-lg">
+                        <h3 class="font-semibold neu-text-primary mb-2">État du formulaire</h3>
+                        <div class="space-y-1 text-sm">
+                            <div>Départ: <span id="debug-from" class="neu-text-secondary">vide</span></div>
+                            <div>Arrivée: <span id="debug-to" class="neu-text-secondary">vide</span></div>
+                            <div>Date: <span id="debug-date" class="neu-text-secondary">vide</span></div>
+                            <div>Valide: <span id="debug-valid" class="neu-text-secondary">non</span></div>
+                            <div>Bouton activé: <span id="debug-button" class="neu-text-secondary">non</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trajets populaires -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Trajets populaires</h2>
+                <div class="space-y-3">
+                    <div class="neu-trip-card p-4 cursor-pointer popular-route" data-from="Dakar" data-to="Thiès">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Thiès</div>
+                                <div class="text-sm neu-text-secondary">45 trajets/semaine • À partir de 2 500 F</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neu-trip-card p-4 cursor-pointer popular-route" data-from="Dakar" data-to="Saint-Louis">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Saint-Louis</div>
+                                <div class="text-sm neu-text-secondary">23 trajets/semaine • À partir de 8 000 F</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neu-trip-card p-4 cursor-pointer popular-route" data-from="Dakar" data-to="Kaolack">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Kaolack</div>
+                                <div class="text-sm neu-text-secondary">18 trajets/semaine • À partir de 5 000 F</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Log des événements -->
+            <div class="neu-card">
+                <h2 class="text-xl font-semibold neu-text-primary mb-4">Log des événements</h2>
+                <div id="event-log" class="neu-inset p-3 rounded-lg h-32 overflow-y-auto">
+                    <div class="text-sm neu-text-tertiary">Les événements apparaîtront ici...</div>
+                </div>
+                <button onclick="clearLog()" class="neu-button mt-2 px-4 py-2">Effacer le log</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        const fromInput = document.getElementById('from');
+        const toInput = document.getElementById('to');
+        const dateInput = document.getElementById('date');
+        const paxSelect = document.getElementById('pax');
+        const submitBtn = document.getElementById('submit');
+        const submitText = document.getElementById('submit-text');
+        const submitLoading = document.getElementById('submit-loading');
+        const popularRoutes = document.querySelectorAll('.popular-route');
+        const eventLog = document.getElementById('event-log');
+        
+        // Fonction de log
+        function logEvent(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `text-sm mb-1 ${type === 'error' ? 'neu-text-error' : type === 'success' ? 'neu-text-success' : 'neu-text-secondary'}`;
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            eventLog.appendChild(logEntry);
+            eventLog.scrollTop = eventLog.scrollHeight;
+        }
+        
+        // Fonction pour effacer le log
+        window.clearLog = function() {
+            eventLog.innerHTML = '<div class="text-sm neu-text-tertiary">Log effacé...</div>';
+        };
+        
+        // Définir la date par défaut
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        logEvent('Date par défaut définie: ' + today);
+        
+        // Fonction de validation
+        function validateForm() {
+            const from = fromInput.value.trim();
+            const to = toInput.value.trim();
+            const date = dateInput.value;
+            
+            const isValid = from && to && date;
+            
+            // Mettre à jour l'affichage de debug
+            document.getElementById('debug-from').textContent = from || 'vide';
+            document.getElementById('debug-to').textContent = to || 'vide';
+            document.getElementById('debug-date').textContent = date || 'vide';
+            document.getElementById('debug-valid').textContent = isValid ? 'oui' : 'non';
+            document.getElementById('debug-button').textContent = submitBtn.disabled ? 'non' : 'oui';
+            
+            // Activer/désactiver le bouton
+            if (isValid) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+                logEvent('Formulaire valide - bouton activé', 'success');
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50');
+                logEvent('Formulaire invalide - bouton désactivé', 'error');
+            }
+            
+            return isValid;
+        }
+        
+        // Écouter les changements dans les champs
+        [fromInput, toInput, dateInput].forEach(input => {
+            input.addEventListener('input', () => {
+                logEvent(`Champ modifié: ${input.id} = "${input.value}"`);
+                validateForm();
+            });
+        });
+        
+        // Trajets populaires
+        popularRoutes.forEach(route => {
+            route.addEventListener('click', () => {
+                const from = route.dataset.from;
+                const to = route.dataset.to;
+                
+                logEvent(`Trajet populaire cliqué: ${from} → ${to}`, 'info');
+                
+                fromInput.value = from;
+                toInput.value = to;
+                
+                logEvent(`Champs mis à jour: départ="${from}", arrivée="${to}"`, 'success');
+                
+                // Déclencher la validation
+                validateForm();
+            });
+        });
+        
+        // Bouton de recherche
+        submitBtn.addEventListener('click', async () => {
+            logEvent('Bouton de recherche cliqué', 'info');
+            
+            if (!validateForm()) {
+                logEvent('Recherche annulée - formulaire invalide', 'error');
+                return;
+            }
+            
+            const from = fromInput.value.trim();
+            const to = toInput.value.trim();
+            const date = dateInput.value;
+            const pax = parseInt(paxSelect.value, 10);
+            
+            logEvent(`Recherche lancée: ${from} → ${to}, ${date}, ${pax} passager(s)`, 'success');
+            
+            // Animation de chargement
+            submitBtn.disabled = true;
+            submitText.classList.add('hidden');
+            submitLoading.classList.remove('hidden');
+            
+            try {
+                // Simuler la recherche
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                logEvent('Recherche terminée avec succès', 'success');
+                
+                // Simuler la redirection
+                logEvent('Redirection vers les résultats...', 'info');
+                
+            } catch (error) {
+                logEvent('Erreur lors de la recherche: ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitText.classList.remove('hidden');
+                submitLoading.classList.add('hidden');
+            }
+        });
+        
+        // Validation initiale
+        validateForm();
+        logEvent('Page chargée - validation initiale effectuée');
+    </script>
+</body>
+</html>
