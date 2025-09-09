@@ -174,3 +174,9 @@
 192.168.1.110 - - [09/Sep/2025 16:51:09] "GET /app/src/components/theme-selector.js HTTP/1.1" 200 -
 192.168.1.110 - - [09/Sep/2025 16:51:14] "GET /app/index.html HTTP/1.1" 304 -
 127.0.0.1 - - [09/Sep/2025 16:51:51] "HEAD /app/index.html HTTP/1.1" 200 -
+192.168.1.110 - - [09/Sep/2025 16:54:00] "GET /app/index.html HTTP/1.1" 200 -
+192.168.1.110 - - [09/Sep/2025 16:54:00] "GET /app/src/styles/production.css HTTP/1.1" 200 -
+192.168.1.110 - - [09/Sep/2025 16:54:00] "GET /app/src/styles/mobile-fixes.css HTTP/1.1" 304 -
+192.168.1.110 - - [09/Sep/2025 16:54:00] "GET /app/src/styles/neumorphic.css HTTP/1.1" 304 -
+192.168.1.110 - - [09/Sep/2025 16:54:03] "GET /app/src/components/theme-selector.js HTTP/1.1" 304 -
+192.168.1.110 - - [09/Sep/2025 16:54:04] "GET /app/public/icons/icon-192.png HTTP/1.1" 304 -
