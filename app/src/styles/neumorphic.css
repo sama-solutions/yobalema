@@ -467,3 +467,115 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+/* Classes de couleur de texte */
+.neu-text-primary {
+  color: var(--text-primary);
+}
+
+.neu-text-secondary {
+  color: var(--text-secondary);
+}
+
+.neu-text-tertiary {
+  color: var(--text-tertiary);
+}
+
+/* Application automatique des couleurs de texte */
+.neu-card,
+.neu-button,
+.neu-input,
+.neu-select,
+.neu-nav-item {
+  color: var(--text-primary);
+}
+
+.neu-card h1,
+.neu-card h2,
+.neu-card h3,
+.neu-card h4,
+.neu-card h5,
+.neu-card h6 {
+  color: var(--text-primary);
+}
+
+.neu-card p {
+  color: var(--text-secondary);
+}
+
+.neu-card .text-sm,
+.neu-card .text-xs {
+  color: var(--text-tertiary);
+}
+
+/* Placeholder pour les inputs */
+.neu-input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.7;
+}
+
+.neu-select {
+  color: var(--text-primary);
+}
+
+/* Labels et textes de formulaire */
+.neu-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Icônes dans les éléments neumorphiques */
+.neu-icon svg,
+.neu-button svg,
+.neu-nav-item svg {
+  color: var(--text-secondary);
+}
+
+/* Texte dans les conteneurs */
+.neu-container {
+  color: var(--text-primary);
+}
+
+.neu-header {
+  color: var(--text-primary);
+}
+
+/* Amélioration du contraste pour le mode sombre */
+.dark .neu-text-primary {
+  color: var(--text-primary);
+}
+
+.dark .neu-text-secondary {
+  color: var(--text-secondary);
+}
+
+.dark .neu-text-tertiary {
+  color: var(--text-tertiary);
+}
+
+/* Couleurs spéciales pour les états */
+.neu-text-success {
+  color: var(--color-success);
+}
+
+.neu-text-warning {
+  color: var(--color-warning);
+}
+
+.neu-text-error {
+  color: var(--color-error);
+}
+
+.neu-text-info {
+  color: var(--color-info);
+}
+
+.neu-text-primary-brand {
+  color: var(--color-primary);
+}
+
+.neu-text-secondary-brand {
+  color: var(--color-secondary);
+}

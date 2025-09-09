@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Couleurs de Police - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <!-- En-tête -->
+            <div class="neu-header p-6 rounded-xl">
+                <h1 class="text-4xl font-bold neu-text-primary mb-2">Test des Couleurs de Police</h1>
+                <p class="neu-text-secondary">Vérification du contraste et de la lisibilité dans les deux modes</p>
+            </div>
+            
+            <!-- Contrôles -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-4">Contrôles</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="setLightMode()" class="neu-button-primary">
+                        ☀️ Mode Clair
+                    </button>
+                    <button onclick="setDarkMode()" class="neu-button-secondary">
+                        🌙 Mode Sombre
+                    </button>
+                    <button onclick="toggleNeumorphic()" class="neu-button">
+                        🎨 Basculer Neumorphique
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Test des niveaux de texte -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Niveaux de Texte</h2>
+                <div class="space-y-4">
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="neu-text-primary text-xl font-semibold mb-2">Texte Principal (Primary)</h3>
+                        <p class="neu-text-primary">
+                            Ce texte utilise la couleur principale pour les titres et contenus importants. 
+                            Il doit avoir le meilleur contraste possible pour une lecture optimale.
+                        </p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="neu-text-secondary text-xl font-semibold mb-2">Texte Secondaire (Secondary)</h3>
+                        <p class="neu-text-secondary">
+                            Ce texte utilise la couleur secondaire pour les descriptions et informations 
+                            complémentaires. Il reste lisible tout en étant moins proéminent.
+                        </p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="neu-text-tertiary text-xl font-semibold mb-2">Texte Tertiaire (Tertiary)</h3>
+                        <p class="neu-text-tertiary">
+                            Ce texte utilise la couleur tertiaire pour les métadonnées, timestamps 
+                            et informations moins importantes. Il doit rester lisible mais discret.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des couleurs de marque -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Couleurs de Marque</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="neu-text-primary-brand text-xl font-semibold mb-2">Orange Yobaléma</h3>
+                        <p class="neu-text-primary-brand">
+                            Couleur principale de la marque (#FF7A00) utilisée pour les éléments 
+                            d'action et de mise en valeur.
+                        </p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="neu-text-secondary-brand text-xl font-semibold mb-2">Bleu Océan</h3>
+                        <p class="neu-text-secondary-brand">
+                            Couleur secondaire de la marque (#005B7F) utilisée pour les éléments 
+                            de confiance et de stabilité.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des couleurs d'état -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Couleurs d'État</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-4 neu-inset rounded-lg text-center">
+                        <div class="neu-text-success text-2xl mb-2">✅</div>
+                        <h4 class="neu-text-success font-semibold">Succès</h4>
+                        <p class="neu-text-success text-sm">Opération réussie</p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg text-center">
+                        <div class="neu-text-warning text-2xl mb-2">⚠️</div>
+                        <h4 class="neu-text-warning font-semibold">Attention</h4>
+                        <p class="neu-text-warning text-sm">Action requise</p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg text-center">
+                        <div class="neu-text-error text-2xl mb-2">❌</div>
+                        <h4 class="neu-text-error font-semibold">Erreur</h4>
+                        <p class="neu-text-error text-sm">Problème détecté</p>
+                    </div>
+                    
+                    <div class="p-4 neu-inset rounded-lg text-center">
+                        <div class="neu-text-info text-2xl mb-2">ℹ️</div>
+                        <h4 class="neu-text-info font-semibold">Information</h4>
+                        <p class="neu-text-info text-sm">Note importante</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des éléments de formulaire -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Éléments de Formulaire</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="neu-label">Nom complet</label>
+                        <input type="text" class="neu-input w-full" placeholder="Entrez votre nom">
+                    </div>
+                    
+                    <div>
+                        <label class="neu-label">Ville de départ</label>
+                        <select class="neu-select w-full">
+                            <option>Sélectionnez une ville</option>
+                            <option>Dakar</option>
+                            <option>Thiès</option>
+                            <option>Saint-Louis</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="neu-label">Message</label>
+                        <textarea class="neu-input w-full h-24" placeholder="Votre message..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des boutons -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Boutons et Navigation</h2>
+                <div class="space-y-4">
+                    <div class="flex flex-wrap gap-4">
+                        <button class="neu-button">Bouton Normal</button>
+                        <button class="neu-button-primary">Bouton Principal</button>
+                        <button class="neu-button-secondary">Bouton Secondaire</button>
+                    </div>
+                    
+                    <div class="neu-nav">
+                        <button class="neu-nav-item active">Accueil</button>
+                        <button class="neu-nav-item">Trajets</button>
+                        <button class="neu-nav-item">Messages</button>
+                        <button class="neu-nav-item">Profil</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test de lisibilité -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Test de Lisibilité</h2>
+                <div class="space-y-4">
+                    <div class="p-4 neu-inset rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2">Texte Long</h3>
+                        <p class="leading-relaxed">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor 
+                            incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis 
+                            nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore 
+                            eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
+                            sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 neu-inset rounded-lg">
+                            <h4 class="font-semibold mb-2">Petite Police</h4>
+                            <p class="text-sm">Texte en petite taille pour tester la lisibilité.</p>
+                        </div>
+                        
+                        <div class="p-4 neu-inset rounded-lg">
+                            <h4 class="font-semibold mb-2">Police Normale</h4>
+                            <p>Texte en taille normale pour la lecture courante.</p>
+                        </div>
+                        
+                        <div class="p-4 neu-inset rounded-lg">
+                            <h4 class="font-semibold mb-2">Grande Police</h4>
+                            <p class="text-lg">Texte en grande taille pour les titres.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Informations techniques -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold mb-6">Informations Techniques</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="font-semibold mb-2">Variables CSS Actuelles</h3>
+                        <div class="space-y-1 text-sm font-mono">
+                            <div>--text-primary: <span id="text-primary-value"></span></div>
+                            <div>--text-secondary: <span id="text-secondary-value"></span></div>
+                            <div>--text-tertiary: <span id="text-tertiary-value"></span></div>
+                            <div>--bg-primary: <span id="bg-primary-value"></span></div>
+                            <div>--bg-secondary: <span id="bg-secondary-value"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-2">État du Thème</h3>
+                        <div class="space-y-1 text-sm">
+                            <div>Mode: <span id="theme-mode"></span></div>
+                            <div>Neumorphique: <span id="neumorphic-state"></span></div>
+                            <div>Contraste: <span id="contrast-ratio"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Charger les services de thème
+        let themeService, themeUtils;
+        
+        try {
+            const themeModule = await import('./app/src/services/theme.js');
+            themeService = themeModule.themeService;
+            themeUtils = themeModule.themeUtils;
+            window.themeService = themeService;
+            window.themeUtils = themeUtils;
+            console.log('✅ Services de thème chargés');
+            
+            // Mettre à jour l'affichage initial
+            updateDisplay();
+            
+            // Écouter les changements de thème
+            themeService.subscribe(updateDisplay);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+        }
+        
+        function updateDisplay() {
+            // Mettre à jour les valeurs CSS
+            const root = document.documentElement;
+            const computedStyle = getComputedStyle(root);
+            
+            document.getElementById('text-primary-value').textContent = 
+                computedStyle.getPropertyValue('--text-primary');
+            document.getElementById('text-secondary-value').textContent = 
+                computedStyle.getPropertyValue('--text-secondary');
+            document.getElementById('text-tertiary-value').textContent = 
+                computedStyle.getPropertyValue('--text-tertiary');
+            document.getElementById('bg-primary-value').textContent = 
+                computedStyle.getPropertyValue('--bg-primary');
+            document.getElementById('bg-secondary-value').textContent = 
+                computedStyle.getPropertyValue('--bg-secondary');
+            
+            // Mettre à jour l'état du thème
+            if (themeService) {
+                const state = themeService.getState();
+                document.getElementById('theme-mode').textContent = state.effectiveTheme;
+                document.getElementById('neumorphic-state').textContent = state.isNeumorphic ? 'Activé' : 'Désactivé';
+            }
+        }
+        
+        // Fonctions globales pour les boutons
+        window.setLightMode = function() {
+            if (themeService) {
+                themeService.setTheme('light');
+                updateDisplay();
+            }
+        };
+        
+        window.setDarkMode = function() {
+            if (themeService) {
+                themeService.setTheme('dark');
+                updateDisplay();
+            }
+        };
+        
+        window.toggleNeumorphic = function() {
+            if (themeService) {
+                themeService.toggleNeumorphic();
+                updateDisplay();
+            }
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateDisplay, 1000);
+    </script>
+</body>
+</html>

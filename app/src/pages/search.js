@@ -12,16 +12,16 @@ export function mountSearch(root) {
           <div class="${themeUtils.getClasses('icon')} w-10 h-10 bg-gradient-to-br from-primary to-secondary">
             <span class="text-white font-bold text-lg">Y</span>
           </div>
-          <h1 class="text-xl font-bold ${themeUtils.getTextColor()}">Yobaléma</h1>
+          <h1 class="text-xl font-bold neu-text-primary">Yobaléma</h1>
         </div>
         <div class="flex items-center space-x-2">
           <button id="profile-btn" class="${themeUtils.getClasses('button')} p-2">
-            <svg class="w-5 h-5 ${themeUtils.getTextColor()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
           </button>
           <button id="location-btn" class="${themeUtils.getClasses('button')} p-2">
-            <svg class="w-5 h-5 ${themeUtils.getTextColor()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
@@ -34,8 +34,8 @@ export function mountSearch(root) {
       <div class="max-w-md mx-auto space-y-6">
         <!-- Titre accrocheur -->
         <div class="text-center py-6">
-          <h2 class="text-3xl font-bold ${themeUtils.getTextColor()} mb-3">Où souhaitez-vous aller ?</h2>
-          <p class="${themeUtils.getTextColor('secondary')} text-lg">Trouvez un trajet en quelques clics</p>
+          <h2 class="text-3xl font-bold neu-text-primary mb-3">Où souhaitez-vous aller ?</h2>
+          <p class="neu-text-secondary text-lg">Trouvez un trajet en quelques clics</p>
         </div>
 
         <!-- Formulaire de recherche -->
@@ -43,12 +43,12 @@ export function mountSearch(root) {
           <div class="space-y-6">
             <!-- Champ Départ -->
             <div class="relative">
-              <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Départ</label>
+              <label class="block text-sm font-medium neu-text-secondary mb-3">Départ</label>
               <div class="relative">
                 <input id="from" class="${themeUtils.getClasses('input')} w-full pl-12 pr-12 py-4 text-lg" 
                        placeholder="D'où partez-vous ?" autocomplete="off" />
                 <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
-                  <svg class="w-4 h-4 ${themeUtils.getTextColor('tertiary')}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   </svg>
                 </div>
@@ -72,12 +72,12 @@ export function mountSearch(root) {
 
             <!-- Champ Arrivée -->
             <div class="relative">
-              <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Arrivée</label>
+              <label class="block text-sm font-medium neu-text-secondary mb-3">Arrivée</label>
               <div class="relative">
                 <input id="to" class="${themeUtils.getClasses('input')} w-full pl-12 py-4 text-lg" 
                        placeholder="Où allez-vous ?" autocomplete="off" />
                 <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
-                  <svg class="w-4 h-4 ${themeUtils.getTextColor('tertiary')}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   </svg>
                 </div>
@@ -88,11 +88,11 @@ export function mountSearch(root) {
             <!-- Date et Passagers -->
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Date</label>
+                <label class="block text-sm font-medium neu-text-secondary mb-3">Date</label>
                 <input id="date" type="date" class="${themeUtils.getClasses('input')} w-full py-4" />
               </div>
               <div>
-                <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Passagers</label>
+                <label class="block text-sm font-medium neu-text-secondary mb-3">Passagers</label>
                 <select id="pax" class="${themeUtils.getClasses('input')} w-full py-4">
                   <option value="1">1 passager</option>
                   <option value="2">2 passagers</option>
@@ -118,13 +118,13 @@ export function mountSearch(root) {
 
         <!-- Trajets populaires -->
         <div class="${themeUtils.getClasses('card')}">
-          <h3 class="text-lg font-semibold ${themeUtils.getTextColor()} mb-4">Trajets populaires</h3>
+          <h3 class="text-lg font-semibold neu-text-primary mb-4">Trajets populaires</h3>
           <div id="popular-routes" class="space-y-3">
             <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Thiès">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Thiès</div>
-                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">45 trajets/semaine • À partir de 2 500 F</div>
+                  <div class="text-lg font-semibold neu-text-primary">Dakar → Thiès</div>
+                  <div class="text-sm neu-text-secondary">45 trajets/semaine • À partir de 2 500 F</div>
                 </div>
                 <div class="${themeUtils.getClasses('icon')} w-10 h-10">
                   <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,8 +137,8 @@ export function mountSearch(root) {
             <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Saint-Louis">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Saint-Louis</div>
-                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">23 trajets/semaine • À partir de 8 000 F</div>
+                  <div class="text-lg font-semibold neu-text-primary">Dakar → Saint-Louis</div>
+                  <div class="text-sm neu-text-secondary">23 trajets/semaine • À partir de 8 000 F</div>
                 </div>
                 <div class="${themeUtils.getClasses('icon')} w-10 h-10">
                   <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -151,8 +151,8 @@ export function mountSearch(root) {
             <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Kaolack">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Kaolack</div>
-                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">18 trajets/semaine • À partir de 5 000 F</div>
+                  <div class="text-lg font-semibold neu-text-primary">Dakar → Kaolack</div>
+                  <div class="text-sm neu-text-secondary">18 trajets/semaine • À partir de 5 000 F</div>
                 </div>
                 <div class="${themeUtils.getClasses('icon')} w-10 h-10">
                   <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
