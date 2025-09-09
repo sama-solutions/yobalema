@@ -45,7 +45,7 @@ export function mountSearch(root) {
             <div class="relative">
               <label class="block text-sm font-medium neu-text-secondary mb-3">Départ</label>
               <div class="relative">
-                <input id="from" class="${themeUtils.getClasses('input')} w-full pl-12 pr-12 py-4 text-lg" 
+                <input id="from" class="${themeUtils.getClasses('input')} has-icons-both w-full py-4 text-lg" 
                        placeholder="D'où partez-vous ?" autocomplete="off" />
                 <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
                   <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +74,7 @@ export function mountSearch(root) {
             <div class="relative">
               <label class="block text-sm font-medium neu-text-secondary mb-3">Arrivée</label>
               <div class="relative">
-                <input id="to" class="${themeUtils.getClasses('input')} w-full pl-12 py-4 text-lg" 
+                <input id="to" class="${themeUtils.getClasses('input')} has-icon-left w-full py-4 text-lg" 
                        placeholder="Où allez-vous ?" autocomplete="off" />
                 <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
                   <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

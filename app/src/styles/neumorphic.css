@@ -107,6 +107,22 @@
   border-radius: 12px;
   padding: 0.75rem 1rem;
   transition: all 0.2s ease;
+  text-align: left;
+  direction: ltr;
+}
+
+/* Correction pour les inputs avec icônes */
+.neu-input.has-icon-left {
+  padding-left: 3rem;
+}
+
+.neu-input.has-icon-right {
+  padding-right: 3rem;
+}
+
+.neu-input.has-icons-both {
+  padding-left: 3rem;
+  padding-right: 3rem;
 }
 
 .neu-input-focused,
@@ -122,6 +138,22 @@
   border-radius: 12px;
   padding: 0.75rem 1rem;
   transition: all 0.2s ease;
+  text-align: left;
+  direction: ltr;
+}
+
+/* Correction pour les inputs avec icônes */
+.neumorphic .neu-input.has-icon-left {
+  padding-left: 3rem;
+}
+
+.neumorphic .neu-input.has-icon-right {
+  padding-right: 3rem;
+}
+
+.neumorphic .neu-input.has-icons-both {
+  padding-left: 3rem;
+  padding-right: 3rem;
 }
 
 .neumorphic .neu-input-focused,
@@ -358,6 +390,20 @@
 }
 
 /* Cartes spéciales */
+.neu-trip-card {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.neu-trip-card:hover {
+  box-shadow: 5px 5px 10px var(--neu-shadow-dark), -5px -5px 10px var(--neu-shadow-light);
+  transform: translateY(-2px);
+}
+
 .neumorphic .neu-trip-card {
   background: var(--bg-secondary);
   box-shadow: var(--neu-outset);
