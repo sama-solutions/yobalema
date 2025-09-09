@@ -166,6 +166,14 @@ export function mountConfirm(root) {
 
         <!-- Boutons d'action -->
         <div class="space-y-3">
+          <button id="track-trip" class="w-full bg-green-500 text-white py-4 px-6 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            Suivre mon trajet en temps réel
+          </button>
+          
           <button id="new-search" class="w-full bg-primary text-white py-4 px-6 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
             Rechercher un autre trajet
           </button>
@@ -204,6 +212,7 @@ function initializeConfirmFeatures(container, booking) {
   const shareWhatsappBtn = container.querySelector('#share-whatsapp');
   const shareSmsBtn = container.querySelector('#share-sms');
   const shareEmailBtn = container.querySelector('#share-email');
+  const trackTripBtn = container.querySelector('#track-trip');
   const newSearchBtn = container.querySelector('#new-search');
   const viewBookingsBtn = container.querySelector('#view-bookings');
 
@@ -290,6 +299,11 @@ function initializeConfirmFeatures(container, booking) {
     
     const emailUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(emailUrl);
+  });
+
+  // Suivi du trajet
+  trackTripBtn.addEventListener('click', () => {
+    window.location.hash = `#/tracking/${booking.tripId}`;
   });
 
   // Nouvelle recherche

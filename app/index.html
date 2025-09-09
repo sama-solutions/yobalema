@@ -49,6 +49,7 @@
         const { mountAuth } = await import('./src/pages/auth.js');
         const { mountProfile } = await import('./src/pages/profile.js');
         const { mountMessages } = await import('./src/pages/messages.js');
+        const { mountTracking } = await import('./src/pages/tracking.js');
         
         console.log('All modules loaded successfully');
         
@@ -60,6 +61,7 @@
           '#/auth/register': () => mountAuth(outlet, { mode: 'register' }),
           '#/profile': mountProfile,
           '#/messages': mountMessages,
+          '#/tracking': mountTracking,
         };
 
         function parseRoute(hash) {
@@ -78,6 +80,11 @@
             const chatId = hash.split('#/messages/')[1] || null;
             return { name: 'messages', params: { chatId } };
           }
+          // Supporte routes de suivi: #/tracking/:tripId
+          if (hash.startsWith('#/tracking/')) {
+            const tripId = hash.split('#/tracking/')[1] || null;
+            return { name: 'tracking', params: { tripId } };
+          }
           return { name: hash || '#/search', params: {} };
         }
 
@@ -94,6 +101,8 @@
               mountAuth(outlet, r.params);
             } else if (r.name === 'messages') {
               mountMessages(outlet, r.params);
+            } else if (r.name === 'tracking') {
+              mountTracking(outlet, r.params);
             } else {
               const page = routes[r.name] || routes['#/search'];
               page(outlet);
