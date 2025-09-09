@@ -7,21 +7,8 @@
     <title>Yobaléma PWA</title>
     <link rel="manifest" href="/app/manifest.webmanifest" />
     <link rel="icon" href="/app/public/icons/icon-192.png" />
-    <!-- Tailwind CSS via CDN (DÉVELOPPEMENT SEULEMENT - À remplacer en production) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      // Config Tailwind: couleurs principales du tdr
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              primary: "#FF7A00",
-              secondary: "#005B7F",
-            },
-          },
-        },
-      };
-    </script>
+    <!-- Styles de production -->
+    <link rel="stylesheet" href="/app/src/styles/production.css" />
 
     <!-- Styles neumorphiques -->
     <link rel="stylesheet" href="/app/src/styles/neumorphic.css" />

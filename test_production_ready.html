@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Production Ready - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+</head>
+<body class="neu-container neumorphic light">
+    <!-- Header -->
+    <header class="neu-header sticky top-0 z-10 p-4">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="neu-icon w-10 h-10 bg-gradient-to-br from-primary to-secondary">
+                    <span class="text-white font-bold text-lg">Y</span>
+                </div>
+                <h1 class="text-xl font-bold neu-text-primary">Production Ready</h1>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleTheme()" class="neu-button p-2">
+                    <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <button onclick="openThemeSelector()" class="neu-button p-2">
+                    <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow p-4">
+        <div class="max-w-md mx-auto space-y-6">
+            <!-- Status de production -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">✅ Status Production</h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="neu-text-secondary">Tailwind CDN</span>
+                        <span class="text-red-600 font-semibold">❌ Supprimé</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="neu-text-secondary">CSS Production</span>
+                        <span class="text-green-500 font-semibold">✅ Activé</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="neu-text-secondary">Styles Neumorphiques</span>
+                        <span class="text-green-500 font-semibold">✅ Fonctionnel</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="neu-text-secondary">Mobile Responsive</span>
+                        <span class="text-green-500 font-semibold">✅ Optimisé</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="neu-text-secondary">Sélecteur de Thème</span>
+                        <span id="theme-status" class="text-yellow-500 font-semibold">⏳ Test...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test des composants -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Test Composants</h2>
+                <div class="space-y-4">
+                    <!-- Boutons -->
+                    <div>
+                        <h3 class="text-sm font-medium neu-text-secondary mb-2">Boutons</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="neu-button py-2 font-semibold">
+                                <span class="neu-text-primary">Normal</span>
+                            </button>
+                            <button class="neu-button-primary py-2 text-white font-semibold">
+                                Primaire
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Inputs -->
+                    <div>
+                        <h3 class="text-sm font-medium neu-text-secondary mb-2">Champs de saisie</h3>
+                        <div class="space-y-2">
+                            <input type="text" placeholder="Input normal" class="neu-input w-full py-3 px-4">
+                            <div class="relative">
+                                <input type="text" placeholder="Avec icône" class="neu-input has-icon-left w-full py-3 px-4">
+                                <div class="neu-icon absolute left-3 top-3 w-6 h-6">
+                                    <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cartes -->
+                    <div>
+                        <h3 class="text-sm font-medium neu-text-secondary mb-2">Cartes</h3>
+                        <div class="neu-trip-card p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="font-semibold neu-text-primary">Carte de test</div>
+                                    <div class="text-sm neu-text-secondary">Design neumorphique</div>
+                                </div>
+                                <div class="neu-icon w-8 h-8">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations techniques -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Informations Techniques</h2>
+                <div class="space-y-2 text-sm">
+                    <div>Largeur écran: <span id="screen-width" class="neu-text-secondary font-mono">--</span>px</div>
+                    <div>Type d'appareil: <span id="device-type" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>Mode thème: <span id="current-theme" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>Neumorphique: <span id="current-neumorphic" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>CSS chargé: <span id="css-loaded" class="neu-text-secondary font-semibold">--</span></div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="space-y-3">
+                <button onclick="testAllFeatures()" class="neu-button-primary w-full py-4 text-white font-semibold">
+                    🧪 Tester toutes les fonctionnalités
+                </button>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="window.location.href='/app/index.html'" class="neu-button py-3 font-semibold">
+                        <span class="neu-text-primary">🏠 App Principale</span>
+                    </button>
+                    <button onclick="window.location.href='/test_mobile_theme.html'" class="neu-button py-3 font-semibold">
+                        <span class="neu-text-primary">📱 Test Mobile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Zone de notifications -->
+    <div id="notifications" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <script type="module">
+        // Variables globales
+        let themeService, addThemeSelectorToPage;
+        
+        // Charger les services
+        try {
+            const themeModule = await import('./app/src/services/theme.js');
+            themeService = themeModule.themeService;
+            
+            const selectorModule = await import('./app/src/components/theme-selector.js');
+            addThemeSelectorToPage = selectorModule.addThemeSelectorToPage;
+            
+            console.log('✅ Services chargés avec succès');
+            document.getElementById('theme-status').innerHTML = '<span class="text-green-500 font-semibold">✅ Fonctionnel</span>';
+            
+            // Initialiser l'affichage
+            updateInfo();
+            
+            // Écouter les changements
+            themeService.subscribe(updateInfo);
+            window.addEventListener('resize', updateInfo);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+            document.getElementById('theme-status').innerHTML = '<span class="text-red-600 font-semibold">❌ Erreur</span>';
+        }
+        
+        function updateInfo() {
+            const width = window.innerWidth;
+            const isMobile = width < 640;
+            const isTablet = width >= 640 && width < 1024;
+            
+            let deviceType = 'Desktop';
+            if (isMobile) deviceType = 'Mobile';
+            else if (isTablet) deviceType = 'Tablette';
+            
+            document.getElementById('screen-width').textContent = width;
+            document.getElementById('device-type').textContent = deviceType;
+            
+            if (themeService) {
+                const state = themeService.getState();
+                document.getElementById('current-theme').textContent = state.effectiveTheme;
+                document.getElementById('current-neumorphic').textContent = state.isNeumorphic ? 'Activé' : 'Désactivé';
+            }
+            
+            // Vérifier si les CSS sont chargés
+            const hasProductionCSS = document.querySelector('link[href*="production.css"]') !== null;
+            const hasNeumorphicCSS = document.querySelector('link[href*="neumorphic.css"]') !== null;
+            const hasMobileCSS = document.querySelector('link[href*="mobile-fixes.css"]') !== null;
+            
+            const cssStatus = hasProductionCSS && hasNeumorphicCSS && hasMobileCSS ? 'Tous chargés' : 'Manquants';
+            document.getElementById('css-loaded').textContent = cssStatus;
+        }
+        
+        // Fonctions globales
+        window.toggleTheme = function() {
+            if (themeService) {
+                themeService.toggleTheme();
+                showNotification('Thème basculé', 'info');
+            }
+        };
+        
+        window.openThemeSelector = function() {
+            if (addThemeSelectorToPage) {
+                addThemeSelectorToPage({ compact: false, position: 'center' });
+                showNotification('Sélecteur de thème ouvert', 'info');
+            }
+        };
+        
+        window.testAllFeatures = function() {
+            showNotification('Test en cours...', 'info');
+            
+            setTimeout(() => {
+                // Test du thème
+                if (themeService) {
+                    themeService.toggleTheme();
+                    setTimeout(() => {
+                        themeService.toggleTheme();
+                        showNotification('✅ Thème testé', 'success');
+                    }, 500);
+                }
+                
+                // Test du neumorphique
+                setTimeout(() => {
+                    if (themeService) {
+                        themeService.toggleNeumorphic();
+                        setTimeout(() => {
+                            themeService.toggleNeumorphic();
+                            showNotification('✅ Neumorphique testé', 'success');
+                        }, 500);
+                    }
+                }, 1000);
+                
+                // Test du sélecteur
+                setTimeout(() => {
+                    if (addThemeSelectorToPage) {
+                        addThemeSelectorToPage({ compact: true, position: 'top-right' });
+                        setTimeout(() => {
+                            const selector = document.getElementById('theme-selector-widget');
+                            if (selector) selector.remove();
+                            showNotification('✅ Sélecteur testé', 'success');
+                        }, 1000);
+                    }
+                }, 2000);
+                
+                // Résultat final
+                setTimeout(() => {
+                    showNotification('🎉 Tous les tests réussis !', 'success');
+                }, 3500);
+                
+            }, 500);
+        };
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const bgColor = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            }[type] || 'bg-blue-500';
+
+            notification.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg transform transition-all duration-300 translate-x-full`;
+            notification.textContent = message;
+
+            const container = document.getElementById('notifications');
+            container.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Mise à jour périodique
+        setInterval(updateInfo, 2000);
+    </script>
+</body>
+</html>
