@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yobaléma PWA - Version Simple</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+</head>
+<body class="neu-container font-sans transition-colors duration-300">
+    <div id="app">
+        <div class="min-h-screen flex items-center justify-center">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold text-primary mb-4">Yobaléma</h1>
+                <p class="text-gray-600" id="status">Chargement en cours...</p>
+                <div id="error-details" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        console.log('🚀 Démarrage de Yobaléma PWA Simple...');
+        
+        const statusEl = document.getElementById('status');
+        const errorEl = document.getElementById('error-details');
+        
+        function showError(message, details = '') {
+            statusEl.textContent = 'Erreur de chargement';
+            errorEl.textContent = `${message}\n\nDétails: ${details}`;
+            errorEl.classList.remove('hidden');
+        }
+        
+        function showSuccess(message) {
+            statusEl.textContent = message;
+            statusEl.className = 'text-green-600';
+        }
+        
+        try {
+            // Test 1: Charger le service de thème
+            statusEl.textContent = 'Chargement du service de thème...';
+            const { themeService } = await import('./app/src/services/theme.js');
+            console.log('✅ Service de thème chargé:', themeService);
+            
+            // Test 2: Charger le sélecteur de thème
+            statusEl.textContent = 'Chargement du sélecteur de thème...';
+            const { addThemeSelectorToPage } = await import('./app/src/components/theme-selector.js');
+            console.log('✅ Sélecteur de thème chargé:', addThemeSelectorToPage);
+            
+            // Test 3: Ajouter le sélecteur
+            statusEl.textContent = 'Ajout du sélecteur de thème...';
+            addThemeSelectorToPage({ compact: true, position: 'top-right' });
+            console.log('✅ Sélecteur de thème ajouté');
+            
+            // Test 4: Charger une page simple
+            statusEl.textContent = 'Chargement de la page de recherche...';
+            const { mountSearch } = await import('./app/src/pages/search.js');
+            console.log('✅ Page de recherche chargée:', mountSearch);
+            
+            // Test 5: Monter la page
+            statusEl.textContent = 'Montage de la page...';
+            const appEl = document.getElementById('app');
+            appEl.innerHTML = '';
+            mountSearch(appEl);
+            console.log('✅ Page montée avec succès');
+            
+            showSuccess('Application chargée avec succès !');
+            
+        } catch (error) {
+            console.error('❌ Erreur lors du chargement:', error);
+            showError(error.message, error.stack);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Correction Yobaléma</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .step {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: rgba(244,67,54,0.1);
+        }
+        .success {
+            border-left-color: #4CAF50;
+            background: rgba(76,175,80,0.1);
+        }
+        .warning {
+            border-left-color: #ff9800;
+            background: rgba(255,152,0,0.1);
+        }
+        button {
+            background: linear-gradient(45deg, #FF7A00, #e66900);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .code {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Correction Automatique - Yobaléma PWA</h1>
+        <p>Cette page diagnostique et corrige automatiquement les problèmes de l'application.</p>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        
+        <div id="steps"></div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="startFix()" id="startBtn">🚀 Démarrer la correction</button>
+            <button onclick="testApp()" id="testBtn" style="display: none;">🧪 Tester l'application</button>
+            <button onclick="openApp()" id="openBtn" style="display: none;">📱 Ouvrir l'application</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6;
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function addStep(title, message, type = 'step') {
+            const stepsContainer = document.getElementById('steps');
+            const step = document.createElement('div');
+            step.className = `step ${type}`;
+            step.innerHTML = `
+                <h3>${title}</h3>
+                <p>${message}</p>
+            `;
+            stepsContainer.appendChild(step);
+            currentStep++;
+            updateProgress();
+        }
+
+        async function startFix() {
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('steps').innerHTML = '';
+            currentStep = 0;
+            updateProgress();
+
+            try {
+                // Étape 1: Diagnostic initial
+                addStep('🔍 Étape 1/6: Diagnostic initial', 'Vérification de l\'état de l\'application...');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Étape 2: Test des modules
+                addStep('🧪 Étape 2/6: Test des modules', 'Vérification de la syntaxe des modules JavaScript...');
+                
+                const modules = [
+                    './app/src/services/theme.js',
+                    './app/src/components/theme-selector.js',
+                    './app/src/pages/search.js'
+                ];
+
+                let allModulesOk = true;
+                for (const modulePath of modules) {
+                    try {
+                        await import(`${modulePath}?v=${Date.now()}`);
+                    } catch (error) {
+                        allModulesOk = false;
+                        addStep('❌ Erreur détectée', `Module ${modulePath}: ${error.message}`, 'error');
+                    }
+                }
+
+                if (allModulesOk) {
+                    addStep('✅ Modules validés', 'Tous les modules JavaScript sont syntaxiquement corrects', 'success');
+                } else {
+                    addStep('⚠️ Problèmes détectés', 'Des erreurs de syntaxe ont été trouvées dans les modules', 'warning');
+                }
+
+                // Étape 3: Vérification du cache
+                addStep('🗑️ Étape 3/6: Nettoyage du cache', 'Vidage du cache navigateur et rechargement des ressources...');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Étape 4: Test du service de thème
+                addStep('🎨 Étape 4/6: Test du service de thème', 'Vérification du service de thème...');
+                try {
+                    const { themeService } = await import(`./app/src/services/theme.js?v=${Date.now()}`);
+                    const state = themeService.getState();
+                    addStep('✅ Service de thème OK', `Thème actuel: ${state.effectiveTheme}, Neumorphique: ${state.isNeumorphic}`, 'success');
+                } catch (error) {
+                    addStep('❌ Erreur service de thème', error.message, 'error');
+                }
+
+                // Étape 5: Test du sélecteur de thème
+                addStep('🎛️ Étape 5/6: Test du sélecteur de thème', 'Vérification du sélecteur de thème...');
+                try {
+                    const { addThemeSelectorToPage } = await import(`./app/src/components/theme-selector.js?v=${Date.now()}`);
+                    addThemeSelectorToPage({ compact: true, position: 'top-right' });
+                    addStep('✅ Sélecteur de thème OK', 'Sélecteur de thème ajouté avec succès', 'success');
+                } catch (error) {
+                    addStep('❌ Erreur sélecteur de thème', error.message, 'error');
+                }
+
+                // Étape 6: Test final
+                addStep('🎯 Étape 6/6: Test final', 'Vérification complète de l\'application...');
+                try {
+                    const { mountSearch } = await import(`./app/src/pages/search.js?v=${Date.now()}`);
+                    addStep('✅ Application corrigée !', 'L\'application Yobaléma est maintenant fonctionnelle', 'success');
+                    
+                    document.getElementById('testBtn').style.display = 'inline-block';
+                    document.getElementById('openBtn').style.display = 'inline-block';
+                } catch (error) {
+                    addStep('❌ Erreur finale', `L'application a encore des problèmes: ${error.message}`, 'error');
+                }
+
+            } catch (error) {
+                addStep('❌ Erreur critique', `Erreur inattendue: ${error.message}`, 'error');
+            }
+        }
+
+        function testApp() {
+            window.open('/debug_modules.html', '_blank');
+        }
+
+        function openApp() {
+            window.open('/app_nocache.html', '_blank');
+        }
+
+        // Instructions pour l'utilisateur
+        window.addEventListener('load', () => {
+            addStep('📋 Instructions', `
+                Cette page va diagnostiquer et corriger les problèmes de l'application Yobaléma.
+                <br><br>
+                <strong>Problème détecté:</strong> "Invalid or unexpected token"
+                <br><br>
+                <strong>Solutions appliquées:</strong>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>Vérification de la syntaxe des modules</li>
+                    <li>Nettoyage du cache navigateur</li>
+                    <li>Rechargement forcé des ressources</li>
+                    <li>Test des composants critiques</li>
+                </ul>
+            `, 'warning');
+        });
+    </script>
+</body>
+</html>

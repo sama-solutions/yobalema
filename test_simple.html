@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f3;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .error {
+            background: #fee;
+            border: 1px solid #fcc;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            color: #c00;
+        }
+        .success {
+            background: #efe;
+            border: 1px solid #cfc;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            color: #060;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Test Simple - Diagnostic Yobaléma</h1>
+        <p>Cette page teste les modules JavaScript un par un pour identifier le problème.</p>
+        
+        <div id="test-results">
+            <div class="loading">⏳ Tests en cours...</div>
+        </div>
+        
+        <button onclick="runTests()" style="background: #FF7A00; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+            🔄 Relancer les tests
+        </button>
+        
+        <div id="console-output" style="background: #000; color: #0f0; padding: 10px; border-radius: 5px; margin-top: 20px; font-family: monospace; max-height: 300px; overflow-y: auto;">
+            <div>🔍 Console de diagnostic...</div>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const console = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            const icon = {
+                info: '💬',
+                success: '✅',
+                error: '❌',
+                warning: '⚠️'
+            }[type] || '💬';
+            
+            const div = document.createElement('div');
+            div.innerHTML = `[${timestamp}] ${icon} ${message}`;
+            console.appendChild(div);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        async function testModule(name, path) {
+            log(`Test du module: ${name}`, 'info');
+            try {
+                const module = await import(path);
+                log(`✅ ${name}: OK`, 'success');
+                return { name, status: 'success', module };
+            } catch (error) {
+                log(`❌ ${name}: ${error.message}`, 'error');
+                return { name, status: 'error', error: error.message };
+            }
+        }
+
+        async function runTests() {
+            const resultsContainer = document.getElementById('test-results');
+            resultsContainer.innerHTML = '<div class="loading">⏳ Tests en cours...</div>';
+            
+            log('🚀 Démarrage des tests...', 'info');
+            
+            const tests = [
+                ['Theme Service', './app/src/services/theme.js'],
+                ['Theme Selector', './app/src/components/theme-selector.js'],
+                ['Mobile Theme Selector', './app/src/components/mobile-theme-selector.js'],
+                ['Search Page', './app/src/pages/search.js'],
+                ['Search Results', './app/src/pages/search-results.js'],
+                ['Trip Details', './app/src/pages/trip-details.js'],
+                ['Confirm Page', './app/src/pages/confirm.js'],
+                ['Auth Page', './app/src/pages/auth.js'],
+                ['Profile Page', './app/src/pages/profile.js'],
+                ['Messages Page', './app/src/pages/messages.js'],
+                ['Tracking Page', './app/src/pages/tracking.js']
+            ];
+            
+            const results = [];
+            
+            for (const [name, path] of tests) {
+                const result = await testModule(name, path);
+                results.push(result);
+                await new Promise(resolve => setTimeout(resolve, 100)); // Petite pause
+            }
+            
+            // Afficher les résultats
+            let html = '<h3>📊 Résultats des Tests</h3>';
+            let successCount = 0;
+            let errorCount = 0;
+            
+            results.forEach(result => {
+                if (result.status === 'success') {
+                    successCount++;
+                    html += `<div class="test-result success">✅ ${result.name}: OK</div>`;
+                } else {
+                    errorCount++;
+                    html += `<div class="test-result error">❌ ${result.name}: ${result.error}</div>`;
+                }
+            });
+            
+            html += `<div class="test-result" style="background: #f0f8ff; border-color: #0066cc;">
+                📈 Résumé: ${successCount} succès, ${errorCount} erreurs
+            </div>`;
+            
+            if (errorCount === 0) {
+                html += '<div class="success">🎉 Tous les tests sont passés ! L\'application devrait fonctionner.</div>';
+                log('🎉 Tous les tests réussis !', 'success');
+            } else {
+                html += '<div class="error">⚠️ Des erreurs ont été détectées. Voir les détails ci-dessus.</div>';
+                log(`⚠️ ${errorCount} erreurs détectées`, 'warning');
+            }
+            
+            resultsContainer.innerHTML = html;
+            log('✅ Tests terminés', 'success');
+        }
+
+        // Lancer les tests automatiquement
+        window.addEventListener('load', () => {
+            setTimeout(runTests, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Modules - Yobaléma</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .module-test {
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .loading {
+            background: #fff3cd;
+            border-color: #ffeaa7;
+            color: #856404;
+        }
+        .error-details {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        button {
+            background: #FF7A00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #e66900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Debug des Modules JavaScript</h1>
+        <p>Ce script teste chaque module individuellement pour identifier l'erreur "Invalid or unexpected token".</p>
+        
+        <button onclick="testAllModules()">🚀 Tester tous les modules</button>
+        <button onclick="clearResults()">🗑️ Effacer les résultats</button>
+        
+        <div id="results"></div>
+        
+        <div id="summary" style="margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 5px; display: none;">
+            <h3>📊 Résumé</h3>
+            <div id="summary-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const modules = [
+            { name: 'Theme Service', path: './app/src/services/theme.js' },
+            { name: 'Theme Selector', path: './app/src/components/theme-selector.js' },
+            { name: 'Mobile Theme Selector', path: './app/src/components/mobile-theme-selector.js' },
+            { name: 'Search Page', path: './app/src/pages/search.js' },
+            { name: 'Search Results', path: './app/src/pages/search-results.js' },
+            { name: 'Trip Details', path: './app/src/pages/trip-details.js' },
+            { name: 'Confirm Page', path: './app/src/pages/confirm.js' },
+            { name: 'Auth Page', path: './app/src/pages/auth.js' },
+            { name: 'Profile Page', path: './app/src/pages/profile.js' },
+            { name: 'Messages Page', path: './app/src/pages/messages.js' },
+            { name: 'Tracking Page', path: './app/src/pages/tracking.js' }
+        ];
+
+        let testResults = [];
+
+        async function testModule(module) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'module-test loading';
+            resultDiv.innerHTML = `
+                <strong>${module.name}</strong><br>
+                <small>${module.path}</small><br>
+                ⏳ Test en cours...
+            `;
+            
+            document.getElementById('results').appendChild(resultDiv);
+
+            try {
+                console.log(`Testing module: ${module.name}`);
+                
+                // Tester l'import du module
+                const moduleObj = await import(module.path);
+                
+                // Vérifier que le module a des exports
+                const exports = Object.keys(moduleObj);
+                
+                resultDiv.className = 'module-test success';
+                resultDiv.innerHTML = `
+                    <strong>✅ ${module.name}</strong><br>
+                    <small>${module.path}</small><br>
+                    Exports: ${exports.join(', ') || 'default'}
+                `;
+                
+                return { module, success: true, exports };
+                
+            } catch (error) {
+                console.error(`Error in module ${module.name}:`, error);
+                
+                resultDiv.className = 'module-test error';
+                resultDiv.innerHTML = `
+                    <strong>❌ ${module.name}</strong><br>
+                    <small>${module.path}</small><br>
+                    <strong>Erreur:</strong> ${error.message}
+                    <div class="error-details">${error.stack || error.toString()}</div>
+                `;
+                
+                return { module, success: false, error: error.message, stack: error.stack };
+            }
+        }
+
+        async function testAllModules() {
+            document.getElementById('results').innerHTML = '<h2>🧪 Tests en cours...</h2>';
+            document.getElementById('summary').style.display = 'none';
+            testResults = [];
+
+            for (const module of modules) {
+                const result = await testModule(module);
+                testResults.push(result);
+                
+                // Petite pause pour voir les résultats en temps réel
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+
+            showSummary();
+        }
+
+        function showSummary() {
+            const successCount = testResults.filter(r => r.success).length;
+            const errorCount = testResults.filter(r => !r.success).length;
+            
+            const summaryDiv = document.getElementById('summary');
+            const summaryContent = document.getElementById('summary-content');
+            
+            let html = `
+                <p><strong>Total:</strong> ${testResults.length} modules</p>
+                <p><strong>Succès:</strong> ${successCount}</p>
+                <p><strong>Erreurs:</strong> ${errorCount}</p>
+            `;
+            
+            if (errorCount > 0) {
+                html += '<h4>🚨 Modules avec erreurs:</h4><ul>';
+                testResults.filter(r => !r.success).forEach(result => {
+                    html += `<li><strong>${result.module.name}:</strong> ${result.error}</li>`;
+                });
+                html += '</ul>';
+                
+                html += '<h4>💡 Actions recommandées:</h4><ul>';
+                html += '<li>Vérifier la syntaxe des modules en erreur</li>';
+                html += '<li>Corriger les erreurs de syntaxe JavaScript</li>';
+                html += '<li>Vérifier les imports/exports</li>';
+                html += '<li>Redémarrer le serveur après correction</li>';
+                html += '</ul>';
+            } else {
+                html += '<p style="color: green;"><strong>🎉 Tous les modules sont valides !</strong></p>';
+                html += '<p>Le problème pourrait venir d\\'ailleurs:</p>';
+                html += '<ul>';
+                html += '<li>Cache du navigateur</li>';
+                html += '<li>Problème de réseau</li>';
+                html += '<li>Conflit avec d\\'autres scripts</li>';
+                html += '</ul>';
+            }
+            
+            summaryContent.innerHTML = html;
+            summaryDiv.style.display = 'block';
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('summary').style.display = 'none';
+            testResults = [];
+        }
+
+        // Test automatique au chargement
+        window.addEventListener('load', () => {
+            setTimeout(testAllModules, 1000);
+        });
+    </script>
+</body>
+</html>

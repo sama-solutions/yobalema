@@ -7,12 +7,10 @@
     <title>Yobaléma PWA</title>
     <link rel="manifest" href="/app/manifest.webmanifest" />
     <link rel="icon" href="/app/public/icons/icon-192.png" />
+    
     <!-- Styles de production -->
     <link rel="stylesheet" href="/app/src/styles/production.css" />
-
-    <!-- Styles neumorphiques -->
     <link rel="stylesheet" href="/app/src/styles/neumorphic.css" />
-    <!-- Corrections mobiles -->
     <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css" />
     
     <!-- Leaflet (carte interactive) -->
@@ -24,62 +22,131 @@
       <div class="min-h-screen flex items-center justify-center">
         <div class="text-center">
           <h1 class="text-3xl font-bold text-primary mb-4">Yobaléma</h1>
-          <p class="text-gray-600">Chargement en cours...</p>
+          <p class="text-gray-600" id="loading-status">Chargement en cours...</p>
+          <div id="error-container" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+            <h2 class="font-bold mb-2">Erreur de chargement</h2>
+            <p id="error-message"></p>
+            <div class="mt-4 space-x-2">
+              <button onclick="location.reload()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                Recharger
+              </button>
+              <button onclick="window.location.href='/fix_app.html'" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                Diagnostic
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     
     <script type="module">
-      console.log('Starting Yobaléma PWA...');
+      console.log('🚀 Démarrage de Yobaléma PWA...');
       
-      // Import avec gestion d'erreur
+      const loadingStatus = document.getElementById('loading-status');
+      const errorContainer = document.getElementById('error-container');
+      const errorMessage = document.getElementById('error-message');
+      
+      function showError(message, details = '') {
+        console.error('❌ Erreur:', message, details);
+        loadingStatus.style.display = 'none';
+        errorMessage.textContent = `${message}${details ? '\\n\\nDétails: ' + details : ''}`;
+        errorContainer.classList.remove('hidden');
+      }
+      
+      function updateStatus(message) {
+        console.log('📝', message);
+        loadingStatus.textContent = message;
+      }
+      
+      // Fonction pour charger les modules avec retry
+      async function loadModuleWithRetry(path, retries = 3) {
+        for (let i = 0; i < retries; i++) {
+          try {
+            const timestamp = Date.now() + i; // Cache busting
+            return await import(`${path}?v=${timestamp}`);
+          } catch (error) {
+            console.warn(`Tentative ${i + 1}/${retries} échouée pour ${path}:`, error.message);
+            if (i === retries - 1) throw error;
+            await new Promise(resolve => setTimeout(resolve, 500 * (i + 1)));
+          }
+        }
+      }
+      
       try {
-        // Initialiser le service de thème en premier
-        const { themeService } = await import('./src/services/theme.js');
-        const { addThemeSelectorToPage } = await import('./src/components/theme-selector.js');
+        // Étape 1: Charger le service de thème
+        updateStatus('Chargement du service de thème...');
+        const themeModule = await loadModuleWithRetry('./src/services/theme.js');
+        const { themeService } = themeModule;
+        console.log('✅ Service de thème chargé');
+        
+        // Étape 2: Charger le sélecteur de thème
+        updateStatus('Chargement du sélecteur de thème...');
+        const selectorModule = await loadModuleWithRetry('./src/components/theme-selector.js');
+        const { addThemeSelectorToPage } = selectorModule;
+        console.log('✅ Sélecteur de thème chargé');
         
         // Ajouter le sélecteur de thème
         addThemeSelectorToPage({ compact: true, position: 'top-right' });
         
-        const { mountSearch } = await import('./src/pages/search.js');
-        const { mountSearchResults } = await import('./src/pages/search-results.js');
-        const { mountTripDetails } = await import('./src/pages/trip-details.js');
-        const { mountConfirm } = await import('./src/pages/confirm.js');
-        const { mountAuth } = await import('./src/pages/auth.js');
-        const { mountProfile } = await import('./src/pages/profile.js');
-        const { mountMessages } = await import('./src/pages/messages.js');
-        const { mountTracking } = await import('./src/pages/tracking.js');
+        // Étape 3: Charger les pages
+        updateStatus('Chargement des pages...');
+        const [
+          searchModule,
+          searchResultsModule,
+          tripDetailsModule,
+          confirmModule,
+          authModule,
+          profileModule,
+          messagesModule,
+          trackingModule
+        ] = await Promise.all([
+          loadModuleWithRetry('./src/pages/search.js'),
+          loadModuleWithRetry('./src/pages/search-results.js'),
+          loadModuleWithRetry('./src/pages/trip-details.js'),
+          loadModuleWithRetry('./src/pages/confirm.js'),
+          loadModuleWithRetry('./src/pages/auth.js'),
+          loadModuleWithRetry('./src/pages/profile.js'),
+          loadModuleWithRetry('./src/pages/messages.js'),
+          loadModuleWithRetry('./src/pages/tracking.js')
+        ]);
         
-        console.log('All modules loaded successfully');
+        const { mountSearch } = searchModule;
+        const { mountSearchResults } = searchResultsModule;
+        const { mountTripDetails } = tripDetailsModule;
+        const { mountConfirm } = confirmModule;
+        const { mountAuth } = authModule;
+        const { mountProfile } = profileModule;
+        const { mountMessages } = messagesModule;
+        const { mountTracking } = trackingModule;
         
+        console.log('✅ Toutes les pages chargées');
+        
+        // Configuration des routes
         const routes = {
           '#/search': mountSearch,
           '#/results': mountSearchResults,
           '#/confirm': mountConfirm,
-          '#/auth/login': () => mountAuth(outlet, { mode: 'login' }),
-          '#/auth/register': () => mountAuth(outlet, { mode: 'register' }),
+          '#/auth/login': () => mountAuth(document.getElementById('app'), { mode: 'login' }),
+          '#/auth/register': () => mountAuth(document.getElementById('app'), { mode: 'register' }),
           '#/profile': mountProfile,
           '#/messages': mountMessages,
           '#/tracking': mountTracking,
         };
 
         function parseRoute(hash) {
-          // Supporte routes dynamiques: #/trip/:id
+          // Routes dynamiques
           if (hash.startsWith('#/trip/')) {
             const id = decodeURIComponent(hash.split('#/trip/')[1] || '');
             return { name: 'trip', params: { id } };
           }
-          // Supporte routes d'authentification: #/auth/:mode
           if (hash.startsWith('#/auth/')) {
             const mode = hash.split('#/auth/')[1] || 'login';
             return { name: 'auth', params: { mode } };
           }
-          // Supporte routes de messages: #/messages/:chatId
           if (hash.startsWith('#/messages/')) {
             const chatId = hash.split('#/messages/')[1] || null;
             return { name: 'messages', params: { chatId } };
           }
-          // Supporte routes de suivi: #/tracking/:tripId
           if (hash.startsWith('#/tracking/')) {
             const tripId = hash.split('#/tracking/')[1] || null;
             return { name: 'tracking', params: { tripId } };
@@ -89,65 +156,67 @@
 
         function render() {
           const outlet = document.getElementById('app');
-          outlet.innerHTML = '';
           const hash = window.location.hash || '#/search';
-          const r = parseRoute(hash);
+          const route = parseRoute(hash);
           
           try {
-            if (r.name === 'trip') {
-              mountTripDetails(outlet, r.params);
-            } else if (r.name === 'auth') {
-              mountAuth(outlet, r.params);
-            } else if (r.name === 'messages') {
-              mountMessages(outlet, r.params);
-            } else if (r.name === 'tracking') {
-              mountTracking(outlet, r.params);
+            outlet.innerHTML = '';
+            
+            if (route.name === 'trip') {
+              mountTripDetails(outlet, route.params);
+            } else if (route.name === 'auth') {
+              mountAuth(outlet, route.params);
+            } else if (route.name === 'messages') {
+              mountMessages(outlet, route.params);
+            } else if (route.name === 'tracking') {
+              mountTracking(outlet, route.params);
             } else {
-              const page = routes[r.name] || routes['#/search'];
+              const page = routes[route.name] || routes['#/search'];
               page(outlet);
             }
           } catch (err) {
-            console.error('Error rendering page:', err);
+            console.error('❌ Erreur lors du rendu de la page:', err);
             outlet.innerHTML = `
               <div class="min-h-screen flex items-center justify-center">
-                <div class="text-center text-red-600">
-                  <h1 class="text-2xl font-bold mb-4">Erreur de chargement</h1>
-                  <p>${err.message}</p>
-                  <button onclick="location.reload()" class="mt-4 bg-primary text-white px-4 py-2 rounded">
-                    Recharger
-                  </button>
+                <div class="text-center text-red-600 max-w-md mx-auto p-6">
+                  <h1 class="text-2xl font-bold mb-4">Erreur de rendu</h1>
+                  <p class="mb-4">${err.message}</p>
+                  <div class="space-y-2">
+                    <button onclick="location.reload()" class="block w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90">
+                      Recharger
+                    </button>
+                    <button onclick="window.location.hash='#/search'" class="block w-full bg-gray-500 text-white px-4 py-2 rounded hover:bg-opacity-90">
+                      Retour à l'accueil
+                    </button>
+                  </div>
                 </div>
               </div>
             `;
           }
         }
 
+        // Écouter les changements de route
         window.addEventListener('hashchange', render);
         
-        // Initial render
+        // Rendu initial
+        updateStatus('Initialisation de l\'interface...');
         render();
         
-        // PWA registration
+        // Enregistrement du Service Worker
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('/app/src/sw.js').catch(console.warn);
         }
         
-        console.log('Yobaléma PWA initialized successfully');
+        console.log('🎉 Yobaléma PWA initialisé avec succès !');
         
       } catch (err) {
-        console.error('Failed to load modules:', err);
-        document.getElementById('app').innerHTML = `
-          <div class="min-h-screen flex items-center justify-center">
-            <div class="text-center">
-              <h1 class="text-3xl font-bold text-red-600 mb-4">Erreur de chargement</h1>
-              <p class="text-gray-600 mb-4">Impossible de charger l'application</p>
-              <p class="text-sm text-gray-500">${err.message}</p>
-              <button onclick="location.reload()" class="mt-4 bg-primary text-white px-4 py-2 rounded">
-                Recharger
-              </button>
-            </div>
-          </div>
-        `;
+        showError('Impossible de charger l\'application', err.message);
+        
+        // Diagnostic automatique
+        setTimeout(() => {
+          console.log('🔧 Lancement du diagnostic automatique...');
+          window.location.href = '/fix_app.html';
+        }, 5000);
       }
     </script>
   </body>

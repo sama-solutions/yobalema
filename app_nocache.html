@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yobaléma PWA - Sans Cache</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css?v=1">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css?v=1">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css?v=1">
+</head>
+<body class="neu-container font-sans transition-colors duration-300">
+    <div id="app">
+        <div class="min-h-screen flex items-center justify-center">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold text-primary mb-4">Yobaléma</h1>
+                <p class="text-gray-600">Chargement en cours...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        console.log('Starting Yobaléma PWA...');
+        
+        // Générer un timestamp pour éviter le cache
+        const timestamp = Date.now();
+        
+        // Import avec gestion d'erreur et cache busting
+        try {
+            // Initialiser le service de thème en premier
+            const { themeService } = await import(`./app/src/services/theme.js?v=${timestamp}`);
+            const { addThemeSelectorToPage } = await import(`./app/src/components/theme-selector.js?v=${timestamp}`);
+            
+            // Ajouter le sélecteur de thème
+            addThemeSelectorToPage({ compact: true, position: 'top-right' });
+            
+            const { mountSearch } = await import(`./app/src/pages/search.js?v=${timestamp}`);
+            const { mountSearchResults } = await import(`./app/src/pages/search-results.js?v=${timestamp}`);
+            const { mountTripDetails } = await import(`./app/src/pages/trip-details.js?v=${timestamp}`);
+            const { mountConfirm } = await import(`./app/src/pages/confirm.js?v=${timestamp}`);
+            const { mountAuth } = await import(`./app/src/pages/auth.js?v=${timestamp}`);
+            const { mountProfile } = await import(`./app/src/pages/profile.js?v=${timestamp}`);
+            const { mountMessages } = await import(`./app/src/pages/messages.js?v=${timestamp}`);
+            const { mountTracking } = await import(`./app/src/pages/tracking.js?v=${timestamp}`);
+            
+            console.log('All modules loaded successfully');
+            
+            const routes = {
+                '#/search': mountSearch,
+                '#/results': mountSearchResults,
+                '#/confirm': mountConfirm,
+                '#/auth/login': () => mountAuth(outlet, { mode: 'login' }),
+                '#/auth/register': () => mountAuth(outlet, { mode: 'register' }),
+                '#/profile': mountProfile,
+                '#/messages': mountMessages,
+                '#/tracking': mountTracking,
+            };
+
+            function parseRoute(hash) {
+                // Supporte routes dynamiques: #/trip/:id
+                if (hash.startsWith('#/trip/')) {
+                    const id = decodeURIComponent(hash.split('#/trip/')[1] || '');
+                    return { name: 'trip', params: { id } };
+                }
+                // Supporte routes d'authentification: #/auth/:mode
+                if (hash.startsWith('#/auth/')) {
+                    const mode = hash.split('#/auth/')[1] || 'login';
+                    return { name: 'auth', params: { mode } };
+                }
+                // Supporte routes de messages: #/messages/:chatId
+                if (hash.startsWith('#/messages/')) {
+                    const chatId = hash.split('#/messages/')[1] || null;
+                    return { name: 'messages', params: { chatId } };
+                }
+                // Supporte routes de suivi: #/tracking/:tripId
+                if (hash.startsWith('#/tracking/')) {
+                    const tripId = hash.split('#/tracking/')[1] || null;
+                    return { name: 'tracking', params: { tripId } };
+                }
+                return { name: hash || '#/search', params: {} };
+            }
+
+            function render() {
+                const outlet = document.getElementById('app');
+                outlet.innerHTML = '';
+                const hash = window.location.hash || '#/search';
+                const r = parseRoute(hash);
+                
+                try {
+                    if (r.name === 'trip') {
+                        mountTripDetails(outlet, r.params);
+                    } else if (r.name === 'auth') {
+                        mountAuth(outlet, r.params);
+                    } else if (r.name === 'messages') {
+                        mountMessages(outlet, r.params);
+                    } else if (r.name === 'tracking') {
+                        mountTracking(outlet, r.params);
+                    } else {
+                        const page = routes[r.name] || routes['#/search'];
+                        page(outlet);
+                    }
+                } catch (err) {
+                    console.error('Error rendering page:', err);
+                    outlet.innerHTML = `
+                        <div class="min-h-screen flex items-center justify-center">
+                            <div class="text-center text-red-600">
+                                <h1 class="text-2xl font-bold mb-4">Erreur de chargement</h1>
+                                <p>${err.message}</p>
+                                <button onclick="location.reload()" class="mt-4 bg-primary text-white px-4 py-2 rounded">
+                                    Recharger
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            window.addEventListener('hashchange', render);
+            
+            // Initial render
+            render();
+            
+            // PWA registration
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/app/src/sw.js').catch(console.warn);
+            }
+            
+            console.log('Yobaléma PWA initialized successfully');
+            
+        } catch (err) {
+            console.error('Failed to load modules:', err);
+            document.getElementById('app').innerHTML = `
+                <div class="min-h-screen flex items-center justify-center">
+                    <div class="text-center">
+                        <h1 class="text-3xl font-bold text-red-600 mb-4">Erreur de chargement</h1>
+                        <p class="text-gray-600 mb-4">Impossible de charger l'application</p>
+                        <p class="text-sm text-gray-500 mb-4">${err.message}</p>
+                        <div class="space-y-2">
+                            <button onclick="location.reload()" class="block mx-auto bg-primary text-white px-4 py-2 rounded">
+                                Recharger
+                            </button>
+                            <button onclick="window.location.href='/debug_modules.html'" class="block mx-auto bg-blue-500 text-white px-4 py-2 rounded">
+                                Diagnostic
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
