@@ -168,7 +168,7 @@ export function mountTripDetails(root, params) {
           </div>
           
           <div class="mt-4 flex space-x-2">
-            <button id="contact-driver" class="flex-1 bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors">
+            <button id="contact-driver" class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors">
               <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-3.582 8-8 8a8.955 8.955 0 01-4.126-.98L3 20l1.98-5.874A8.955 8.955 0 013 12c0-4.418 3.582-8 8-8s8 3.582 8 8z"></path>
               </svg>
@@ -347,7 +347,8 @@ function initializeTripDetailsFeatures(container, trip) {
 
   // Contact conducteur
   contactBtn.addEventListener('click', () => {
-    showNotification(`Message envoyé à ${trip.driver.name}`, 'success');
+    // Rediriger vers la messagerie avec ce conducteur
+    window.location.hash = `#/messages/${trip.id}`;
   });
 
   // Appeler conducteur

@@ -12,12 +12,19 @@ export function mountSearch(root) {
           </div>
           <h1 class="text-lg font-bold text-gray-800">Yobaléma</h1>
         </div>
-        <button id="location-btn" class="p-2 text-gray-600 hover:text-primary transition-colors">
+        <div class="flex items-center space-x-2">
+          <button id="profile-btn" class="p-2 text-gray-600 hover:text-primary transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+          </button>
+          <button id="location-btn" class="p-2 text-gray-600 hover:text-primary transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
           </svg>
-        </button>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -160,6 +167,7 @@ function initializeBasicFeatures(container) {
   const swapBtn = container.querySelector('#swap-btn');
   const locationBtn = container.querySelector('#location-btn');
   const useLocationBtn = container.querySelector('#use-location');
+  const profileBtn = container.querySelector('#profile-btn');
   const popularRoutes = container.querySelectorAll('[data-from]');
 
   // Définir la date par défaut à aujourd'hui
@@ -297,6 +305,18 @@ function initializeBasicFeatures(container) {
 
   locationBtn.addEventListener('click', useCurrentLocation);
   useLocationBtn.addEventListener('click', useCurrentLocation);
+
+  // Bouton profil
+  profileBtn.addEventListener('click', () => {
+    // Vérifier si l'utilisateur est connecté
+    const isAuthenticated = localStorage.getItem('yobalema_auth') === 'true';
+    
+    if (isAuthenticated) {
+      window.location.hash = '#/profile';
+    } else {
+      window.location.hash = '#/auth/login';
+    }
+  });
 
   // Trajets populaires
   popularRoutes.forEach(route => {
