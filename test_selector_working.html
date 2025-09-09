@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sélecteur Fonctionnel - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .test-button {
+            background: linear-gradient(45deg, #FF7A00, #e66900);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        .info {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="neu-container">
+    <div class="container">
+        <h1>🎨 Test du Sélecteur de Thème Corrigé</h1>
+        <p>Cette page teste la version corrigée du sélecteur de thème avec styles inline.</p>
+        
+        <div id="status" class="status info">
+            ⏳ Initialisation en cours...
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="test-button" onclick="addCompactSelector()">
+                🎛️ Ajouter Sélecteur Compact
+            </button>
+            <button class="test-button" onclick="addFullSelector()">
+                🎨 Ajouter Sélecteur Complet
+            </button>
+            <button class="test-button" onclick="testThemeToggle()">
+                🌙 Tester Basculement Thème
+            </button>
+            <button class="test-button" onclick="testNeumorphicToggle()">
+                ✨ Tester Neumorphique
+            </button>
+            <button class="test-button" onclick="clearSelectors()">
+                🗑️ Supprimer Sélecteurs
+            </button>
+        </div>
+        
+        <div id="theme-info" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <h3>📊 Informations du Thème</h3>
+            <div id="theme-details">Chargement...</div>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+            <h3>🔍 Instructions</h3>
+            <ul style="text-align: left;">
+                <li>Cliquez sur "Ajouter Sélecteur Compact" pour voir le sélecteur minimal</li>
+                <li>Cliquez sur "Ajouter Sélecteur Complet" pour voir toutes les options</li>
+                <li>Le sélecteur devrait apparaître en haut à droite de l'écran</li>
+                <li>Testez les boutons de basculement pour vérifier le fonctionnement</li>
+                <li>Les changements de thème devraient être visibles immédiatement</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module">
+        let themeService, addThemeSelectorToPage;
+        
+        function updateStatus(message, type = 'info') {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+        
+        function updateThemeInfo() {
+            if (themeService) {
+                const state = themeService.getState();
+                const detailsEl = document.getElementById('theme-details');
+                detailsEl.innerHTML = `
+                    <p><strong>Thème actuel:</strong> ${state.theme}</p>
+                    <p><strong>Thème effectif:</strong> ${state.effectiveTheme}</p>
+                    <p><strong>Neumorphique:</strong> ${state.isNeumorphic ? 'Activé' : 'Désactivé'}</p>
+                    <p><strong>Thème système:</strong> ${state.systemTheme}</p>
+                    <p><strong>Sélecteurs présents:</strong> ${document.querySelectorAll('#theme-selector-widget').length}</p>
+                `;
+            }
+        }
+        
+        async function initialize() {
+            try {
+                updateStatus('🔄 Chargement du service de thème...', 'info');
+                
+                // Charger le service de thème
+                const themeModule = await import('./app/src/services/theme.js');
+                themeService = themeModule.themeService;
+                updateStatus('✅ Service de thème chargé', 'success');
+                
+                // Charger le sélecteur de thème corrigé
+                const selectorModule = await import('./app/src/components/theme-selector.js');
+                addThemeSelectorToPage = selectorModule.addThemeSelectorToPage;
+                updateStatus('✅ Sélecteur de thème chargé et prêt !', 'success');
+                
+                // S'abonner aux changements
+                themeService.subscribe(() => {
+                    updateThemeInfo();
+                });
+                
+                updateThemeInfo();
+                
+            } catch (error) {
+                updateStatus(`❌ Erreur: ${error.message}`, 'error');
+                console.error('Erreur d\\'initialisation:', error);
+            }
+        }
+        
+        // Fonctions de test
+        window.addCompactSelector = function() {
+            try {
+                // Supprimer les sélecteurs existants
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                
+                // Ajouter le sélecteur compact
+                addThemeSelectorToPage({ compact: true, position: 'top-right' });
+                updateStatus('✅ Sélecteur compact ajouté', 'success');
+                updateThemeInfo();
+            } catch (error) {
+                updateStatus(`❌ Erreur sélecteur compact: ${error.message}`, 'error');
+            }
+        };
+        
+        window.addFullSelector = function() {
+            try {
+                // Supprimer les sélecteurs existants
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                
+                // Ajouter le sélecteur complet
+                addThemeSelectorToPage({ compact: false, position: 'top-right' });
+                updateStatus('✅ Sélecteur complet ajouté', 'success');
+                updateThemeInfo();
+            } catch (error) {
+                updateStatus(`❌ Erreur sélecteur complet: ${error.message}`, 'error');
+            }
+        };
+        
+        window.testThemeToggle = function() {
+            try {
+                if (themeService) {
+                    const oldTheme = themeService.getState().effectiveTheme;
+                    themeService.toggleTheme();
+                    const newTheme = themeService.getState().effectiveTheme;
+                    updateStatus(`✅ Thème basculé: ${oldTheme} → ${newTheme}`, 'success');
+                } else {
+                    updateStatus('❌ Service de thème non disponible', 'error');
+                }
+            } catch (error) {
+                updateStatus(`❌ Erreur basculement thème: ${error.message}`, 'error');
+            }
+        };
+        
+        window.testNeumorphicToggle = function() {
+            try {
+                if (themeService) {
+                    const oldState = themeService.getState().isNeumorphic;
+                    themeService.toggleNeumorphic();
+                    const newState = themeService.getState().isNeumorphic;
+                    updateStatus(`✅ Neumorphique basculé: ${oldState ? 'Activé' : 'Désactivé'} → ${newState ? 'Activé' : 'Désactivé'}`, 'success');
+                } else {
+                    updateStatus('❌ Service de thème non disponible', 'error');
+                }
+            } catch (error) {
+                updateStatus(`❌ Erreur basculement neumorphique: ${error.message}`, 'error');
+            }
+        };
+        
+        window.clearSelectors = function() {
+            const selectors = document.querySelectorAll('#theme-selector-widget');
+            selectors.forEach(el => el.remove());
+            updateStatus(`🗑️ ${selectors.length} sélecteur(s) supprimé(s)`, 'info');
+            updateThemeInfo();
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateThemeInfo, 3000);
+        
+        // Initialisation
+        initialize();
+    </script>
+</body>
+</html>

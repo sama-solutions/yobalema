@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sélecteur de Thème - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/production.css">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        .success {
+            border-color: #4CAF50;
+            background: #f1f8e9;
+        }
+        .error {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+        .warning {
+            border-color: #ff9800;
+            background: #fff3e0;
+        }
+        .info {
+            border-color: #2196F3;
+            background: #e3f2fd;
+        }
+        button {
+            background: #FF7A00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #e66900;
+        }
+        .debug-info {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="neu-container">
+    <div class="test-container">
+        <h1>🎨 Test du Sélecteur de Thème</h1>
+        <p>Cette page teste spécifiquement le fonctionnement du sélecteur de thème.</p>
+        
+        <div id="test-results"></div>
+        
+        <div class="test-section info">
+            <h3>🎛️ Actions de Test</h3>
+            <button onclick="testThemeService()">Test Service de Thème</button>
+            <button onclick="testThemeSelector()">Test Sélecteur de Thème</button>
+            <button onclick="addCompactSelector()">Ajouter Sélecteur Compact</button>
+            <button onclick="addFullSelector()">Ajouter Sélecteur Complet</button>
+            <button onclick="toggleTheme()">Basculer Thème</button>
+            <button onclick="toggleNeumorphic()">Basculer Neumorphique</button>
+            <button onclick="clearSelectors()">Supprimer Sélecteurs</button>
+        </div>
+        
+        <div class="test-section" id="debug-section">
+            <h3>🔍 Informations de Debug</h3>
+            <div id="debug-info" class="debug-info">Chargement...</div>
+        </div>
+        
+        <div class="test-section" id="theme-info">
+            <h3>📊 État du Thème</h3>
+            <div id="theme-state" class="debug-info">Chargement...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        let themeService, themeUtils, addThemeSelectorToPage;
+        
+        function log(message, type = 'info') {
+            const resultsContainer = document.getElementById('test-results');
+            const section = document.createElement('div');
+            section.className = `test-section ${type}`;
+            section.innerHTML = `
+                <strong>${new Date().toLocaleTimeString()}</strong> - ${message}
+            `;
+            resultsContainer.appendChild(section);
+            
+            console.log(`[${type.toUpperCase()}]`, message);
+        }
+        
+        function updateDebugInfo() {
+            const debugInfo = document.getElementById('debug-info');
+            const themeState = document.getElementById('theme-state');
+            
+            // Informations générales
+            debugInfo.textContent = `
+Largeur écran: ${window.innerWidth}px
+Type d'appareil: ${window.innerWidth < 640 ? 'Mobile' : 'Desktop'}
+Sélecteurs présents: ${document.querySelectorAll('#theme-selector-widget').length}
+Body classes: ${document.body.className}
+HTML classes: ${document.documentElement.className}
+            `;
+            
+            // État du thème
+            if (themeService) {
+                const state = themeService.getState();
+                themeState.textContent = `
+Thème actuel: ${state.theme}
+Thème effectif: ${state.effectiveTheme}
+Neumorphique: ${state.isNeumorphic}
+Thème système: ${state.systemTheme}
+                `;
+            } else {
+                themeState.textContent = 'Service de thème non chargé';
+            }
+        }
+        
+        async function initializeTest() {
+            try {
+                log('🚀 Initialisation du test...', 'info');
+                
+                // Charger le service de thème
+                const themeModule = await import('./app/src/services/theme.js');
+                themeService = themeModule.themeService;
+                themeUtils = themeModule.themeUtils;
+                log('✅ Service de thème chargé', 'success');
+                
+                // Charger le sélecteur de thème
+                const selectorModule = await import('./app/src/components/theme-selector.js');
+                addThemeSelectorToPage = selectorModule.addThemeSelectorToPage;
+                log('✅ Sélecteur de thème chargé', 'success');
+                
+                // S'abonner aux changements
+                themeService.subscribe((state) => {
+                    log(`🎨 Thème changé: ${state.effectiveTheme}, Neumorphique: ${state.isNeumorphic}`, 'info');
+                    updateDebugInfo();
+                });
+                
+                updateDebugInfo();
+                log('🎉 Initialisation terminée avec succès', 'success');
+                
+            } catch (error) {
+                log(`❌ Erreur d'initialisation: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+        
+        // Fonctions de test
+        window.testThemeService = function() {
+            if (!themeService) {
+                log('❌ Service de thème non disponible', 'error');
+                return;
+            }
+            
+            try {
+                const state = themeService.getState();
+                log(`✅ Service de thème fonctionnel - Thème: ${state.effectiveTheme}`, 'success');
+                updateDebugInfo();
+            } catch (error) {
+                log(`❌ Erreur service de thème: ${error.message}`, 'error');
+            }
+        };
+        
+        window.testThemeSelector = function() {
+            if (!addThemeSelectorToPage) {
+                log('❌ Fonction addThemeSelectorToPage non disponible', 'error');
+                return;
+            }
+            
+            try {
+                // Supprimer les sélecteurs existants
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                
+                // Ajouter un nouveau sélecteur
+                addThemeSelectorToPage({ compact: true, position: 'top-right' });
+                
+                const selector = document.getElementById('theme-selector-widget');
+                if (selector) {
+                    log('✅ Sélecteur de thème ajouté avec succès', 'success');
+                    log(`📍 Position: ${selector.className}`, 'info');
+                } else {
+                    log('❌ Sélecteur de thème non trouvé après ajout', 'error');
+                }
+                updateDebugInfo();
+            } catch (error) {
+                log(`❌ Erreur ajout sélecteur: ${error.message}`, 'error');
+            }
+        };
+        
+        window.addCompactSelector = function() {
+            try {
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                addThemeSelectorToPage({ compact: true, position: 'top-right' });
+                log('✅ Sélecteur compact ajouté', 'success');
+                updateDebugInfo();
+            } catch (error) {
+                log(`❌ Erreur sélecteur compact: ${error.message}`, 'error');
+            }
+        };
+        
+        window.addFullSelector = function() {
+            try {
+                document.querySelectorAll('#theme-selector-widget').forEach(el => el.remove());
+                addThemeSelectorToPage({ compact: false, position: 'top-right' });
+                log('✅ Sélecteur complet ajouté', 'success');
+                updateDebugInfo();
+            } catch (error) {
+                log(`❌ Erreur sélecteur complet: ${error.message}`, 'error');
+            }
+        };
+        
+        window.toggleTheme = function() {
+            if (!themeService) {
+                log('❌ Service de thème non disponible', 'error');
+                return;
+            }
+            
+            try {
+                themeService.toggleTheme();
+                log('✅ Thème basculé', 'success');
+            } catch (error) {
+                log(`❌ Erreur basculement thème: ${error.message}`, 'error');
+            }
+        };
+        
+        window.toggleNeumorphic = function() {
+            if (!themeService) {
+                log('❌ Service de thème non disponible', 'error');
+                return;
+            }
+            
+            try {
+                themeService.toggleNeumorphic();
+                log('✅ Mode neumorphique basculé', 'success');
+            } catch (error) {
+                log(`❌ Erreur basculement neumorphique: ${error.message}`, 'error');
+            }
+        };
+        
+        window.clearSelectors = function() {
+            const selectors = document.querySelectorAll('#theme-selector-widget');
+            selectors.forEach(el => el.remove());
+            log(`🗑️ ${selectors.length} sélecteur(s) supprimé(s)`, 'info');
+            updateDebugInfo();
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateDebugInfo, 2000);
+        
+        // Initialisation
+        initializeTest();
+    </script>
+</body>
+</html>

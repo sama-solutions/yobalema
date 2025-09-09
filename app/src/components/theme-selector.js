@@ -1,4 +1,4 @@
-// Sélecteur de thème neumorphique avec support mobile
+// Sélecteur de thème neumorphique avec support mobile - Version corrigée
 import { themeService, themeUtils } from '../services/theme.js';
 
 export function addThemeSelectorToPage(options = {}) {
@@ -8,8 +8,9 @@ export function addThemeSelectorToPage(options = {}) {
   } = options;
   
   // Vérifier si le sélecteur existe déjà
-  if (document.getElementById('theme-selector-widget')) {
-    return;
+  const existingSelector = document.getElementById('theme-selector-widget');
+  if (existingSelector) {
+    existingSelector.remove();
   }
   
   // Détecter si on est sur mobile et utiliser le sélecteur approprié
@@ -38,7 +39,22 @@ function addStandardThemeSelector(options = {}) {
 
   const selector = document.createElement('div');
   selector.id = 'theme-selector-widget';
-  selector.className = `fixed z-50 ${getPositionClasses(position)}`;
+  
+  // Styles inline pour s'assurer de la visibilité
+  const positionStyles = getPositionStyles(position);
+  selector.style.cssText = `
+    position: fixed;
+    z-index: 9999;
+    ${positionStyles}
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: ${compact ? '8px' : '16px'};
+    min-width: ${compact ? '120px' : '280px'};
+    transition: all 0.3s ease;
+  `;
   
   if (compact) {
     renderCompactSelector(selector);
@@ -51,21 +67,29 @@ function addStandardThemeSelector(options = {}) {
   // Initialiser les événements
   initializeThemeSelector(selector);
   
+  // Animation d'entrée
+  setTimeout(() => {
+    selector.style.transform = 'translateY(0) scale(1)';
+    selector.style.opacity = '1';
+  }, 100);
+  
   return selector;
 }
 
-function getPositionClasses(position) {
+function getPositionStyles(position) {
   switch (position) {
     case 'top-left':
-      return 'top-4 left-4';
+      return 'top: 20px; left: 20px;';
     case 'top-right':
-      return 'top-4 right-4';
+      return 'top: 20px; right: 20px;';
     case 'bottom-left':
-      return 'bottom-4 left-4';
+      return 'bottom: 20px; left: 20px;';
     case 'bottom-right':
-      return 'bottom-4 right-4';
+      return 'bottom: 20px; right: 20px;';
+    case 'center':
+      return 'top: 50%; left: 50%; transform: translate(-50%, -50%);';
     default:
-      return 'top-4 right-4';
+      return 'top: 20px; right: 20px;';
   }
 }
 
@@ -73,35 +97,89 @@ function renderCompactSelector(container) {
   const state = themeService.getState();
   
   container.innerHTML = `
-    <div class="${themeUtils.getClasses('card')} p-2">
-      <div class="flex items-center space-x-2">
-        <!-- Bouton de basculement de thème -->
-        <button id="theme-toggle" class="${themeUtils.getClasses('button')} p-2" title="Basculer le thème">
-          <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            ${state.effectiveTheme === 'dark' ? 
-              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>' :
-              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>'
-            }
-          </svg>
-        </button>
-        
-        <!-- Bouton neumorphique -->
-        <button id="neumorphic-toggle" class="${themeUtils.getClasses('button')} p-2" title="Basculer le mode neumorphique">
-          <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            ${state.isNeumorphic ? 
-              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>' :
-              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
-            }
-          </svg>
-        </button>
-        
-        <!-- Bouton de fermeture -->
-        <button id="close-theme-selector" class="${themeUtils.getClasses('button')} p-2" title="Fermer">
-          <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <!-- Bouton de basculement de thème -->
+      <button id="theme-toggle" style="
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+      " title="Basculer le thème">
+        <svg style="width: 20px; height: 20px; color: #4a5568;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${state.effectiveTheme === 'dark' ? 
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>' :
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>'
+          }
+        </svg>
+      </button>
+      
+      <!-- Bouton neumorphique -->
+      <button id="neumorphic-toggle" style="
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+      " title="Basculer le mode neumorphique">
+        <svg style="width: 20px; height: 20px; color: ${state.isNeumorphic ? '#FF7A00' : '#4a5568'};" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${state.isNeumorphic ? 
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>' :
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+          }
+        </svg>
+      </button>
+      
+      <!-- Bouton d'expansion -->
+      <button id="expand-selector" style="
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+      " title="Ouvrir le sélecteur complet">
+        <svg style="width: 20px; height: 20px; color: #4a5568;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+      </button>
+      
+      <!-- Bouton de fermeture -->
+      <button id="close-theme-selector" style="
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+      " title="Fermer">
+        <svg style="width: 20px; height: 20px; color: #4a5568;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
   `;
 }
@@ -110,71 +188,165 @@ function renderFullSelector(container) {
   const state = themeService.getState();
   
   container.innerHTML = `
-    <div class="${themeUtils.getClasses('card')} p-4 min-w-64">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-semibold neu-text-primary">Apparence</h3>
-        <button id="close-theme-selector" class="${themeUtils.getClasses('button')} p-1 w-8 h-8">
-          <svg class="w-4 h-4 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div style="padding: 8px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #2d3748;">Apparence</h3>
+        <button id="close-theme-selector" style="
+          background: rgba(255, 255, 255, 0.8);
+          border: none;
+          border-radius: 6px;
+          padding: 4px;
+          cursor: pointer;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+          <svg style="width: 16px; height: 16px; color: #4a5568;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
       
       <!-- Sélection de thème -->
-      <div class="mb-4">
-        <label class="block text-sm font-medium neu-text-secondary mb-2">
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 500; color: #4a5568; margin-bottom: 8px;">
           Thème
         </label>
-        <div class="grid grid-cols-3 gap-2">
-          <button class="theme-option ${themeUtils.getClasses('button')} p-3 text-center ${state.theme === 'light' ? 'ring-2 ring-primary' : ''}" data-theme="light">
-            <div class="w-6 h-6 bg-white border-2 border-gray-300 rounded-full mx-auto mb-1"></div>
-            <span class="text-xs neu-text-primary">Clair</span>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <button class="theme-option" data-theme="light" style="
+            background: rgba(255, 255, 255, 0.8);
+            border: ${state.theme === 'light' ? '2px solid #FF7A00' : '1px solid #e2e8f0'};
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+          ">
+            <div style="width: 24px; height: 24px; background: white; border: 2px solid #e2e8f0; border-radius: 50%; margin: 0 auto 4px;"></div>
+            <span style="font-size: 12px; color: #2d3748;">Clair</span>
           </button>
-          <button class="theme-option ${themeUtils.getClasses('button')} p-3 text-center ${state.theme === 'dark' ? 'ring-2 ring-primary' : ''}" data-theme="dark">
-            <div class="w-6 h-6 bg-gray-800 border-2 border-gray-600 rounded-full mx-auto mb-1"></div>
-            <span class="text-xs neu-text-primary">Sombre</span>
+          <button class="theme-option" data-theme="dark" style="
+            background: rgba(255, 255, 255, 0.8);
+            border: ${state.theme === 'dark' ? '2px solid #FF7A00' : '1px solid #e2e8f0'};
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+          ">
+            <div style="width: 24px; height: 24px; background: #2d3748; border: 2px solid #4a5568; border-radius: 50%; margin: 0 auto 4px;"></div>
+            <span style="font-size: 12px; color: #2d3748;">Sombre</span>
           </button>
-          <button class="theme-option ${themeUtils.getClasses('button')} p-3 text-center ${state.theme === 'auto' ? 'ring-2 ring-primary' : ''}" data-theme="auto">
-            <div class="w-6 h-6 bg-gradient-to-r from-white to-gray-800 border-2 border-gray-400 rounded-full mx-auto mb-1"></div>
-            <span class="text-xs neu-text-primary">Auto</span>
+          <button class="theme-option" data-theme="auto" style="
+            background: rgba(255, 255, 255, 0.8);
+            border: ${state.theme === 'auto' ? '2px solid #FF7A00' : '1px solid #e2e8f0'};
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+          ">
+            <div style="width: 24px; height: 24px; background: linear-gradient(to right, white 50%, #2d3748 50%); border: 2px solid #9ca3af; border-radius: 50%; margin: 0 auto 4px;"></div>
+            <span style="font-size: 12px; color: #2d3748;">Auto</span>
           </button>
         </div>
       </div>
       
       <!-- Mode neumorphique -->
-      <div class="mb-4">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium neu-text-primary">Mode neumorphique</span>
-          <button id="neumorphic-toggle" class="${themeUtils.getClasses('button')} relative w-12 h-6 rounded-full transition-colors ${state.isNeumorphic ? 'bg-primary' : 'bg-gray-300 dark:bg-gray-600'}">
-            <div class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${state.isNeumorphic ? 'translate-x-6' : 'translate-x-0'}"></div>
+      <div style="margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 14px; font-weight: 500; color: #2d3748;">Mode neumorphique</span>
+          <button id="neumorphic-toggle" style="
+            position: relative;
+            width: 48px;
+            height: 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: ${state.isNeumorphic ? '#FF7A00' : '#e2e8f0'};
+          ">
+            <div style="
+              position: absolute;
+              top: 2px;
+              left: ${state.isNeumorphic ? '26px' : '2px'};
+              width: 20px;
+              height: 20px;
+              background: white;
+              border-radius: 50%;
+              transition: all 0.2s ease;
+            "></div>
           </button>
         </div>
       </div>
       
       <!-- Aperçu -->
-      <div class="mb-4">
-        <label class="block text-sm font-medium neu-text-secondary mb-2">
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 14px; font-weight: 500; color: #4a5568; margin-bottom: 8px;">
           Aperçu
         </label>
-        <div class="${themeUtils.getClasses('card')} p-3">
-          <div class="flex items-center space-x-2 mb-2">
-            <div class="${themeUtils.getClasses('icon')} w-8 h-8">
-              <svg class="w-4 h-4 neu-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+        <div style="
+          background: rgba(255, 255, 255, 0.6);
+          border-radius: 12px;
+          padding: 12px;
+          border: 1px solid #e2e8f0;
+        ">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="
+              width: 32px;
+              height: 32px;
+              background: rgba(255, 122, 0, 0.1);
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            ">
+              <svg style="width: 16px; height: 16px; color: #FF7A00;" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z"></path>
               </svg>
             </div>
-            <span class="text-sm neu-text-primary">Exemple de texte</span>
+            <span style="font-size: 14px; color: #2d3748;">Exemple de texte</span>
           </div>
-          <button class="${themeUtils.getClasses('button')} text-sm px-3 py-1 neu-text-primary">
+          <button style="
+            background: rgba(255, 122, 0, 0.1);
+            border: 1px solid #FF7A00;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #FF7A00;
+            cursor: pointer;
+          ">
             Bouton exemple
           </button>
         </div>
       </div>
       
       <!-- Actions -->
-      <div class="flex space-x-2">
-        <button id="reset-theme" class="${themeUtils.getClasses('button')} flex-1 text-sm py-2 neu-text-secondary">
+      <div style="display: flex; gap: 8px;">
+        <button id="reset-theme" style="
+          flex: 1;
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid #e2e8f0;
+          border-radius: 6px;
+          padding: 8px;
+          font-size: 12px;
+          color: #4a5568;
+          cursor: pointer;
+        ">
           Réinitialiser
+        </button>
+        <button id="minimize-selector" style="
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid #e2e8f0;
+          border-radius: 6px;
+          padding: 8px;
+          font-size: 12px;
+          color: #4a5568;
+          cursor: pointer;
+        ">
+          Réduire
         </button>
       </div>
     </div>
@@ -188,6 +360,17 @@ function initializeThemeSelector(container) {
     themeToggle.addEventListener('click', () => {
       themeService.toggleTheme();
       updateThemeSelector(container);
+      showNotification('Thème basculé', 'success');
+    });
+    
+    // Effet hover
+    themeToggle.addEventListener('mouseenter', () => {
+      themeToggle.style.background = 'rgba(255, 122, 0, 0.1)';
+      themeToggle.style.transform = 'scale(1.05)';
+    });
+    themeToggle.addEventListener('mouseleave', () => {
+      themeToggle.style.background = 'rgba(255, 255, 255, 0.8)';
+      themeToggle.style.transform = 'scale(1)';
     });
   }
 
@@ -197,6 +380,15 @@ function initializeThemeSelector(container) {
     neumorphicToggle.addEventListener('click', () => {
       themeService.toggleNeumorphic();
       updateThemeSelector(container);
+      showNotification('Mode neumorphique basculé', 'success');
+    });
+    
+    // Effet hover
+    neumorphicToggle.addEventListener('mouseenter', () => {
+      neumorphicToggle.style.transform = 'scale(1.05)';
+    });
+    neumorphicToggle.addEventListener('mouseleave', () => {
+      neumorphicToggle.style.transform = 'scale(1)';
     });
   }
 
@@ -208,7 +400,18 @@ function initializeThemeSelector(container) {
       if (theme) {
         themeService.setTheme(theme);
         updateThemeSelector(container);
+        showNotification(`Thème changé: ${theme}`, 'success');
       }
+    });
+    
+    // Effet hover
+    option.addEventListener('mouseenter', () => {
+      option.style.transform = 'scale(1.02)';
+      option.style.background = 'rgba(255, 122, 0, 0.05)';
+    });
+    option.addEventListener('mouseleave', () => {
+      option.style.transform = 'scale(1)';
+      option.style.background = 'rgba(255, 255, 255, 0.8)';
     });
   });
 
@@ -219,6 +422,25 @@ function initializeThemeSelector(container) {
       themeService.setTheme('light');
       themeService.setNeumorphic(true);
       updateThemeSelector(container);
+      showNotification('Thème réinitialisé', 'success');
+    });
+  }
+
+  // Bouton d'expansion
+  const expandButton = container.querySelector('#expand-selector');
+  if (expandButton) {
+    expandButton.addEventListener('click', () => {
+      container.remove();
+      addStandardThemeSelector({ position: 'top-right', compact: false });
+    });
+  }
+
+  // Bouton de minimisation
+  const minimizeButton = container.querySelector('#minimize-selector');
+  if (minimizeButton) {
+    minimizeButton.addEventListener('click', () => {
+      container.remove();
+      addStandardThemeSelector({ position: 'top-right', compact: true });
     });
   }
 
@@ -226,7 +448,11 @@ function initializeThemeSelector(container) {
   const closeButton = container.querySelector('#close-theme-selector');
   if (closeButton) {
     closeButton.addEventListener('click', () => {
-      container.remove();
+      container.style.transform = 'translateY(-20px) scale(0.95)';
+      container.style.opacity = '0';
+      setTimeout(() => {
+        container.remove();
+      }, 300);
     });
   }
 
@@ -243,33 +469,16 @@ function updateThemeSelector(container) {
   const themeOptions = container.querySelectorAll('.theme-option');
   themeOptions.forEach(option => {
     const isSelected = option.dataset.theme === state.theme;
-    
-    if (isSelected) {
-      option.classList.add('ring-2', 'ring-primary');
-    } else {
-      option.classList.remove('ring-2', 'ring-primary');
-    }
+    option.style.border = isSelected ? '2px solid #FF7A00' : '1px solid #e2e8f0';
   });
   
   // Mettre à jour le toggle neumorphique
   const toggleBtn = container.querySelector('#neumorphic-toggle');
   if (toggleBtn) {
+    toggleBtn.style.background = state.isNeumorphic ? '#FF7A00' : '#e2e8f0';
     const toggleIndicator = toggleBtn.querySelector('div');
-    
-    if (state.isNeumorphic) {
-      toggleBtn.classList.add('bg-primary');
-      toggleBtn.classList.remove('bg-gray-300', 'dark:bg-gray-600');
-      if (toggleIndicator) {
-        toggleIndicator.classList.add('translate-x-6');
-        toggleIndicator.classList.remove('translate-x-0');
-      }
-    } else {
-      toggleBtn.classList.remove('bg-primary');
-      toggleBtn.classList.add('bg-gray-300', 'dark:bg-gray-600');
-      if (toggleIndicator) {
-        toggleIndicator.classList.remove('translate-x-6');
-        toggleIndicator.classList.add('translate-x-0');
-      }
+    if (toggleIndicator) {
+      toggleIndicator.style.left = state.isNeumorphic ? '26px' : '2px';
     }
   }
   
@@ -282,4 +491,58 @@ function updateThemeSelector(container) {
       themeToggle.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
     }
   }
+  
+  // Mettre à jour l'icône neumorphique
+  const neumorphicIcon = container.querySelector('#neumorphic-toggle svg');
+  if (neumorphicIcon) {
+    neumorphicIcon.style.color = state.isNeumorphic ? '#FF7A00' : '#4a5568';
+    if (state.isNeumorphic) {
+      neumorphicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+    } else {
+      neumorphicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+    }
+  }
+}
+
+function showNotification(message, type = 'info') {
+  const notification = document.createElement('div');
+  const bgColor = {
+    success: '#10B981',
+    error: '#EF4444',
+    warning: '#F59E0B',
+    info: '#3B82F6'
+  }[type] || '#3B82F6';
+
+  notification.style.cssText = `
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 10000;
+    background: ${bgColor};
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+    max-width: 300px;
+  `;
+  notification.textContent = message;
+
+  document.body.appendChild(notification);
+
+  setTimeout(() => {
+    notification.style.transform = 'translateX(0)';
+  }, 100);
+
+  setTimeout(() => {
+    notification.style.transform = 'translateX(100%)';
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 300);
+  }, 3000);
 }
