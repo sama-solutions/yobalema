@@ -1,66 +1,70 @@
-// Page de recherche fonctionnelle avec interactions
+// Page de recherche avec design neumorphique
+import { themeUtils } from '../services/theme.js';
+
 export function mountSearch(root) {
   const container = document.createElement('div');
-  container.className = 'min-h-screen flex flex-col bg-gray-50';
+  container.className = 'min-h-screen flex flex-col neu-container';
 
   container.innerHTML = `
-    <header class="bg-white shadow-sm sticky top-0 z-10 p-4">
+    <header class="neu-header sticky top-0 z-10 p-4">
       <div class="max-w-md mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <span class="text-white font-bold text-sm">Y</span>
+          <div class="${themeUtils.getClasses('icon')} w-10 h-10 bg-gradient-to-br from-primary to-secondary">
+            <span class="text-white font-bold text-lg">Y</span>
           </div>
-          <h1 class="text-lg font-bold text-gray-800">Yobaléma</h1>
+          <h1 class="text-xl font-bold ${themeUtils.getTextColor()}">Yobaléma</h1>
         </div>
         <div class="flex items-center space-x-2">
-          <button id="profile-btn" class="p-2 text-gray-600 hover:text-primary transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="profile-btn" class="${themeUtils.getClasses('button')} p-2">
+            <svg class="w-5 h-5 ${themeUtils.getTextColor()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
           </button>
-          <button id="location-btn" class="p-2 text-gray-600 hover:text-primary transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-          </svg>
+          <button id="location-btn" class="${themeUtils.getClasses('button')} p-2">
+            <svg class="w-5 h-5 ${themeUtils.getTextColor()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
           </button>
         </div>
       </div>
     </header>
 
     <main class="flex-grow p-4">
-      <div class="max-w-md mx-auto space-y-4">
-        <!-- Titre -->
-        <div class="text-center py-4">
-          <h2 class="text-2xl font-bold text-gray-900 mb-2">Où souhaitez-vous aller ?</h2>
-          <p class="text-gray-600">Trouvez un trajet en quelques clics</p>
+      <div class="max-w-md mx-auto space-y-6">
+        <!-- Titre accrocheur -->
+        <div class="text-center py-6">
+          <h2 class="text-3xl font-bold ${themeUtils.getTextColor()} mb-3">Où souhaitez-vous aller ?</h2>
+          <p class="${themeUtils.getTextColor('secondary')} text-lg">Trouvez un trajet en quelques clics</p>
         </div>
 
         <!-- Formulaire de recherche -->
-        <div class="bg-white p-6 rounded-xl shadow-lg">
-          <div class="space-y-4">
+        <div class="${themeUtils.getClasses('card')}">
+          <div class="space-y-6">
             <!-- Champ Départ -->
             <div class="relative">
-              <label class="block text-sm font-medium text-gray-700 mb-2">Départ</label>
+              <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Départ</label>
               <div class="relative">
-                <input id="from" class="w-full border border-gray-300 rounded-lg p-3 pl-10 focus:ring-2 focus:ring-primary focus:border-transparent" 
+                <input id="from" class="${themeUtils.getClasses('input')} w-full pl-12 pr-12 py-4 text-lg" 
                        placeholder="D'où partez-vous ?" autocomplete="off" />
-                <svg class="absolute left-3 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                </svg>
-                <button id="use-location" class="absolute right-3 top-3 text-primary hover:text-orange-600">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
+                  <svg class="w-4 h-4 ${themeUtils.getTextColor('tertiary')}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  </svg>
+                </div>
+                <button id="use-location" class="${themeUtils.getClasses('button')} absolute right-3 top-3 w-8 h-8 p-1">
+                  <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                   </svg>
                 </button>
               </div>
-              <div id="from-suggestions" class="absolute z-10 w-full bg-white border border-gray-200 rounded-lg mt-1 shadow-lg hidden"></div>
+              <div id="from-suggestions" class="absolute z-10 w-full ${themeUtils.getClasses('card')} mt-2 hidden max-h-48 overflow-y-auto"></div>
             </div>
 
             <!-- Bouton d'échange -->
             <div class="flex justify-center">
-              <button id="swap-btn" class="p-2 bg-gray-100 rounded-full hover:bg-gray-200 transition-colors">
-                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button id="swap-btn" class="${themeUtils.getClasses('button')} p-3 rounded-full">
+                <svg class="w-6 h-6 ${themeUtils.getTextColor()}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
                 </svg>
               </button>
@@ -68,26 +72,28 @@ export function mountSearch(root) {
 
             <!-- Champ Arrivée -->
             <div class="relative">
-              <label class="block text-sm font-medium text-gray-700 mb-2">Arrivée</label>
+              <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Arrivée</label>
               <div class="relative">
-                <input id="to" class="w-full border border-gray-300 rounded-lg p-3 pl-10 focus:ring-2 focus:ring-primary focus:border-transparent" 
+                <input id="to" class="${themeUtils.getClasses('input')} w-full pl-12 py-4 text-lg" 
                        placeholder="Où allez-vous ?" autocomplete="off" />
-                <svg class="absolute left-3 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                </svg>
+                <div class="${themeUtils.getClasses('icon')} absolute left-3 top-3 w-8 h-8">
+                  <svg class="w-4 h-4 ${themeUtils.getTextColor('tertiary')}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  </svg>
+                </div>
               </div>
-              <div id="to-suggestions" class="absolute z-10 w-full bg-white border border-gray-200 rounded-lg mt-1 shadow-lg hidden"></div>
+              <div id="to-suggestions" class="absolute z-10 w-full ${themeUtils.getClasses('card')} mt-2 hidden max-h-48 overflow-y-auto"></div>
             </div>
 
             <!-- Date et Passagers -->
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
-                <input id="date" type="date" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-transparent" />
+                <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Date</label>
+                <input id="date" type="date" class="${themeUtils.getClasses('input')} w-full py-4" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Passagers</label>
-                <select id="pax" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                <label class="block text-sm font-medium ${themeUtils.getTextColor('secondary')} mb-3">Passagers</label>
+                <select id="pax" class="${themeUtils.getClasses('input')} w-full py-4">
                   <option value="1">1 passager</option>
                   <option value="2">2 passagers</option>
                   <option value="3">3 passagers</option>
@@ -97,10 +103,10 @@ export function mountSearch(root) {
             </div>
 
             <!-- Bouton de recherche -->
-            <button id="submit" class="w-full py-4 rounded-lg bg-primary text-white font-semibold text-lg hover:bg-orange-600 transition-colors shadow-lg">
+            <button id="submit" class="neu-button-primary w-full py-4 rounded-xl font-semibold text-lg text-white shadow-lg">
               <span id="submit-text">Trouver un trajet</span>
               <div id="submit-loading" class="hidden flex items-center justify-center">
-                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -111,35 +117,49 @@ export function mountSearch(root) {
         </div>
 
         <!-- Trajets populaires -->
-        <div class="bg-white p-4 rounded-xl shadow">
-          <h3 class="text-sm font-semibold text-gray-700 mb-3">Trajets populaires</h3>
-          <div id="popular-routes" class="space-y-2">
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-from="Dakar" data-to="Thiès">
-              <div>
-                <div class="text-sm font-medium">Dakar → Thiès</div>
-                <div class="text-xs text-gray-500">45 trajets/semaine • À partir de 2 500 F</div>
+        <div class="${themeUtils.getClasses('card')}">
+          <h3 class="text-lg font-semibold ${themeUtils.getTextColor()} mb-4">Trajets populaires</h3>
+          <div id="popular-routes" class="space-y-3">
+            <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Thiès">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Thiès</div>
+                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">45 trajets/semaine • À partir de 2 500 F</div>
+                </div>
+                <div class="${themeUtils.getClasses('icon')} w-10 h-10">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
               </div>
-              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
             </div>
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-from="Dakar" data-to="Saint-Louis">
-              <div>
-                <div class="text-sm font-medium">Dakar → Saint-Louis</div>
-                <div class="text-xs text-gray-500">23 trajets/semaine • À partir de 8 000 F</div>
+            
+            <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Saint-Louis">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Saint-Louis</div>
+                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">23 trajets/semaine • À partir de 8 000 F</div>
+                </div>
+                <div class="${themeUtils.getClasses('icon')} w-10 h-10">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
               </div>
-              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
             </div>
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-from="Dakar" data-to="Kaolack">
-              <div>
-                <div class="text-sm font-medium">Dakar → Kaolack</div>
-                <div class="text-xs text-gray-500">18 trajets/semaine • À partir de 5 000 F</div>
+            
+            <div class="neu-trip-card p-4 cursor-pointer hover:transform hover:scale-105 transition-all" data-from="Dakar" data-to="Kaolack">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-lg font-semibold ${themeUtils.getTextColor()}">Dakar → Kaolack</div>
+                  <div class="text-sm ${themeUtils.getTextColor('secondary')}">18 trajets/semaine • À partir de 5 000 F</div>
+                </div>
+                <div class="${themeUtils.getClasses('icon')} w-10 h-10">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
               </div>
-              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
             </div>
           </div>
         </div>
@@ -153,10 +173,10 @@ export function mountSearch(root) {
   root.appendChild(container);
 
   // Initialiser les fonctionnalités
-  initializeBasicFeatures(container);
+  initializeSearchFeatures(container);
 }
 
-function initializeBasicFeatures(container) {
+function initializeSearchFeatures(container) {
   const fromInput = container.querySelector('#from');
   const toInput = container.querySelector('#to');
   const dateInput = container.querySelector('#date');
@@ -196,18 +216,16 @@ function initializeBasicFeatures(container) {
       info: 'bg-blue-500'
     }[type] || 'bg-blue-500';
 
-    notification.className = `${bgColor} text-white px-4 py-2 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full`;
+    notification.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg transform transition-all duration-300 translate-x-full`;
     notification.textContent = message;
 
     const notificationsContainer = container.querySelector('#notifications');
     notificationsContainer.appendChild(notification);
 
-    // Animation d'entrée
     setTimeout(() => {
       notification.classList.remove('translate-x-full');
     }, 100);
 
-    // Suppression automatique
     setTimeout(() => {
       notification.classList.add('translate-x-full');
       setTimeout(() => {
@@ -240,10 +258,10 @@ function initializeBasicFeatures(container) {
       suggestionsContainer.innerHTML = '';
       matches.forEach(city => {
         const item = document.createElement('div');
-        item.className = 'p-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0';
+        item.className = `p-4 hover:${themeUtils.getBgColor('tertiary')} cursor-pointer border-b border-gray-200 dark:border-gray-700 last:border-b-0 transition-colors`;
         item.innerHTML = `
-          <div class="font-medium">${city.name}</div>
-          <div class="text-sm text-gray-500">${city.region}</div>
+          <div class="font-medium ${themeUtils.getTextColor()}">${city.name}</div>
+          <div class="text-sm ${themeUtils.getTextColor('secondary')}">${city.region}</div>
         `;
         
         item.addEventListener('click', () => {
@@ -280,26 +298,25 @@ function initializeBasicFeatures(container) {
 
   // Géolocalisation
   function useCurrentLocation() {
-    locationBtn.classList.add('animate-pulse');
+    locationBtn.classList.add('neu-pulse');
     
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          // Simulation - en réalité on ferait un appel à une API de géocodage inverse
           fromInput.value = 'Dakar';
           showNotification('Position détectée: Dakar', 'success');
-          locationBtn.classList.remove('animate-pulse');
+          locationBtn.classList.remove('neu-pulse');
         },
         (error) => {
           fromInput.value = 'Dakar';
           showNotification('Position par défaut: Dakar', 'info');
-          locationBtn.classList.remove('animate-pulse');
+          locationBtn.classList.remove('neu-pulse');
         }
       );
     } else {
       fromInput.value = 'Dakar';
       showNotification('Géolocalisation non supportée', 'warning');
-      locationBtn.classList.remove('animate-pulse');
+      locationBtn.classList.remove('neu-pulse');
     }
   }
 
@@ -308,7 +325,6 @@ function initializeBasicFeatures(container) {
 
   // Bouton profil
   profileBtn.addEventListener('click', () => {
-    // Vérifier si l'utilisateur est connecté
     const isAuthenticated = localStorage.getItem('yobalema_auth') === 'true';
     
     if (isAuthenticated) {
@@ -357,7 +373,7 @@ function initializeBasicFeatures(container) {
     submitLoading.classList.remove('hidden');
 
     try {
-      // Sauvegarder les paramètres de recherche dans le state global
+      // Sauvegarder les paramètres de recherche
       if (window.yobalemasState) {
         window.yobalemasState.search = { from, to, date, pax };
       } else {

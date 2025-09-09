@@ -1,0 +1,17 @@
+127.0.0.1 - - [09/Sep/2025 15:24:45] "HEAD /app/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:49] "GET /app/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:49] "GET /app/src/styles/neumorphic.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:50] "GET /app/src/services/theme.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:50] "GET /app/src/components/theme-selector.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/search.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/public/icons/icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/search-results.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/trip-details.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/confirm.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/auth.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/profile.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/messages.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/pages/tracking.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/services/realtime-location.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Sep/2025 15:24:53] "GET /app/src/sw.js HTTP/1.1" 200 -

@@ -1,0 +1,315 @@
+/* Styles neumorphiques pour Yobaléma */
+
+/* Variables CSS pour les thèmes */
+:root {
+  /* Couleurs de base (définies par le service de thème) */
+  --bg-primary: #f0f0f3;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fafafa;
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-tertiary: #718096;
+  --border-color: #e2e8f0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --highlight-color: rgba(255, 255, 255, 0.8);
+  
+  /* Couleurs neumorphiques */
+  --neu-shadow-dark: #d1d9e6;
+  --neu-shadow-light: #ffffff;
+  --neu-inset-dark: inset 2px 2px 5px #d1d9e6;
+  --neu-inset-light: inset -2px -2px 5px #ffffff;
+  --neu-outset: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+  
+  /* Couleurs de l'application */
+  --color-primary: #FF7A00;
+  --color-secondary: #005B7F;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+}
+
+/* Classes de base neumorphiques */
+.neumorphic .neu-default {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border: none;
+}
+
+.neumorphic .neu-card {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border: none;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.neumorphic .neu-button {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.neumorphic .neu-button:hover {
+  box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
+  transform: translateY(-1px);
+}
+
+.neumorphic .neu-button-pressed,
+.neumorphic .neu-button:active {
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+  transform: translateY(0);
+}
+
+.neumorphic .neu-input {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.neumorphic .neu-input-focused,
+.neumorphic .neu-input:focus {
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light), 0 0 0 3px rgba(255, 122, 0, 0.1);
+  outline: none;
+}
+
+.neumorphic .neu-inset {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+  border: none;
+  border-radius: 12px;
+}
+
+.neumorphic .neu-raised {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border: none;
+  border-radius: 16px;
+}
+
+/* Boutons spéciaux */
+.neumorphic .neu-button-primary {
+  background: linear-gradient(145deg, #ff8a1a, #e66d00);
+  color: white;
+  box-shadow: 3px 3px 6px rgba(230, 109, 0, 0.3), -3px -3px 6px rgba(255, 138, 26, 0.3);
+}
+
+.neumorphic .neu-button-primary:hover {
+  box-shadow: 4px 4px 8px rgba(230, 109, 0, 0.4), -4px -4px 8px rgba(255, 138, 26, 0.4);
+}
+
+.neumorphic .neu-button-primary:active {
+  box-shadow: inset 2px 2px 5px rgba(230, 109, 0, 0.3), inset -2px -2px 5px rgba(255, 138, 26, 0.3);
+}
+
+.neumorphic .neu-button-secondary {
+  background: linear-gradient(145deg, #006b8f, #004a6b);
+  color: white;
+  box-shadow: 3px 3px 6px rgba(0, 74, 107, 0.3), -3px -3px 6px rgba(0, 107, 143, 0.3);
+}
+
+/* Icônes neumorphiques */
+.neumorphic .neu-icon {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 50%;
+  padding: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neumorphic .neu-icon-small {
+  padding: 0.5rem;
+  box-shadow: 2px 2px 4px var(--neu-shadow-dark), -2px -2px 4px var(--neu-shadow-light);
+}
+
+/* Conteneurs */
+.neumorphic .neu-container {
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.neumorphic .neu-header {
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 10px var(--neu-shadow-dark), 0 -2px 10px var(--neu-shadow-light);
+  backdrop-filter: blur(10px);
+}
+
+.neumorphic .neu-footer {
+  background: var(--bg-secondary);
+  box-shadow: 0 -2px 10px var(--neu-shadow-dark), 0 2px 10px var(--neu-shadow-light);
+}
+
+/* Formulaires */
+.neumorphic .neu-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.neumorphic .neu-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.neumorphic .neu-select {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Navigation */
+.neumorphic .neu-nav {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 20px;
+  padding: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.neumorphic .neu-nav-item {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.neumorphic .neu-nav-item.active {
+  background: var(--bg-primary);
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+}
+
+.neumorphic .neu-nav-item:hover:not(.active) {
+  background: var(--bg-tertiary);
+}
+
+/* Cartes spéciales */
+.neumorphic .neu-trip-card {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.neumorphic .neu-trip-card:hover {
+  box-shadow: 5px 5px 10px var(--neu-shadow-dark), -5px -5px 10px var(--neu-shadow-light);
+  transform: translateY(-2px);
+}
+
+.neumorphic .neu-message-bubble {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 18px;
+  padding: 0.75rem 1rem;
+  max-width: 70%;
+}
+
+.neumorphic .neu-message-bubble.sent {
+  background: linear-gradient(145deg, #ff8a1a, #e66d00);
+  color: white;
+  box-shadow: 3px 3px 6px rgba(230, 109, 0, 0.2), -3px -3px 6px rgba(255, 138, 26, 0.2);
+  margin-left: auto;
+}
+
+/* Indicateurs */
+.neumorphic .neu-badge {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-outset);
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.neumorphic .neu-progress {
+  background: var(--bg-secondary);
+  box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+  border-radius: 20px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.neumorphic .neu-progress-bar {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* Animations */
+@keyframes neu-pulse {
+  0%, 100% {
+    box-shadow: var(--neu-outset);
+  }
+  50% {
+    box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
+  }
+}
+
+.neumorphic .neu-pulse {
+  animation: neu-pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .neumorphic .neu-card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  
+  .neumorphic .neu-button {
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+  }
+  
+  .neumorphic .neu-trip-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+}
+
+/* Mode sombre - ajustements spécifiques */
+.dark.neumorphic .neu-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%9ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* Transitions globales */
+.neumorphic * {
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .neumorphic * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Focus visible pour l'accessibilité */
+.neumorphic *:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
