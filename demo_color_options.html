@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo Options de Couleurs - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <!-- En-tête avec dégradé -->
+            <div class="neu-gradient-primary p-8 rounded-xl text-white text-center">
+                <h1 class="text-4xl font-bold mb-4">🎨 Yobaléma Design System</h1>
+                <p class="text-xl opacity-90">Découvrez nos nouvelles options de couleurs neumorphiques</p>
+            </div>
+            
+            <!-- Palette actuelle -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Palette Actuelle</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="neu-indicator-primary w-16 h-16 mx-auto mb-3"></div>
+                        <div class="font-semibold neu-text-primary">Primaire</div>
+                        <div class="text-sm neu-text-tertiary" id="current-primary">--</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="neu-indicator-secondary w-16 h-16 mx-auto mb-3"></div>
+                        <div class="font-semibold neu-text-primary">Secondaire</div>
+                        <div class="text-sm neu-text-tertiary" id="current-secondary">--</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="neu-indicator-accent w-16 h-16 mx-auto mb-3"></div>
+                        <div class="font-semibold neu-text-primary">Accent</div>
+                        <div class="text-sm neu-text-tertiary" id="current-accent">--</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-lg" style="background: var(--gradient-primary);"></div>
+                        <div class="font-semibold neu-text-primary">Dégradé</div>
+                        <div class="text-sm neu-text-tertiary">Primaire</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Boutons avec toutes les couleurs -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Boutons Colorés</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <button class="neu-button-primary py-3 text-white font-semibold">
+                        Primaire
+                    </button>
+                    <button class="neu-button-secondary py-3 text-white font-semibold">
+                        Secondaire
+                    </button>
+                    <button class="neu-button-accent py-3 text-white font-semibold">
+                        Accent
+                    </button>
+                    <button class="neu-button-success py-3 text-white font-semibold">
+                        Succès
+                    </button>
+                    <button class="neu-button-warning py-3 text-white font-semibold">
+                        Attention
+                    </button>
+                    <button class="neu-button-error py-3 text-white font-semibold">
+                        Erreur
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Cartes avec bordures colorées -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="neu-card-primary">
+                    <h3 class="text-lg font-semibold neu-text-primary mb-3">Carte Primaire</h3>
+                    <p class="neu-text-secondary">Cette carte utilise la couleur primaire comme accent sur le côté gauche.</p>
+                    <div class="mt-4">
+                        <div class="neu-pulse-primary w-4 h-4 rounded-full bg-primary"></div>
+                    </div>
+                </div>
+                
+                <div class="neu-card-accent">
+                    <h3 class="text-lg font-semibold neu-text-primary mb-3">Carte Accent</h3>
+                    <p class="neu-text-secondary">Cette carte utilise la couleur d'accent comme bordure latérale.</p>
+                    <div class="mt-4">
+                        <div class="neu-pulse-accent w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sélection rapide de couleurs -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Sélection Rapide</h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="quick-color-selector">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+            
+            <!-- Texte avec dégradé -->
+            <div class="neu-card text-center">
+                <h2 class="neu-gradient-text text-4xl font-bold mb-4">Texte Dégradé</h2>
+                <p class="neu-text-secondary">Le texte peut aussi utiliser les dégradés de couleurs pour un effet moderne.</p>
+            </div>
+            
+            <!-- Informations techniques -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Informations Techniques</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold neu-text-primary mb-3">Variables CSS Actives</h3>
+                        <div class="space-y-2 text-sm font-mono">
+                            <div>--color-primary: <span id="css-primary" class="neu-text-secondary">--</span></div>
+                            <div>--color-secondary: <span id="css-secondary" class="neu-text-secondary">--</span></div>
+                            <div>--color-accent: <span id="css-accent" class="neu-text-secondary">--</span></div>
+                            <div>--gradient-primary: <span id="css-gradient" class="neu-text-secondary">--</span></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold neu-text-primary mb-3">État du Thème</h3>
+                        <div class="space-y-2 text-sm">
+                            <div>Mode: <span id="theme-mode" class="neu-text-secondary font-semibold">--</span></div>
+                            <div>Palette: <span id="theme-palette" class="neu-text-secondary font-semibold">--</span></div>
+                            <div>Neumorphique: <span id="theme-neumorphic" class="neu-text-secondary font-semibold">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Charger les services de thème améliorés
+        let enhancedThemeService, enhancedThemeUtils, addEnhancedThemeSelectorToPage, addColorPickerToPage;
+        
+        try {
+            const themeModule = await import('./app/src/services/theme-enhanced.js');
+            enhancedThemeService = themeModule.enhancedThemeService;
+            enhancedThemeUtils = themeModule.enhancedThemeUtils;
+            
+            const selectorModule = await import('./app/src/components/enhanced-theme-selector.js');
+            addEnhancedThemeSelectorToPage = selectorModule.addEnhancedThemeSelectorToPage;
+            
+            const colorPickerModule = await import('./app/src/components/color-picker.js');
+            addColorPickerToPage = colorPickerModule.addColorPickerToPage;
+            
+            console.log('✅ Services de thème améliorés chargés');
+            
+            // Initialiser l'affichage
+            updateDisplay();
+            generateQuickSelector();
+            
+            // Écouter les changements de thème
+            enhancedThemeService.subscribe(updateDisplay);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+        }
+        
+        function updateDisplay() {
+            if (!enhancedThemeService) return;
+            
+            const state = enhancedThemeService.getState();
+            const colors = enhancedThemeUtils.getCurrentColors();
+            const root = document.documentElement;
+            const computedStyle = getComputedStyle(root);
+            
+            // Mettre à jour les couleurs actuelles
+            document.getElementById('current-primary').textContent = colors.primary;
+            document.getElementById('current-secondary').textContent = colors.secondary;
+            document.getElementById('current-accent').textContent = colors.accent;
+            
+            // Mettre à jour les variables CSS
+            document.getElementById('css-primary').textContent = \n                computedStyle.getPropertyValue('--color-primary');\n            document.getElementById('css-secondary').textContent = \n                computedStyle.getPropertyValue('--color-secondary');\n            document.getElementById('css-accent').textContent = \n                computedStyle.getPropertyValue('--color-accent');\n            document.getElementById('css-gradient').textContent = \n                computedStyle.getPropertyValue('--gradient-primary');\n            \n            // Mettre à jour l'état du thème\n            document.getElementById('theme-mode').textContent = state.effectiveTheme;\n            document.getElementById('theme-palette').textContent = `${colors.name} (${state.colorScheme})`;\n            document.getElementById('theme-neumorphic').textContent = state.isNeumorphic ? 'Activé' : 'Désactivé';\n        }\n        \n        function generateQuickSelector() {\n            if (!enhancedThemeUtils) return;\n            \n            const schemes = enhancedThemeUtils.getAvailableColors();\n            const container = document.getElementById('quick-color-selector');\n            \n            container.innerHTML = schemes.slice(0, 10).map(scheme => `\n                <button \n                    class=\"neu-button p-4 text-center hover:scale-105 transition-transform\"\n                    onclick=\"selectScheme('${scheme.key}')\"\n                >\n                    <div class=\"flex justify-center space-x-1 mb-2\">\n                        <div class=\"w-4 h-4 rounded-full\" style=\"background-color: ${scheme.primary};\"></div>\n                        <div class=\"w-4 h-4 rounded-full\" style=\"background-color: ${scheme.secondary};\"></div>\n                        <div class=\"w-4 h-4 rounded-full\" style=\"background-color: ${scheme.accent};\"></div>\n                    </div>\n                    <div class=\"text-xs neu-text-primary font-semibold\">${scheme.name}</div>\n                </button>\n            `).join('');\n        }\n        \n        // Fonctions globales\n        window.selectScheme = function(scheme) {\n            if (enhancedThemeService) {\n                enhancedThemeService.setColorScheme(scheme);\n                \n                // Notification\n                const schemeName = enhancedThemeUtils.getAvailableColors().find(c => c.key === scheme)?.name;\n                showNotification(`Palette \"${schemeName}\" appliquée !`, 'success');\n            }\n        };\n        \n        window.openThemeSelector = function() {\n            if (addEnhancedThemeSelectorToPage) {\n                addEnhancedThemeSelectorToPage({ position: 'center', compact: false });\n            }\n        };\n        \n        window.openColorPicker = function() {\n            if (addColorPickerToPage) {\n                addColorPickerToPage({ position: 'center', compact: false });\n            }\n        };\n        \n        function showNotification(message, type = 'info') {\n            const notification = document.createElement('div');\n            const bgColor = {\n                success: 'bg-green-500',\n                error: 'bg-red-500',\n                warning: 'bg-yellow-500',\n                info: 'bg-blue-500'\n            }[type] || 'bg-blue-500';\n\n            notification.className = `${bgColor} text-white px-4 py-2 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full fixed top-4 right-4 z-50`;\n            notification.textContent = message;\n\n            document.body.appendChild(notification);\n\n            setTimeout(() => {\n                notification.classList.remove('translate-x-full');\n            }, 100);\n\n            setTimeout(() => {\n                notification.classList.add('translate-x-full');\n                setTimeout(() => {\n                    if (notification.parentNode) {\n                        notification.parentNode.removeChild(notification);\n                    }\n                }, 300);\n            }, 3000);\n        }\n        \n        // Ajouter des boutons d'action\n        const actionButtons = document.createElement('div');\n        actionButtons.className = 'fixed bottom-4 right-4 space-y-2';\n        actionButtons.innerHTML = `\n            <button onclick=\"openThemeSelector()\" class=\"neu-button-primary w-14 h-14 rounded-full flex items-center justify-center shadow-lg\">\n                <svg class=\"w-6 h-6 text-white\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z\"></path>\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 12a3 3 0 11-6 0 3 3 0 016 0z\"></path>\n                </svg>\n            </button>\n            <button onclick=\"openColorPicker()\" class=\"neu-button-secondary w-14 h-14 rounded-full flex items-center justify-center shadow-lg\">\n                <svg class=\"w-6 h-6 text-white\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z\"></path>\n                </svg>\n            </button>\n        `;\n        \n        document.body.appendChild(actionButtons);\n        \n        // Mise à jour périodique\n        setInterval(updateDisplay, 2000);\n    </script>\n</body>\n</html>"

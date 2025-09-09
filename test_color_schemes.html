@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Palettes de Couleurs - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-8">
+        <div class="max-w-6xl mx-auto space-y-8">
+            <!-- En-tête -->
+            <div class="neu-header p-6 rounded-xl">
+                <h1 class="text-3xl font-bold neu-text-primary mb-4">🎨 Palettes de Couleurs Neumorphiques</h1>
+                <p class="neu-text-secondary text-lg">Découvrez toutes les options de couleurs disponibles pour votre thème neumorphique</p>
+                
+                <div class="mt-6 flex flex-wrap gap-4">
+                    <button onclick="toggleTheme()" class="neu-button-primary px-6 py-3 text-white font-semibold">
+                        🌙 Basculer Mode Sombre
+                    </button>
+                    <button onclick="openColorPicker()" class="neu-button-secondary px-6 py-3 font-semibold">
+                        🎨 Sélecteur de Couleurs
+                    </button>
+                    <button onclick="showAllSchemes()" class="neu-button px-6 py-3 font-semibold neu-text-primary">
+                        👁️ Voir Toutes les Palettes
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Palette actuelle -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Palette Actuelle</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Couleurs Principales</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-primary);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Primaire</div>
+                                    <div class="text-sm neu-text-tertiary" id="primary-value">--</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-secondary);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Secondaire</div>
+                                    <div class="text-sm neu-text-tertiary" id="secondary-value">--</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-accent);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Accent</div>
+                                    <div class="text-sm neu-text-tertiary" id="accent-value">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Couleurs Système</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-success);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Succès</div>
+                                    <div class="text-sm neu-text-tertiary" id="success-value">--</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-warning);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Attention</div>
+                                    <div class="text-sm neu-text-tertiary" id="warning-value">--</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg shadow-inner" style="background-color: var(--color-error);"></div>
+                                <div>
+                                    <div class="font-medium neu-text-primary">Erreur</div>
+                                    <div class="text-sm neu-text-tertiary" id="error-value">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Dégradé</h3>
+                        <div class="w-full h-20 rounded-lg shadow-inner" style="background: var(--gradient-primary);"></div>
+                        <div class="text-sm neu-text-tertiary" id="gradient-value">--</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Démonstration des composants -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Démonstration des Composants</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Boutons -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Boutons</h3>
+                        <div class="space-y-3">
+                            <button class="neu-button-primary w-full py-3 text-white font-semibold">
+                                Bouton Primaire
+                            </button>
+                            <button class="neu-button-secondary w-full py-3 font-semibold">
+                                Bouton Secondaire
+                            </button>
+                            <button class="neu-button w-full py-3 font-semibold neu-text-primary">
+                                Bouton Neutre
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cartes -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Cartes</h3>
+                        <div class="neu-trip-card p-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="neu-raised w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                                    <span class="text-white font-bold">Y</span>
+                                </div>
+                                <div>
+                                    <div class="font-semibold neu-text-primary">Carte Trajet</div>
+                                    <div class="text-sm neu-text-secondary">Design neumorphique</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="neu-inset p-4 rounded-lg">
+                            <div class="text-sm neu-text-secondary">Élément en creux</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formulaires -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold neu-text-primary">Formulaires</h3>
+                        <div class="space-y-3">
+                            <input type="text" placeholder="Champ de saisie" class="neu-input w-full py-3 px-4">
+                            <select class="neu-select w-full py-3 px-4">
+                                <option>Option 1</option>
+                                <option>Option 2</option>
+                            </select>
+                            <div class="flex items-center space-x-3">
+                                <div class="neu-inset w-5 h-5 rounded flex items-center justify-center">
+                                    <input type="checkbox" class="w-3 h-3">
+                                </div>
+                                <span class="neu-text-secondary">Case à cocher</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toutes les palettes -->
+            <div id="all-schemes" class="hidden">
+                <div class="neu-card">
+                    <h2 class="text-2xl font-semibold neu-text-primary mb-6">Toutes les Palettes Disponibles</h2>
+                    <div id="schemes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Les palettes seront générées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Informations techniques -->
+            <div class="neu-card">
+                <h2 class="text-2xl font-semibold neu-text-primary mb-6">Informations Techniques</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold neu-text-primary mb-4">État du Thème</h3>
+                        <div class="space-y-2 text-sm">
+                            <div>Mode: <span id="theme-mode" class="font-mono neu-text-secondary">--</span></div>
+                            <div>Palette: <span id="theme-scheme" class="font-mono neu-text-secondary">--</span></div>
+                            <div>Neumorphique: <span id="theme-neumorphic" class="font-mono neu-text-secondary">--</span></div>
+                            <div>Système: <span id="theme-system" class="font-mono neu-text-secondary">--</span></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold neu-text-primary mb-4">Variables CSS</h3>
+                        <div class="space-y-2 text-sm">
+                            <div>--bg-primary: <span id="css-bg-primary" class="font-mono neu-text-secondary">--</span></div>
+                            <div>--text-primary: <span id="css-text-primary" class="font-mono neu-text-secondary">--</span></div>
+                            <div>--neu-outset: <span id="css-neu-outset" class="font-mono neu-text-secondary">--</span></div>
+                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n    <script type=\"module\">\n        // Charger le service de thème amélioré\n        let enhancedThemeService, enhancedThemeUtils, addColorPickerToPage, addColorPickerButton;\n        \n        try {\n            const themeModule = await import('./app/src/services/theme-enhanced.js');\n            enhancedThemeService = themeModule.enhancedThemeService;\n            enhancedThemeUtils = themeModule.enhancedThemeUtils;\n            \n            const colorPickerModule = await import('./app/src/components/color-picker.js');\n            addColorPickerToPage = colorPickerModule.addColorPickerToPage;\n            addColorPickerButton = colorPickerModule.addColorPickerButton;\n            \n            console.log('✅ Services de thème améliorés chargés');\n            \n            // Ajouter le bouton flottant\n            addColorPickerButton({ position: 'bottom-left' });\n            \n            // Mettre à jour l'affichage initial\n            updateDisplay();\n            \n            // Écouter les changements de thème\n            enhancedThemeService.subscribe(updateDisplay);\n            \n            // Générer toutes les palettes\n            generateAllSchemes();\n            \n        } catch (error) {\n            console.error('❌ Erreur chargement services:', error);\n        }\n        \n        function updateDisplay() {\n            if (!enhancedThemeService) return;\n            \n            const state = enhancedThemeService.getState();\n            const colors = enhancedThemeUtils.getCurrentColors();\n            const root = document.documentElement;\n            const computedStyle = getComputedStyle(root);\n            \n            // Mettre à jour les valeurs de couleurs\n            document.getElementById('primary-value').textContent = colors.primary;\n            document.getElementById('secondary-value').textContent = colors.secondary;\n            document.getElementById('accent-value').textContent = colors.accent;\n            document.getElementById('success-value').textContent = colors.success;\n            document.getElementById('warning-value').textContent = colors.warning;\n            document.getElementById('error-value').textContent = colors.error;\n            document.getElementById('gradient-value').textContent = colors.gradient;\n            \n            // Mettre à jour l'état du thème\n            document.getElementById('theme-mode').textContent = state.effectiveTheme;\n            document.getElementById('theme-scheme').textContent = `${colors.name} (${state.colorScheme})`;\n            document.getElementById('theme-neumorphic').textContent = state.isNeumorphic ? 'Activé' : 'Désactivé';\n            document.getElementById('theme-system').textContent = state.systemTheme;\n            \n            // Mettre à jour les variables CSS\n            document.getElementById('css-bg-primary').textContent = \n                computedStyle.getPropertyValue('--bg-primary');\n            document.getElementById('css-text-primary').textContent = \n                computedStyle.getPropertyValue('--text-primary');\n            document.getElementById('css-neu-outset').textContent = \n                computedStyle.getPropertyValue('--neu-outset');\n        }\n        \n        function generateAllSchemes() {\n            if (!enhancedThemeUtils) return;\n            \n            const schemes = enhancedThemeUtils.getAvailableColors();\n            const grid = document.getElementById('schemes-grid');\n            \n            grid.innerHTML = schemes.map(scheme => `\n                <div class=\"neu-card p-4 cursor-pointer hover:scale-105 transition-transform\" \n                     onclick=\"selectScheme('${scheme.key}')\">\n                    <div class=\"flex items-center space-x-3 mb-3\">\n                        <div class=\"flex space-x-1\">\n                            <div class=\"w-6 h-6 rounded-full shadow-inner\" style=\"background-color: ${scheme.primary};\"></div>\n                            <div class=\"w-6 h-6 rounded-full shadow-inner\" style=\"background-color: ${scheme.secondary};\"></div>\n                            <div class=\"w-6 h-6 rounded-full shadow-inner\" style=\"background-color: ${scheme.accent};\"></div>\n                        </div>\n                        <div class=\"flex-1\">\n                            <div class=\"font-semibold neu-text-primary\">${scheme.name}</div>\n                            <div class=\"text-sm neu-text-tertiary\">${scheme.key}</div>\n                        </div>\n                    </div>\n                    \n                    <div class=\"h-12 rounded-lg shadow-inner mb-3\" \n                         style=\"background: ${scheme.gradient};\"></div>\n                    \n                    <div class=\"grid grid-cols-4 gap-2\">\n                        <div class=\"text-center\">\n                            <div class=\"w-full h-6 rounded shadow-inner\" style=\"background-color: ${scheme.success};\"></div>\n                            <div class=\"text-xs neu-text-tertiary mt-1\">Succès</div>\n                        </div>\n                        <div class=\"text-center\">\n                            <div class=\"w-full h-6 rounded shadow-inner\" style=\"background-color: ${scheme.warning};\"></div>\n                            <div class=\"text-xs neu-text-tertiary mt-1\">Attention</div>\n                        </div>\n                        <div class=\"text-center\">\n                            <div class=\"w-full h-6 rounded shadow-inner\" style=\"background-color: ${scheme.error};\"></div>\n                            <div class=\"text-xs neu-text-tertiary mt-1\">Erreur</div>\n                        </div>\n                        <div class=\"text-center\">\n                            <div class=\"w-full h-6 rounded shadow-inner\" style=\"background-color: ${scheme.info};\"></div>\n                            <div class=\"text-xs neu-text-tertiary mt-1\">Info</div>\n                        </div>\n                    </div>\n                </div>\n            `).join('');\n        }\n        \n        // Fonctions globales\n        window.toggleTheme = function() {\n            if (enhancedThemeService) {\n                enhancedThemeService.toggleTheme();\n            }\n        };\n        \n        window.openColorPicker = function() {\n            if (addColorPickerToPage) {\n                addColorPickerToPage({ position: 'center', compact: false });\n            }\n        };\n        \n        window.showAllSchemes = function() {\n            const allSchemes = document.getElementById('all-schemes');\n            allSchemes.classList.toggle('hidden');\n        };\n        \n        window.selectScheme = function(scheme) {\n            if (enhancedThemeService) {\n                enhancedThemeService.setColorScheme(scheme);\n                \n                // Notification\n                const schemeName = enhancedThemeUtils.getAvailableColors().find(c => c.key === scheme)?.name;\n                showNotification(`Palette \"${schemeName}\" appliquée !`, 'success');\n            }\n        };\n        \n        function showNotification(message, type = 'info') {\n            const notification = document.createElement('div');\n            const bgColor = {\n                success: 'bg-green-500',\n                error: 'bg-red-500',\n                warning: 'bg-yellow-500',\n                info: 'bg-blue-500'\n            }[type] || 'bg-blue-500';\n\n            notification.className = `${bgColor} text-white px-4 py-2 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full fixed top-4 right-4 z-50`;\n            notification.textContent = message;\n\n            document.body.appendChild(notification);\n\n            setTimeout(() => {\n                notification.classList.remove('translate-x-full');\n            }, 100);\n\n            setTimeout(() => {\n                notification.classList.add('translate-x-full');\n                setTimeout(() => {\n                    if (notification.parentNode) {\n                        notification.parentNode.removeChild(notification);\n                    }\n                }, 300);\n            }, 3000);\n        }\n        \n        // Mise à jour périodique\n        setInterval(updateDisplay, 2000);\n    </script>\n</body>\n</html>"
