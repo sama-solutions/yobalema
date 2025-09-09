@@ -1,10 +1,33 @@
-// Composant de sélection de thème
+// Sélecteur de thème neumorphique avec support mobile
 import { themeService, themeUtils } from '../services/theme.js';
 
-export function createThemeSelector(container, options = {}) {
+export function addThemeSelectorToPage(options = {}) {
   const {
     position = 'top-right',
-    showNeumorphicToggle = true,
+    compact = false
+  } = options;
+  
+  // Détecter si on est sur mobile et utiliser le sélecteur approprié
+  const isMobile = window.innerWidth < 640;
+  
+  if (isMobile) {
+    // Charger et utiliser le sélecteur mobile
+    import('./mobile-theme-selector.js').then(module => {
+      module.addMobileThemeSelectorToPage(options);
+    }).catch(() => {
+      // Fallback vers le sélecteur standard si le mobile n'est pas disponible
+      addStandardThemeSelector(options);
+    });
+    return;
+  }
+  
+  // Utiliser le sélecteur standard pour desktop
+  addStandardThemeSelector(options);
+}
+
+function addStandardThemeSelector(options = {}) {
+  const {
+    position = 'top-right',
     compact = false
   } = options;
 

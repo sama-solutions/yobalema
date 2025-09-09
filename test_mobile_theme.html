@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sélecteur Mobile - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <div class="min-h-screen p-4">
+        <div class="max-w-md mx-auto space-y-6">
+            <!-- En-tête -->
+            <div class="neu-header p-6 rounded-xl text-center">
+                <h1 class="text-2xl font-bold neu-text-primary mb-2">📱 Test Mobile</h1>
+                <p class="neu-text-secondary">Sélecteur de thème optimisé pour téléphone</p>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Instructions</h2>
+                <div class="space-y-3 text-sm neu-text-secondary">
+                    <p>• Cliquez sur le bouton flottant en bas à droite</p>
+                    <p>• Le sélecteur s'ouvre en plein écran mobile</p>
+                    <p>• Testez les différentes palettes de couleurs</p>
+                    <p>• Basculez entre mode clair/sombre</p>
+                    <p>• Activez/désactivez le design neumorphique</p>
+                </div>
+            </div>
+            
+            <!-- Démonstration des composants -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Composants de test</h2>
+                <div class="space-y-4">
+                    <div class="flex space-x-2">
+                        <button class="neu-button-primary flex-1 py-3 text-white font-semibold">
+                            Primaire
+                        </button>
+                        <button class="neu-button-secondary flex-1 py-3 text-white font-semibold">
+                            Secondaire
+                        </button>
+                    </div>
+                    
+                    <div class="neu-inset p-4 rounded-lg">
+                        <p class="neu-text-secondary text-sm">Élément en creux</p>
+                    </div>
+                    
+                    <div class="neu-raised p-4 rounded-lg">
+                        <p class="neu-text-primary text-sm">Élément en relief</p>
+                    </div>
+                    
+                    <input type="text" placeholder="Champ de saisie" class="neu-input w-full py-3 px-4">
+                </div>
+            </div>
+            
+            <!-- Informations sur l'écran -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Informations écran</h2>
+                <div class="space-y-2 text-sm">
+                    <div>Largeur: <span id="screen-width" class="neu-text-secondary font-mono">--</span>px</div>
+                    <div>Hauteur: <span id="screen-height" class="neu-text-secondary font-mono">--</span>px</div>
+                    <div>Type: <span id="device-type" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>Orientation: <span id="orientation" class="neu-text-secondary">--</span></div>
+                </div>
+            </div>
+            
+            <!-- État du thème -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">État actuel</h2>
+                <div class="space-y-2 text-sm">
+                    <div>Mode: <span id="current-theme" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>Palette: <span id="current-scheme" class="neu-text-secondary font-semibold">--</span></div>
+                    <div>Neumorphique: <span id="current-neumorphic" class="neu-text-secondary font-semibold">--</span></div>
+                </div>
+            </div>
+            
+            <!-- Boutons de test -->
+            <div class="space-y-3">
+                <button onclick="openMobileThemeSelector()" class="neu-button w-full py-4 font-semibold">
+                    <span class="neu-text-primary">🎨 Ouvrir Sélecteur Mobile</span>
+                </button>
+                
+                <button onclick="testResponsiveSelector()" class="neu-button w-full py-4 font-semibold">
+                    <span class="neu-text-primary">📱 Test Sélecteur Responsive</span>
+                </button>
+                
+                <button onclick="toggleTheme()" class="neu-button w-full py-4 font-semibold">
+                    <span class="neu-text-primary">🌙 Basculer Mode Sombre</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Charger les services de thème
+        let enhancedThemeService, enhancedThemeUtils, addMobileThemeSelectorToPage, addMobileThemeButton, addResponsiveThemeSelector;
+        
+        try {
+            const themeModule = await import('./app/src/services/theme-enhanced.js');
+            enhancedThemeService = themeModule.enhancedThemeService;
+            enhancedThemeUtils = themeModule.enhancedThemeUtils;
+            
+            const mobileModule = await import('./app/src/components/mobile-theme-selector.js');
+            addMobileThemeSelectorToPage = mobileModule.addMobileThemeSelectorToPage;
+            addMobileThemeButton = mobileModule.addMobileThemeButton;
+            addResponsiveThemeSelector = mobileModule.addResponsiveThemeSelector;
+            
+            console.log('✅ Services de thème mobile chargés');
+            
+            // Ajouter le bouton flottant mobile
+            addMobileThemeButton({ position: 'bottom-right' });
+            
+            // Mettre à jour l'affichage initial
+            updateDisplay();
+            updateScreenInfo();
+            
+            // Écouter les changements de thème
+            enhancedThemeService.subscribe(updateDisplay);
+            
+            // Écouter les changements d'orientation
+            window.addEventListener('resize', updateScreenInfo);
+            window.addEventListener('orientationchange', updateScreenInfo);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement services:', error);
+        }
+        
+        function updateDisplay() {
+            if (!enhancedThemeService) return;
+            
+            const state = enhancedThemeService.getState();
+            const colors = enhancedThemeUtils.getCurrentColors();
+            
+            document.getElementById('current-theme').textContent = state.effectiveTheme;
+            document.getElementById('current-scheme').textContent = `${colors.name} (${state.colorScheme})`;
+            document.getElementById('current-neumorphic').textContent = state.isNeumorphic ? 'Activé' : 'Désactivé';
+        }
+        
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const isMobile = width < 640;
+            const isTablet = width >= 640 && width < 1024;
+            const isDesktop = width >= 1024;
+            
+            let deviceType = 'Desktop';
+            if (isMobile) deviceType = 'Mobile';
+            else if (isTablet) deviceType = 'Tablette';
+            
+            const orientation = width > height ? 'Paysage' : 'Portrait';
+            
+            document.getElementById('screen-width').textContent = width;
+            document.getElementById('screen-height').textContent = height;
+            document.getElementById('device-type').textContent = deviceType;
+            document.getElementById('orientation').textContent = orientation;
+        }
+        
+        // Fonctions globales
+        window.openMobileThemeSelector = function() {
+            if (addMobileThemeSelectorToPage) {
+                addMobileThemeSelectorToPage({ showColorPicker: true });
+            }
+        };
+        
+        window.testResponsiveSelector = function() {
+            if (addResponsiveThemeSelector) {
+                addResponsiveThemeSelector({ showColorPicker: true });
+            }
+        };
+        
+        window.toggleTheme = function() {
+            if (enhancedThemeService) {
+                enhancedThemeService.toggleTheme();
+            }
+        };
+        
+        // Mise à jour périodique
+        setInterval(updateDisplay, 2000);
+        setInterval(updateScreenInfo, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Corrections Mobile - Yobaléma</title>
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF7A00",
+              secondary: "#005B7F",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="neu-container neumorphic light">
+    <!-- Header test -->
+    <header class="neu-header sticky top-0 z-10 p-4">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="neu-icon w-10 h-10 bg-gradient-to-br from-primary to-secondary">
+                    <span class="text-white font-bold text-lg">Y</span>
+                </div>
+                <h1 class="text-xl font-bold neu-text-primary">Test Mobile</h1>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button class="neu-button p-2">
+                    <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </button>
+                <button onclick="toggleTheme()" class="neu-button p-2">
+                    <svg class="w-5 h-5 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow p-4">
+        <div class="max-w-md mx-auto space-y-6">
+            <!-- Test des champs de saisie -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Test Champs de Saisie</h2>
+                <div class="space-y-4">
+                    <!-- Input simple -->
+                    <div>
+                        <label class="block text-sm font-medium neu-text-secondary mb-2">Input simple</label>
+                        <input type="text" placeholder="Tapez quelque chose..." class="neu-input w-full py-3 px-4">
+                    </div>
+                    
+                    <!-- Input avec icône gauche -->
+                    <div>
+                        <label class="block text-sm font-medium neu-text-secondary mb-2">Avec icône gauche</label>
+                        <div class="relative">
+                            <input type="text" placeholder="Rechercher..." class="neu-input has-icon-left w-full py-3 px-4">
+                            <div class="neu-icon absolute left-3 top-3 w-6 h-6">
+                                <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input avec icônes des deux côtés -->
+                    <div>
+                        <label class="block text-sm font-medium neu-text-secondary mb-2">Avec icônes des deux côtés</label>
+                        <div class="relative">
+                            <input type="text" placeholder="Départ..." class="neu-input has-icons-both w-full py-3 px-4">
+                            <div class="neu-icon absolute left-3 top-3 w-6 h-6">
+                                <svg class="w-4 h-4 neu-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                </svg>
+                            </div>
+                            <button class="neu-button absolute right-3 top-3 w-6 h-6 p-1">
+                                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Select -->
+                    <div>
+                        <label class="block text-sm font-medium neu-text-secondary mb-2">Sélecteur</label>
+                        <select class="neu-select w-full py-3 px-4">
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                            <option>Option 3</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Date -->
+                    <div>
+                        <label class="block text-sm font-medium neu-text-secondary mb-2">Date</label>
+                        <input type="date" class="neu-input w-full py-3 px-4">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des boutons -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Test Boutons</h2>
+                <div class="space-y-3">
+                    <button class="neu-button w-full py-3 font-semibold">
+                        <span class="neu-text-primary">Bouton Normal</span>
+                    </button>
+                    
+                    <button class="neu-button-primary w-full py-3 text-white font-semibold">
+                        Bouton Primaire
+                    </button>
+                    
+                    <button class="neu-button-secondary w-full py-3 text-white font-semibold">
+                        Bouton Secondaire
+                    </button>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="neu-button py-3 font-semibold">
+                            <span class="neu-text-primary">Gauche</span>
+                        </button>
+                        <button class="neu-button py-3 font-semibold">
+                            <span class="neu-text-primary">Droite</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Test des cartes -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Test Cartes</h2>
+                <div class="space-y-3">
+                    <div class="neu-trip-card p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-semibold neu-text-primary">Dakar → Thiès</div>
+                                <div class="text-sm neu-text-secondary">45 trajets/semaine • À partir de 2 500 F</div>
+                            </div>
+                            <div class="neu-icon w-10 h-10">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neu-inset p-4 rounded-lg">
+                        <p class="neu-text-secondary text-sm">Élément en creux - Test du design neumorphique</p>
+                    </div>
+                    
+                    <div class="neu-raised p-4 rounded-lg">
+                        <p class="neu-text-primary text-sm">Élément en relief - Effet 3D visible</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Informations de débogage -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Informations Écran</h2>
+                <div class="space-y-2 text-sm">
+                    <div>Largeur: <span id="screen-width" class="neu-text-secondary font-mono">--</span>px</div>
+                    <div>Hauteur: <span id="screen-height" class="neu-text-secondary font-mono">--</span>px</div>
+                    <div>Ratio: <span id="device-ratio" class="neu-text-secondary font-mono">--</span></div>
+                    <div>User Agent: <span id="user-agent" class="neu-text-secondary font-mono text-xs">--</span></div>
+                </div>
+            </div>
+            
+            <!-- Test de débordement -->
+            <div class="neu-card">
+                <h2 class="text-lg font-semibold neu-text-primary mb-4">Test Débordement</h2>
+                <div class="space-y-2">
+                    <div class="w-full h-4 bg-gradient-to-r from-red-500 to-blue-500 rounded"></div>
+                    <p class="neu-text-secondary text-sm">Cette barre doit rester dans les limites de l'écran</p>
+                    <div class="overflow-x-auto">
+                        <div class="w-96 h-4 bg-gradient-to-r from-green-500 to-purple-500 rounded"></div>
+                    </div>
+                    <p class="neu-text-secondary text-sm">Cette barre peut défiler horizontalement</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        // Charger le service de thème
+        let themeService;
+        
+        try {
+            const themeModule = await import('./app/src/services/theme.js');
+            themeService = themeModule.themeService;
+            
+            console.log('✅ Service de thème chargé');
+            
+            // Mettre à jour les informations d'écran
+            updateScreenInfo();
+            
+            // Écouter les changements d'orientation
+            window.addEventListener('resize', updateScreenInfo);
+            window.addEventListener('orientationchange', updateScreenInfo);
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement service de thème:', error);
+        }
+        
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const ratio = (width / height).toFixed(2);
+            const userAgent = navigator.userAgent;
+            
+            document.getElementById('screen-width').textContent = width;
+            document.getElementById('screen-height').textContent = height;
+            document.getElementById('device-ratio').textContent = ratio;
+            document.getElementById('user-agent').textContent = userAgent.substring(0, 50) + '...';
+        }
+        
+        // Fonction globale pour basculer le thème
+        window.toggleTheme = function() {
+            if (themeService) {
+                themeService.toggleTheme();
+            } else {
+                // Fallback manuel
+                const body = document.body;
+                if (body.classList.contains('dark')) {
+                    body.classList.remove('dark');
+                    body.classList.add('light');
+                } else {
+                    body.classList.remove('light');
+                    body.classList.add('dark');
+                }
+            }
+        };
+        
+        // Test des inputs
+        const inputs = document.querySelectorAll('.neu-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                console.log('Input focused:', input.placeholder);
+            });
+            
+            input.addEventListener('blur', () => {
+                console.log('Input blurred:', input.placeholder);
+            });
+        });
+        
+        // Test des boutons
+        const buttons = document.querySelectorAll('.neu-button, .neu-button-primary, .neu-button-secondary');
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                console.log('Button clicked:', button.textContent.trim());
+            });
+        });
+        
+        // Mise à jour périodique
+        setInterval(updateScreenInfo, 2000);
+    </script>
+</body>
+</html>

@@ -21,36 +21,36 @@ export function addEnhancedThemeSelectorToPage(options = {}) {
   const availableColors = enhancedThemeUtils.getAvailableColors();
 
   selector.innerHTML = `
-    <div class="${enhancedThemeUtils.getClasses('card')} p-4 max-w-sm">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-semibold neu-text-primary">Thème</h3>
-        <button id="theme-selector-close" class="${enhancedThemeUtils.getClasses('button')} p-1 w-8 h-8">
-          <svg class="w-4 h-4 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="${enhancedThemeUtils.getClasses('card')} p-3 sm:p-4 w-full max-w-xs sm:max-w-sm mx-4 sm:mx-0 max-h-screen overflow-y-auto">
+      <div class="flex items-center justify-between mb-3 sm:mb-4">
+        <h3 class="text-base sm:text-lg font-semibold neu-text-primary">Thème</h3>
+        <button id="theme-selector-close" class="${enhancedThemeUtils.getClasses('button')} p-1 w-7 h-7 sm:w-8 sm:h-8">
+          <svg class="w-3 h-3 sm:w-4 sm:h-4 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
       
       <!-- Mode clair/sombre -->
-      <div class="mb-6">
-        <h4 class="text-sm font-medium neu-text-primary mb-3">Mode d'affichage</h4>
-        <div class="grid grid-cols-3 gap-2">
-          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-3 text-center ${currentState.theme === 'light' ? 'ring-2 ring-primary' : ''}" data-theme="light">
-            <svg class="w-5 h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="mb-4 sm:mb-6">
+        <h4 class="text-xs sm:text-sm font-medium neu-text-primary mb-2 sm:mb-3">Mode d'affichage</h4>
+        <div class="grid grid-cols-3 gap-1 sm:gap-2">
+          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-2 sm:p-3 text-center ${currentState.theme === 'light' ? 'ring-2 ring-primary' : ''}" data-theme="light">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
             </svg>
             <div class="text-xs neu-text-primary">Clair</div>
           </button>
           
-          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-3 text-center ${currentState.theme === 'dark' ? 'ring-2 ring-primary' : ''}" data-theme="dark">
-            <svg class="w-5 h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-2 sm:p-3 text-center ${currentState.theme === 'dark' ? 'ring-2 ring-primary' : ''}" data-theme="dark">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
             </svg>
             <div class="text-xs neu-text-primary">Sombre</div>
           </button>
           
-          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-3 text-center ${currentState.theme === 'auto' ? 'ring-2 ring-primary' : ''}" data-theme="auto">
-            <svg class="w-5 h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button class="theme-mode-option ${enhancedThemeUtils.getClasses('button')} p-2 sm:p-3 text-center ${currentState.theme === 'auto' ? 'ring-2 ring-primary' : ''}" data-theme="auto">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1 neu-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
             <div class="text-xs neu-text-primary">Auto</div>
@@ -60,9 +60,9 @@ export function addEnhancedThemeSelectorToPage(options = {}) {
       
       <!-- Palette de couleurs -->
       ${showColorPicker ? `
-        <div class="mb-6">
-          <h4 class="text-sm font-medium neu-text-primary mb-3">Palette de couleurs</h4>
-          <div class="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
+        <div class="mb-4 sm:mb-6">
+          <h4 class="text-xs sm:text-sm font-medium neu-text-primary mb-2 sm:mb-3">Palette de couleurs</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2 max-h-32 sm:max-h-48 overflow-y-auto">
             ${availableColors.map(scheme => `
               <button 
                 class="color-scheme-option ${enhancedThemeUtils.getClasses('button')} p-2 text-left transition-all duration-200 ${
@@ -87,22 +87,22 @@ export function addEnhancedThemeSelectorToPage(options = {}) {
       ` : ''}
       
       <!-- Mode neumorphique -->
-      <div class="mb-4">
+      <div class="mb-3 sm:mb-4">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-medium neu-text-primary">Design neumorphique</span>
-          <button id="toggle-neumorphic" class="${enhancedThemeUtils.getClasses('button')} relative w-12 h-6 rounded-full transition-colors ${currentState.isNeumorphic ? 'bg-primary' : 'bg-gray-300 dark:bg-gray-600'}">
-            <div class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform ${currentState.isNeumorphic ? 'translate-x-6' : 'translate-x-0'}"></div>
+          <span class="text-xs sm:text-sm font-medium neu-text-primary">Design neumorphique</span>
+          <button id="toggle-neumorphic" class="${enhancedThemeUtils.getClasses('button')} relative w-10 h-5 sm:w-12 sm:h-6 rounded-full transition-colors ${currentState.isNeumorphic ? 'bg-primary' : 'bg-gray-300 dark:bg-gray-600'}">
+            <div class="absolute top-0.5 left-0.5 sm:top-1 sm:left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full transition-transform ${currentState.isNeumorphic ? 'translate-x-5 sm:translate-x-6' : 'translate-x-0'}"></div>
           </button>
         </div>
       </div>
       
       <!-- Aperçu -->
-      <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
-        <h4 class="text-sm font-medium neu-text-primary mb-3">Aperçu</h4>
+      <div class="border-t border-gray-200 dark:border-gray-700 pt-3 sm:pt-4">
+        <h4 class="text-xs sm:text-sm font-medium neu-text-primary mb-2 sm:mb-3">Aperçu</h4>
         <div class="space-y-2">
-          <div class="flex space-x-2">
-            <div class="neu-button-primary px-3 py-1 text-xs text-white rounded">Primaire</div>
-            <div class="neu-button-secondary px-3 py-1 text-xs text-white rounded">Secondaire</div>
+          <div class="flex space-x-1 sm:space-x-2">
+            <div class="neu-button-primary px-2 sm:px-3 py-1 text-xs text-white rounded flex-1 text-center">Primaire</div>
+            <div class="neu-button-secondary px-2 sm:px-3 py-1 text-xs text-white rounded flex-1 text-center">Secondaire</div>
           </div>
           <div class="${enhancedThemeUtils.getClasses('inset')} p-2 rounded text-xs neu-text-secondary">
             Élément en creux
@@ -114,8 +114,8 @@ export function addEnhancedThemeSelectorToPage(options = {}) {
       </div>
       
       <!-- Actions -->
-      <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-        <div class="flex space-x-2">
+      <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700">
+        <div class="flex space-x-1 sm:space-x-2">
           <button id="reset-theme" class="${enhancedThemeUtils.getClasses('button')} flex-1 py-2 text-xs">
             <span class="neu-text-secondary">Réinitialiser</span>
           </button>
@@ -135,6 +135,14 @@ export function addEnhancedThemeSelectorToPage(options = {}) {
 
 function getPositionClasses(position) {
   const baseClasses = 'fixed z-50 transition-all duration-300';
+  
+  // Détection mobile
+  const isMobile = window.innerWidth < 640;
+  
+  if (isMobile) {
+    // Sur mobile, toujours centrer et prendre toute la largeur disponible
+    return `${baseClasses} inset-4 flex items-center justify-center`;
+  }
   
   switch (position) {
     case 'top-left':
