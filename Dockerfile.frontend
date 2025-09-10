@@ -1,0 +1,50 @@
+# Dockerfile pour le frontend Yobaléma PWA
+FROM nginx:alpine
+
+# Installer certbot pour SSL
+RUN apk add --no-cache certbot certbot-nginx
+
+# Créer les répertoires nécessaires
+RUN mkdir -p /var/www/yobalema /var/log/nginx
+
+# Copier les fichiers de l'application
+COPY app/ /var/www/yobalema/app/
+COPY *.html /var/www/yobalema/
+COPY demo_*.html /var/www/yobalema/
+COPY test_*.html /var/www/yobalema/
+COPY diagnostic.html /var/www/yobalema/
+COPY fix_*.html /var/www/yobalema/
+
+# Copier la configuration Nginx
+COPY nginx.production.conf /etc/nginx/conf.d/default.conf
+
+# Créer un script d'initialisation
+RUN cat > /docker-entrypoint.sh << 'EOF'
+#!/bin/sh
+
+# Générer les certificats SSL si nécessaire
+if [ ! -f /etc/ssl/certs/yobalema.crt ]; then
+    echo "Génération des certificats SSL auto-signés..."
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+        -keyout /etc/ssl/private/yobalema.key \
+        -out /etc/ssl/certs/yobalema.crt \
+        -subj "/C=SN/ST=Dakar/L=Dakar/O=Yobalema/CN=yobalema.sn"
+fi
+
+# Démarrer Nginx
+nginx -g "daemon off;"
+EOF
+
+RUN chmod +x /docker-entrypoint.sh
+
+# Optimiser les fichiers statiques
+RUN find /var/www/yobalema -name "*.css" -exec gzip -k {} \;
+RUN find /var/www/yobalema -name "*.js" -exec gzip -k {} \;
+RUN find /var/www/yobalema -name "*.html" -exec gzip -k {} \;
+
+# Permissions
+RUN chown -R nginx:nginx /var/www/yobalema
+
+EXPOSE 80 443
+
+ENTRYPOINT ["/docker-entrypoint.sh"]

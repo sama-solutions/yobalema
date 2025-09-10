@@ -1,0 +1,95 @@
+{
+  "name": "yobalema-pwa",
+  "version": "1.0.0",
+  "description": "Application de covoiturage intelligente pour le Sénégal",
+  "main": "app/index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8001 --bind 0.0.0.0 --directory .",
+    "dev": "./start_server.sh --daemon",
+    "build": "npm run build:icons && npm run build:manifest",
+    "build:icons": "node scripts/generate-icons.js",
+    "build:manifest": "node scripts/optimize-manifest.js",
+    "test": "npm run test:pwa && npm run test:lighthouse",
+    "test:pwa": "node scripts/test-pwa.js",
+    "test:lighthouse": "lighthouse http://localhost:8001/app/index.html --output=json --output-path=./reports/lighthouse.json",
+    "capacitor:setup": "./setup-capacitor.sh",
+    "capacitor:android": "./build-android.sh",
+    "capacitor:ios": "./build-ios.sh",
+    "twa:setup": "./setup-twa.sh",
+    "deploy:production": "./deploy.sh production",
+    "deploy:staging": "./deploy.sh staging",
+    "lint": "eslint app/src/**/*.js",
+    "format": "prettier --write app/src/**/*.js",
+    "analyze": "npm run analyze:bundle && npm run analyze:performance",
+    "analyze:bundle": "node scripts/analyze-bundle.js",
+    "analyze:performance": "node scripts/performance-audit.js"
+  },
+  "keywords": [
+    "covoiturage",
+    "transport",
+    "sénégal",
+    "pwa",
+    "mobile",
+    "afrique"
+  ],
+  "author": "Équipe Yobaléma",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yobalema/yobalema-pwa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yobalema/yobalema-pwa/issues"
+  },
+  "homepage": "https://yobalema.sn",
+  "devDependencies": {
+    "@capacitor/cli": "^5.5.1",
+    "@bubblewrap/cli": "^1.19.6",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "lighthouse": "^11.3.0",
+    "sharp": "^0.32.6",
+    "workbox-cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^5.5.1",
+    "@capacitor/android": "^5.5.1",
+    "@capacitor/ios": "^5.5.1",
+    "@capacitor/geolocation": "^5.0.6",
+    "@capacitor/push-notifications": "^5.1.0",
+    "@capacitor/local-notifications": "^5.0.6",
+    "@capacitor/camera": "^5.0.7",
+    "@capacitor/filesystem": "^5.1.4",
+    "@capacitor/share": "^5.0.6",
+    "@capacitor/status-bar": "^5.0.6",
+    "@capacitor/splash-screen": "^5.0.6",
+    "@capacitor/network": "^5.0.6",
+    "@capacitor/device": "^5.0.6",
+    "@capacitor/app": "^5.0.6",
+    "@capacitor/keyboard": "^5.0.6",
+    "@capacitor/haptics": "^5.0.6",
+    "@capacitor/toast": "^5.0.6"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "> 0.5%",
+    "Chrome >= 80",
+    "Firefox >= 78",
+    "Safari >= 13",
+    "Edge >= 80"
+  ],
+  "pwa": {
+    "name": "Yobaléma",
+    "short_name": "Yobaléma",
+    "theme_color": "#FF7A00",
+    "background_color": "#F8F9FA",
+    "display": "standalone",
+    "scope": "/app/",
+    "start_url": "/app/index.html"
+  }
+}
