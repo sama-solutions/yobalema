@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yobaléma PWA - Version Fraîche</title>
+    <meta name="theme-color" content="#FF7A00">
+    <link rel="manifest" href="/app/manifest.webmanifest">
+    <link rel="icon" href="/app/public/icons/icon-192.png">
+    
+    <!-- Styles avec cache busting -->
+    <link rel="stylesheet" href="/app/src/styles/production.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/app/src/styles/neumorphic.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/app/src/styles/mobile-fixes.css?v=<?php echo time(); ?>">
+    
+    <style>
+        /* Styles inline pour éviter les problèmes de cache */
+        .fresh-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .fresh-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 20px;
+        }
+        
+        .fresh-title {
+            color: #FF7A00;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fresh-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .fresh-button {
+            background: linear-gradient(45deg, #FF7A00, #FF9500);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+        }
+        
+        .fresh-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 122, 0, 0.4);
+        }
+        
+        .fresh-status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .fresh-info {
+            background: rgba(255, 122, 0, 0.1);
+            border: 1px solid #FF7A00;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .fresh-info h3 {
+            color: #FF7A00;
+            margin-top: 0;
+        }
+        
+        .timestamp {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="fresh-container">
+        <div class="fresh-card">
+            <h1 class="fresh-title">🚀 Yobaléma PWA</h1>
+            <p class="fresh-subtitle">Version fraîche sans cache</p>
+            
+            <div id="status" class="fresh-status status-loading">
+                🔄 Vérification de l'application...
+            </div>
+            
+            <div class="fresh-info">
+                <h3>📱 Fonctionnalités Disponibles</h3>
+                <ul>
+                    <li>✅ Interface neumorphique moderne</li>
+                    <li>✅ Recherche de trajets</li>
+                    <li>✅ Profil utilisateur</li>
+                    <li>✅ Messagerie intégrée</li>
+                    <li>✅ Suivi en temps réel</li>
+                    <li>✅ Mode hors ligne (PWA)</li>
+                </ul>
+            </div>
+            
+            <button class="fresh-button" onclick="goToMainApp()">
+                📱 Lancer l'Application
+            </button>
+            
+            <button class="fresh-button" onclick="runDiagnostic()">
+                🔧 Diagnostic
+            </button>
+            
+            <button class="fresh-button" onclick="clearAllCache()">
+                🗑️ Vider le Cache
+            </button>
+            
+            <div class="timestamp">
+                Dernière mise à jour: <span id="timestamp"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mise à jour du timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        const statusDiv = document.getElementById('status');
+        
+        function updateStatus(message, type = 'loading') {
+            statusDiv.textContent = message;
+            statusDiv.className = `fresh-status status-${type}`;
+        }
+        
+        function goToMainApp() {
+            updateStatus('🚀 Redirection vers l\'application...', 'loading');
+            // Forcer le rechargement avec cache busting
+            const timestamp = Date.now();
+            window.location.href = `/app/index.html?v=${timestamp}&fresh=true`;
+        }
+        
+        function runDiagnostic() {
+            updateStatus('🔧 Ouverture du diagnostic...', 'loading');
+            window.location.href = '/app/debug.html';
+        }
+        
+        function clearAllCache() {
+            updateStatus('🗑️ Nettoyage du cache...', 'loading');
+            
+            if ('caches' in window) {
+                caches.keys().then(cacheNames => {
+                    return Promise.all(
+                        cacheNames.map(cacheName => caches.delete(cacheName))
+                    );
+                }).then(() => {
+                    updateStatus('✅ Cache vidé ! Redirection...', 'success');
+                    setTimeout(() => goToMainApp(), 1000);
+                }).catch(error => {
+                    updateStatus('❌ Erreur lors du nettoyage: ' + error.message, 'error');
+                });
+            } else {
+                updateStatus('⚠️ Cache API non supporté, rechargement forcé...', 'loading');
+                setTimeout(() => goToMainApp(), 1000);
+            }
+        }
+        
+        // Test automatique de l'application
+        async function testApp() {
+            try {
+                updateStatus('🔍 Test de connectivité...', 'loading');
+                
+                // Test du serveur
+                const serverResponse = await fetch('/?t=' + Date.now());
+                if (!serverResponse.ok) {
+                    throw new Error('Serveur non accessible');
+                }
+                
+                // Test des fichiers critiques
+                const criticalFiles = [
+                    '/app/src/services/theme.js',
+                    '/app/src/pages/search.js',
+                    '/app/src/styles/neumorphic.css'
+                ];
+                
+                for (const file of criticalFiles) {
+                    const response = await fetch(file + '?t=' + Date.now());
+                    if (!response.ok) {
+                        throw new Error(`Fichier manquant: ${file}`);
+                    }
+                }
+                
+                updateStatus('✅ Application prête ! Cliquez pour lancer.', 'success');
+                
+            } catch (error) {
+                updateStatus(`❌ Problème détecté: ${error.message}`, 'error');
+            }
+        }
+        
+        // Lancer le test automatiquement
+        testApp();
+        
+        // Auto-refresh du timestamp
+        setInterval(() => {
+            document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        }, 1000);
+    </script>
+</body>
+</html>

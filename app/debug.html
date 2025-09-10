@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Yobaléma PWA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #FF7A00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #e66900; }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .timestamp {
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Debug Yobaléma PWA</h1>
+    <div class="timestamp">Dernière mise à jour: <span id="timestamp"></span></div>
+    
+    <div class="debug-section">
+        <h2>🚀 Actions Rapides</h2>
+        <button onclick="forceReload()">🔄 Forcer le rechargement</button>
+        <button onclick="clearCache()">🗑️ Vider le cache</button>
+        <button onclick="testModules()">🧪 Tester les modules</button>
+        <button onclick="goToApp()">📱 Aller à l'app</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>📊 État du Serveur</h2>
+        <div id="server-status">Vérification en cours...</div>
+    </div>
+
+    <div class="debug-section">
+        <h2>📁 Fichiers Critiques</h2>
+        <div id="files-status">Vérification en cours...</div>
+    </div>
+
+    <div class="debug-section">
+        <h2>🧩 Modules JavaScript</h2>
+        <div id="modules-status">Vérification en cours...</div>
+    </div>
+
+    <div class="debug-section">
+        <h2>🎨 Styles CSS</h2>
+        <div id="styles-status">Vérification en cours...</div>
+    </div>
+
+    <div class="debug-section">
+        <h2>📝 Console Logs</h2>
+        <pre id="console-logs">Aucun log pour le moment...</pre>
+    </div>
+
+    <script>
+        // Mise à jour du timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+        // Capture des logs console
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        let logs = [];
+
+        function addLog(type, ...args) {
+            const timestamp = new Date().toLocaleTimeString();
+            logs.push(`[${timestamp}] ${type.toUpperCase()}: ${args.join(' ')}`);
+            updateConsoleLogs();
+        }
+
+        console.log = (...args) => {
+            originalLog(...args);
+            addLog('log', ...args);
+        };
+
+        console.error = (...args) => {
+            originalError(...args);
+            addLog('error', ...args);
+        };
+
+        console.warn = (...args) => {
+            originalWarn(...args);
+            addLog('warn', ...args);
+        };
+
+        function updateConsoleLogs() {
+            document.getElementById('console-logs').textContent = logs.slice(-20).join('\n');
+        }
+
+        // Actions
+        function forceReload() {
+            window.location.href = '/app/index.html?t=' + Date.now();
+        }
+
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => caches.delete(name));
+                    alert('Cache vidé ! Rechargement...');
+                    forceReload();
+                });
+            } else {
+                alert('Cache vidé via rechargement forcé...');
+                location.reload(true);
+            }
+        }
+
+        function goToApp() {
+            window.location.href = '/app/index.html';
+        }
+
+        // Test des fichiers critiques
+        async function checkFiles() {
+            const files = [
+                '/app/index.html',
+                '/app/src/services/theme.js',
+                '/app/src/pages/search.js',
+                '/app/src/styles/neumorphic.css',
+                '/app/manifest.webmanifest'
+            ];
+
+            let html = '';
+            for (const file of files) {
+                try {
+                    const response = await fetch(file + '?t=' + Date.now());
+                    const status = response.ok ? 'success' : 'error';
+                    const statusText = response.ok ? `✅ OK (${response.status})` : `❌ Erreur (${response.status})`;
+                    html += `<div class="status ${status}">${file}: ${statusText}</div>`;
+                } catch (error) {
+                    html += `<div class="status error">${file}: ❌ Erreur réseau</div>`;
+                }
+            }
+            document.getElementById('files-status').innerHTML = html;
+        }
+
+        // Test des modules
+        async function testModules() {
+            const modules = [
+                '/app/src/services/theme.js',
+                '/app/src/components/theme-selector.js',
+                '/app/src/pages/search.js',
+                '/app/src/pages/profile.js'
+            ];
+
+            let html = '';
+            for (const module of modules) {
+                try {
+                    const timestamp = Date.now();
+                    await import(module + '?v=' + timestamp);
+                    html += `<div class="status success">${module}: ✅ Module chargé</div>`;
+                } catch (error) {
+                    html += `<div class="status error">${module}: ❌ ${error.message}</div>`;
+                }
+            }
+            document.getElementById('modules-status').innerHTML = html;
+        }
+
+        // Test des styles
+        async function checkStyles() {
+            const styles = [
+                '/app/src/styles/production.css',
+                '/app/src/styles/neumorphic.css',
+                '/app/src/styles/mobile-fixes.css'
+            ];
+
+            let html = '';
+            for (const style of styles) {
+                try {
+                    const response = await fetch(style + '?t=' + Date.now());
+                    const status = response.ok ? 'success' : 'error';
+                    const statusText = response.ok ? `✅ OK (${response.status})` : `❌ Erreur (${response.status})`;
+                    html += `<div class="status ${status}">${style}: ${statusText}</div>`;
+                } catch (error) {
+                    html += `<div class="status error">${style}: ❌ Erreur réseau</div>`;
+                }
+            }
+            document.getElementById('styles-status').innerHTML = html;
+        }
+
+        // Test du serveur
+        async function checkServer() {
+            try {
+                const response = await fetch('/?t=' + Date.now());
+                if (response.ok) {
+                    document.getElementById('server-status').innerHTML = 
+                        '<div class="status success">✅ Serveur actif et répond correctement</div>';
+                } else {
+                    document.getElementById('server-status').innerHTML = 
+                        '<div class="status error">❌ Serveur répond avec erreur: ' + response.status + '</div>';
+                }
+            } catch (error) {
+                document.getElementById('server-status').innerHTML = 
+                    '<div class="status error">❌ Impossible de contacter le serveur</div>';
+            }
+        }
+
+        // Lancement des vérifications
+        console.log('🔧 Démarrage du diagnostic...');
+        checkServer();
+        checkFiles();
+        checkStyles();
+        testModules();
+
+        // Auto-refresh toutes les 30 secondes
+        setInterval(() => {
+            document.getElementById('timestamp').textContent = new Date().toLocaleString();
+            checkServer();
+        }, 30000);
+    </script>
+</body>
+</html>

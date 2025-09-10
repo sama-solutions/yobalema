@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yobaléma - Accueil</title>
+    <meta name="theme-color" content="#FF7A00">
+    
+    <style>
+        :root {
+            /* Couleurs Yobaléma */
+            --color-primary: #FF7A00;
+            --color-secondary: #FF9500;
+            --color-accent: #FFB84D;
+            --color-success: #28a745;
+            --color-warning: #ffc107;
+            --color-error: #dc3545;
+            --color-info: #17a2b8;
+            
+            /* Variables neumorphiques */
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --text-tertiary: #adb5bd;
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --highlight-color: rgba(255, 255, 255, 0.8);
+            
+            /* Ombres neumorphiques */
+            --neu-shadow-dark: rgba(163, 177, 198, 0.6);
+            --neu-shadow-light: rgba(255, 255, 255, 0.7);
+            --neu-inset-dark: inset 8px 8px 16px var(--neu-shadow-dark);
+            --neu-inset-light: inset -8px -8px 16px var(--neu-shadow-light);
+            --neu-outset: 8px 8px 16px var(--neu-shadow-dark), -8px -8px 16px var(--neu-shadow-light);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .main-card {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: var(--neu-outset);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(4px 4px 8px rgba(255, 122, 0, 0.3));
+        }
+        
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 122, 0, 0.2);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: all 0.3s ease;
+            box-shadow: var(--neu-outset);
+            border: 1px solid rgba(255, 122, 0, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 12px 12px 24px var(--neu-shadow-dark), -12px -12px 24px var(--neu-shadow-light);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: var(--bg-secondary);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            border: 2px solid rgba(255, 122, 0, 0.1);
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .cta-section {
+            background: var(--bg-secondary);
+            border-radius: 25px;
+            padding: 40px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            border: 2px solid var(--color-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 122, 0, 0.05), rgba(255, 149, 0, 0.05));
+            z-index: 0;
+        }
+        
+        .cta-section > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            text-shadow: 2px 2px 4px rgba(255, 122, 0, 0.1);
+        }
+        
+        .cta-description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+        
+        .cta-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            background: var(--bg-secondary);
+            padding: 10px 15px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 8px var(--neu-shadow-dark), -4px -4px 8px var(--neu-shadow-light);
+            border: 1px solid rgba(255, 122, 0, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--bg-secondary);
+            color: var(--color-primary);
+            box-shadow: var(--neu-outset);
+            border: 2px solid var(--color-primary);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--text-secondary);
+            box-shadow: var(--neu-outset);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--text-secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+        }
+        
+        .quick-access {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--neu-outset);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .quick-access h3 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(255, 122, 0, 0.1);
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .quick-link {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+            border: 1px solid rgba(255, 122, 0, 0.1);
+        }
+        
+        .quick-link:hover {
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            transform: translateY(-1px);
+            border-color: var(--color-primary);
+        }
+        
+        .quick-link-icon {
+            font-size: 2rem;
+            background: var(--bg-secondary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            border: 1px solid rgba(255, 122, 0, 0.1);
+            flex-shrink: 0;
+        }
+        
+        .quick-link-text {
+            flex: 1;
+        }
+        
+        .quick-link-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .quick-link-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            color: var(--color-success);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: var(--neu-inset-dark), var(--neu-inset-light);
+            border: 1px solid var(--color-success);
+        }
+        
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--color-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--color-success);
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: var(--neu-outset); }
+            50% { box-shadow: var(--neu-outset), 0 0 20px rgba(255, 122, 0, 0.3); }
+        }
+        
+        .logo {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .main-card {
+            animation: glow 4s ease-in-out infinite;
+        }
+        
+        .feature-card {
+            animation: glow 6s ease-in-out infinite;
+            animation-delay: calc(var(--delay, 0) * 1s);
+        }
+        
+        .feature-card:nth-child(1) { --delay: 0; }
+        .feature-card:nth-child(2) { --delay: 1; }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .main-card {
+                padding: 30px 20px;
+                margin-bottom: 20px;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .cta-section {
+                padding: 30px 20px;
+            }
+            
+            .cta-benefits {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="status-indicator">
+                <div class="pulse"></div>
+                Serveur actif - Prêt à utiliser
+            </div>
+            
+            <div class="logo">🚗</div>
+            <h1 class="title">Yobaléma</h1>
+            <p class="subtitle">Plateforme de covoiturage moderne pour le Sénégal</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-title">Pour les Passagers</div>
+                    <div class="feature-description">Trouvez des trajets sûrs et abordables avec notre réseau de chauffeurs vérifiés</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <div class="feature-title">Pour les Chauffeurs</div>
+                    <div class="feature-description">Gagnez de l'argent en conduisant selon vos disponibilités</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2 class="cta-title">🚗 Devenez Chauffeur Yobaléma</h2>
+            <p class="cta-description">Rejoignez notre communauté de chauffeurs et commencez à gagner de l'argent dès aujourd'hui</p>
+            
+            <div class="cta-benefits">
+                <div class="benefit">
+                    <span style="color: var(--color-success); font-weight: bold;">✅</span>
+                    <span>Revenus flexibles</span>
+                </div>
+                <div class="benefit">
+                    <span style="color: var(--color-success); font-weight: bold;">✅</span>
+                    <span>Horaires libres</span>
+                </div>
+                <div class="benefit">
+                    <span style="color: var(--color-success); font-weight: bold;">✅</span>
+                    <span>Support 24/7</span>
+                </div>
+                <div class="benefit">
+                    <span style="color: var(--color-success); font-weight: bold;">✅</span>
+                    <span>Paiements sécurisés</span>
+                </div>
+            </div>
+            
+            <a href="/app/driver-demo.html" class="btn btn-primary">
+                🚗 Commencer l'inscription chauffeur
+            </a>
+            
+            <a href="/app/index.html" class="btn btn-secondary">
+                📱 Application complète
+            </a>
+        </div>
+        
+        <div class="quick-access">
+            <h3>🔗 Accès Rapide</h3>
+            <div class="quick-links">
+                <a href="/app/driver-demo.html" class="quick-link">
+                    <div class="quick-link-icon">🚗</div>
+                    <div class="quick-link-text">
+                        <div class="quick-link-title">Inscription Chauffeur</div>
+                        <div class="quick-link-desc">Formulaire en 4 étapes</div>
+                    </div>
+                </a>
+                
+                <a href="/app/index.html#/search" class="quick-link">
+                    <div class="quick-link-icon">🔍</div>
+                    <div class="quick-link-text">
+                        <div class="quick-link-title">Rechercher un trajet</div>
+                        <div class="quick-link-desc">Trouvez votre trajet</div>
+                    </div>
+                </a>
+                
+                <a href="/app/index.html#/profile" class="quick-link">
+                    <div class="quick-link-icon">👤</div>
+                    <div class="quick-link-text">
+                        <div class="quick-link-title">Mon Profil</div>
+                        <div class="quick-link-desc">Gérer mon compte</div>
+                    </div>
+                </a>
+                
+                <a href="/app/debug.html" class="quick-link">
+                    <div class="quick-link-icon">🔧</div>
+                    <div class="quick-link-text">
+                        <div class="quick-link-title">Diagnostic</div>
+                        <div class="quick-link-desc">Tester l'application</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: var(--text-secondary);">
+            <div style="background: var(--bg-secondary); padding: 20px; border-radius: 15px; box-shadow: var(--neu-outset); border: 1px solid rgba(255, 122, 0, 0.1);">
+                <p style="color: var(--color-primary); font-weight: 600;">🇸🇳 Yobaléma PWA v1.3 - Made with ❤️ in Senegal</p>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-secondary);">
+                    Serveur: <strong style="color: var(--color-primary);">localhost:8001</strong> | 
+                    Status: <strong style="color: var(--color-success);">✅ Opérationnel</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

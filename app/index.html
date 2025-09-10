@@ -90,15 +90,15 @@
         
         // Étape 3: Charger les pages
         updateStatus('Chargement des pages...');
-        const [
-          searchModule,
+        const [searchModule,
           searchResultsModule,
           tripDetailsModule,
           confirmModule,
           authModule,
           profileModule,
           messagesModule,
-          trackingModule
+          trackingModule,
+          driverRegistrationModule
         ] = await Promise.all([
           loadModuleWithRetry('./src/pages/search.js'),
           loadModuleWithRetry('./src/pages/search-results.js'),
@@ -107,7 +107,8 @@
           loadModuleWithRetry('./src/pages/auth.js'),
           loadModuleWithRetry('./src/pages/profile.js'),
           loadModuleWithRetry('./src/pages/messages.js'),
-          loadModuleWithRetry('./src/pages/tracking.js')
+          loadModuleWithRetry('./src/pages/tracking.js'),
+          loadModuleWithRetry('./src/pages/driver-registration.js')
         ]);
         
         const { mountSearch } = searchModule;
@@ -118,6 +119,7 @@
         const { mountProfile } = profileModule;
         const { mountMessages } = messagesModule;
         const { mountTracking } = trackingModule;
+        const { mountDriverRegistration } = driverRegistrationModule;
         
         console.log('✅ Toutes les pages chargées');
         
@@ -131,6 +133,7 @@
           '#/profile': mountProfile,
           '#/messages': mountMessages,
           '#/tracking': mountTracking,
+          '#/driver-registration': mountDriverRegistration,
         };
 
         function parseRoute(hash) {
@@ -151,6 +154,10 @@
             const tripId = hash.split('#/tracking/')[1] || null;
             return { name: 'tracking', params: { tripId } };
           }
+          if (hash.startsWith('#/driver-registration')) {
+            const step = new URLSearchParams(hash.split('?')[1] || '').get('step');
+            return { name: 'driver-registration', params: { step: step ? parseInt(step) : 1 } };
+          }
           return { name: hash || '#/search', params: {} };
         }
 
@@ -170,6 +177,8 @@
               mountMessages(outlet, route.params);
             } else if (route.name === 'tracking') {
               mountTracking(outlet, route.params);
+            } else if (route.name === 'driver-registration') {
+              mountDriverRegistration(outlet, route.params);
             } else {
               const page = routes[route.name] || routes['#/search'];
               page(outlet);

@@ -117,6 +117,35 @@ export function mountProfile(root) {
           </button>
         </div>
 
+        <!-- Devenir chauffeur -->
+        <div class="${themeUtils.getClasses('card')} p-6 text-center bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20">
+          <div class="${themeUtils.getClasses('icon')} w-16 h-16 bg-primary/20 mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold ${themeUtils.getTextColor()} mb-2">Devenir Chauffeur Yobaléma</h3>
+          <p class="${themeUtils.getTextColor('secondary')} mb-4">Gagnez de l'argent en conduisant avec votre propre véhicule</p>
+          <div class="flex items-center justify-center space-x-4 mb-4 text-sm ${themeUtils.getTextColor('secondary')}">
+            <div class="flex items-center space-x-1">
+              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Revenus flexibles</span>
+            </div>
+            <div class="flex items-center space-x-1">
+              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Horaires libres</span>
+            </div>
+          </div>
+          <button id="become-driver" class="neu-button-primary w-full py-3 rounded-xl font-medium text-white">
+            🚗 Commencer l'inscription
+          </button>
+        </div>
+
         <!-- Menu principal -->
         <div class="${themeUtils.getClasses('card')} overflow-hidden">
           <div class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -335,6 +364,12 @@ function initializeProfileFeatures(container, user) {
 
   myTripsBtn.addEventListener('click', () => {
     showNotification('Historique des trajets bientôt disponible', 'info');
+  });
+
+  // Devenir chauffeur
+  const becomeDriverBtn = container.querySelector('#become-driver');
+  becomeDriverBtn.addEventListener('click', () => {
+    window.location.hash = '#/driver-registration';
   });
 
   // Menu principal

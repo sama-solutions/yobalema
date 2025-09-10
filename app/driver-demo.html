@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enregistrement Chauffeur - Yobaléma</title>
+    <meta name="theme-color" content="#FF7A00">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #FF7A00;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 122, 0, 0.1);
+            border-radius: 10px;
+            height: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #FF7A00, #FF9500);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF7A00, #FF9500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 122, 0, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .step-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+        
+        .vehicle-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .vehicle-type {
+            background: white;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicle-type:hover {
+            border-color: #FF7A00;
+            transform: translateY(-2px);
+        }
+        
+        .vehicle-type.selected {
+            border-color: #FF7A00;
+            background: rgba(255, 122, 0, 0.1);
+        }
+        
+        .vehicle-type .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #e1e5e9;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .upload-area:hover {
+            border-color: #FF7A00;
+            background: rgba(255, 122, 0, 0.05);
+        }
+        
+        .upload-area.has-file {
+            border-color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF7A00, #FF9500);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 122, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .toggle-switch.active {
+            background: #FF7A00;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-switch.active::after {
+            transform: translateX(26px);
+        }
+        
+        .summary {
+            background: rgba(255, 122, 0, 0.1);
+            border: 1px solid #FF7A00;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary h3 {
+            color: #FF7A00;
+            margin-bottom: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        .notification.info {
+            background: #17a2b8;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .vehicle-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Devenir Chauffeur Yobaléma</h1>
+            <p>Inscription en 4 étapes simples</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+            </div>
+            <p><span id="currentStep">1</span> / 4 - <span id="stepName">Informations Personnelles</span></p>
+        </div>
+
+        <div class="card" id="stepContent">
+            <!-- Le contenu sera généré dynamiquement -->
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-secondary" id="prevBtn" style="display: none;">Précédent</button>
+            <button class="btn btn-primary" id="nextBtn">Suivant</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const maxSteps = 4;
+        let formData = {
+            driver: {},
+            vehicle: {},
+            documents: {},
+            preferences: {}
+        };
+
+        const stepNames = [
+            'Informations Personnelles',
+            'Informations du Véhicule', 
+            'Documents Requis',
+            'Préférences de Service'
+        ];
+
+        function updateProgress() {
+            const progress = (currentStep / maxSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentStep').textContent = currentStep;
+            document.getElementById('stepName').textContent = stepNames[currentStep - 1];
+            
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
+            nextBtn.textContent = currentStep === maxSteps ? 'Terminer' : 'Suivant';
+        }
+
+        function renderStep() {
+            const content = document.getElementById('stepContent');
+            
+            switch(currentStep) {
+                case 1:
+                    content.innerHTML = getStep1Content();
+                    break;
+                case 2:
+                    content.innerHTML = getStep2Content();
+                    initVehicleTypes();
+                    break;
+                case 3:
+                    content.innerHTML = getStep3Content();
+                    initFileUploads();
+                    break;
+                case 4:
+                    content.innerHTML = getStep4Content();
+                    initToggles();
+                    updateSummary();
+                    break;
+            }
+            
+            updateProgress();
+        }
+
+        function getStep1Content() {
+            return `
+                <div class="step-icon">👤</div>
+                <h2 class="step-title">Informations Personnelles</h2>
+                <p class="step-description">Renseignez vos informations de chauffeur</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prénom *</label>
+                        <input type="text" id="firstName" placeholder="Votre prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom *</label>
+                        <input type="text" id="lastName" placeholder="Votre nom" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="phone" placeholder="+221 XX XXX XX XX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" placeholder="votre@email.com" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date de naissance *</label>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Expérience *</label>
+                        <select id="experience" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="1-2">1-2 ans</option>
+                            <option value="3-5">3-5 ans</option>
+                            <option value="6-10">6-10 ans</option>
+                            <option value="10+">Plus de 10 ans</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Adresse *</label>
+                    <textarea id="address" rows="3" placeholder="Votre adresse complète" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>N° Permis *</label>
+                        <input type="text" id="licenseNumber" placeholder="ABC123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Expiration *</label>
+                        <input type="date" id="licenseExpiry" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Photo de profil *</label>
+                    <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                        <div class="upload-icon">📷</div>
+                        <p>Cliquez pour ajouter une photo</p>
+                        <input type="file" id="photoInput" style="display: none" accept="image/*">
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStep2Content() {
+            return `
+                <div class="step-icon">🚗</div>
+                <h2 class="step-title">Informations du Véhicule</h2>
+                <p class="step-description">Détails de votre véhicule</p>
+                
+                <div class="form-group">
+                    <label>Type de véhicule *</label>
+                    <div class="vehicle-types">
+                        <div class="vehicle-type" data-type="sedan">
+                            <div class="icon">🚗</div>
+                            <div>Sedan</div>
+                        </div>
+                        <div class="vehicle-type" data-type="suv">
+                            <div class="icon">🚙</div>
+                            <div>SUV</div>
+                        </div>
+                        <div class="vehicle-type" data-type="hatchback">
+                            <div class="icon">🚗</div>
+                            <div>Hatchback</div>
+                        </div>
+                        <div class="vehicle-type" data-type="minivan">
+                            <div class="icon">🚐</div>
+                            <div>Minivan</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Marque *</label>
+                        <input type="text" id="make" placeholder="Toyota, Peugeot..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Modèle *</label>
+                        <input type="text" id="model" placeholder="Corolla, 308..." required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Année *</label>
+                        <input type="number" id="year" placeholder="2020" min="2000" max="2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Couleur *</label>
+                        <input type="text" id="color" placeholder="Blanc" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Places *</label>
+                        <select id="seats" required>
+                            <option value="">Places</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Plaque *</label>
+                        <input type="text" id="plateNumber" placeholder="DK-1234-AB" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assurance *</label>
+                        <input type="text" id="insurance" placeholder="Compagnie d'assurance" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Carte grise *</label>
+                        <input type="text" id="registration" placeholder="N° carte grise" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Photos du véhicule * (4 photos minimum)</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                        <div class="upload-area" onclick="document.getElementById('vehiclePhoto1').click()">
+                            <div class="upload-icon">📷</div>
+                            <p>Avant</p>
+                            <input type="file" id="vehiclePhoto1" style="display: none" accept="image/*">
+                        </div>
+                        <div class="upload-area" onclick="document.getElementById('vehiclePhoto2').click()">
+                            <div class="upload-icon">📷</div>
+                            <p>Arrière</p>
+                            <input type="file" id="vehiclePhoto2" style="display: none" accept="image/*">
+                        </div>
+                        <div class="upload-area" onclick="document.getElementById('vehiclePhoto3').click()">
+                            <div class="upload-icon">📷</div>
+                            <p>Côté</p>
+                            <input type="file" id="vehiclePhoto3" style="display: none" accept="image/*">
+                        </div>
+                        <div class="upload-area" onclick="document.getElementById('vehiclePhoto4').click()">
+                            <div class="upload-icon">📷</div>
+                            <p>Intérieur</p>
+                            <input type="file" id="vehiclePhoto4" style="display: none" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStep3Content() {
+            return `
+                <div class="step-icon">📄</div>
+                <h2 class="step-title">Documents Requis</h2>
+                <p class="step-description">Téléchargez vos documents officiels</p>
+                
+                <div class="form-group">
+                    <label>Permis de conduire * (recto/verso)</label>
+                    <div class="upload-area" onclick="document.getElementById('licenseDoc').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Cliquez pour télécharger</p>
+                        <input type="file" id="licenseDoc" style="display: none" accept="image/*,application/pdf">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Attestation d'assurance *</label>
+                    <div class="upload-area" onclick="document.getElementById('insuranceDoc').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Cliquez pour télécharger</p>
+                        <input type="file" id="insuranceDoc" style="display: none" accept="image/*,application/pdf">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Carte grise *</label>
+                    <div class="upload-area" onclick="document.getElementById('registrationDoc').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Cliquez pour télécharger</p>
+                        <input type="file" id="registrationDoc" style="display: none" accept="image/*,application/pdf">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Contrôle technique (optionnel)</label>
+                    <div class="upload-area" onclick="document.getElementById('inspectionDoc').click()">
+                        <div class="upload-icon">📄</div>
+                        <p>Cliquez pour télécharger</p>
+                        <input type="file" id="inspectionDoc" style="display: none" accept="image/*,application/pdf">
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStep4Content() {
+            return `
+                <div class="step-icon">⚙️</div>
+                <h2 class="step-title">Préférences de Service</h2>
+                <p class="step-description">Configurez vos préférences de travail</p>
+                
+                <div class="form-group">
+                    <label>Horaires de travail</label>
+                    <div class="form-row">
+                        <div>
+                            <label>Début</label>
+                            <input type="time" id="workStart" value="06:00">
+                        </div>
+                        <div>
+                            <label>Fin</label>
+                            <input type="time" id="workEnd" value="22:00">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Jours de travail</label>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="monday" checked> Lundi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="tuesday" checked> Mardi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="wednesday" checked> Mercredi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="thursday" checked> Jeudi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="friday" checked> Vendredi
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <input type="checkbox" id="saturday" checked> Samedi
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Préférences de service</label>
+                    <div style="margin-top: 10px;">
+                        <div class="toggle">
+                            <span>🚭 Autoriser les fumeurs</span>
+                            <div class="toggle-switch" data-pref="smoking"></div>
+                        </div>
+                        <div class="toggle">
+                            <span>🐕 Autoriser les animaux</span>
+                            <div class="toggle-switch" data-pref="pets"></div>
+                        </div>
+                        <div class="toggle">
+                            <span>🎵 Musique autorisée</span>
+                            <div class="toggle-switch active" data-pref="music"></div>
+                        </div>
+                        <div class="toggle">
+                            <span>❄️ Climatisation disponible</span>
+                            <div class="toggle-switch active" data-pref="ac"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary">
+                    <h3>📋 Résumé de votre inscription</h3>
+                    <div id="summaryContent">
+                        <!-- Le résumé sera généré automatiquement -->
+                    </div>
+                </div>
+            `;
+        }
+
+        function initVehicleTypes() {
+            const types = document.querySelectorAll('.vehicle-type');
+            types.forEach(type => {
+                type.addEventListener('click', () => {
+                    types.forEach(t => t.classList.remove('selected'));
+                    type.classList.add('selected');
+                    formData.vehicle.type = type.dataset.type;
+                });
+            });
+        }
+
+        function initFileUploads() {
+            const uploads = ['photoInput', 'vehiclePhoto1', 'vehiclePhoto2', 'vehiclePhoto3', 'vehiclePhoto4', 'licenseDoc', 'insuranceDoc', 'registrationDoc', 'inspectionDoc'];
+            
+            uploads.forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const uploadArea = input.parentNode;
+                            uploadArea.classList.add('has-file');
+                            uploadArea.innerHTML = `
+                                <div class="upload-icon">✅</div>
+                                <p>${file.name}</p>
+                                <small>Fichier téléchargé</small>
+                            `;
+                        }
+                    });
+                }
+            });
+        }
+
+        function initToggles() {
+            const toggles = document.querySelectorAll('.toggle-switch');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    toggle.classList.toggle('active');
+                });
+            });
+        }
+
+        function updateSummary() {
+            setTimeout(() => {
+                const summaryContent = document.getElementById('summaryContent');
+                if (summaryContent) {
+                    summaryContent.innerHTML = `
+                        <div class="summary-item">
+                            <strong>Chauffeur:</strong>
+                            <span>${formData.driver.firstName || 'Non renseigné'} ${formData.driver.lastName || ''}</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Véhicule:</strong>
+                            <span>${formData.vehicle.make || 'Non renseigné'} ${formData.vehicle.model || ''}</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Type:</strong>
+                            <span>${formData.vehicle.type || 'Non sélectionné'}</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Places:</strong>
+                            <span>${formData.vehicle.seats || 'Non renseigné'}</span>
+                        </div>
+                    `;
+                }
+            }, 100);
+        }
+
+        function saveCurrentStep() {
+            switch(currentStep) {
+                case 1:
+                    formData.driver = {
+                        firstName: document.getElementById('firstName')?.value || '',
+                        lastName: document.getElementById('lastName')?.value || '',
+                        phone: document.getElementById('phone')?.value || '',
+                        email: document.getElementById('email')?.value || '',
+                        dateOfBirth: document.getElementById('dateOfBirth')?.value || '',
+                        address: document.getElementById('address')?.value || '',
+                        licenseNumber: document.getElementById('licenseNumber')?.value || '',
+                        licenseExpiry: document.getElementById('licenseExpiry')?.value || '',
+                        experience: document.getElementById('experience')?.value || ''
+                    };
+                    break;
+                case 2:
+                    formData.vehicle = {
+                        ...formData.vehicle,
+                        make: document.getElementById('make')?.value || '',
+                        model: document.getElementById('model')?.value || '',
+                        year: document.getElementById('year')?.value || '',
+                        color: document.getElementById('color')?.value || '',
+                        seats: document.getElementById('seats')?.value || '',
+                        plateNumber: document.getElementById('plateNumber')?.value || '',
+                        insurance: document.getElementById('insurance')?.value || '',
+                        registration: document.getElementById('registration')?.value || ''
+                    };
+                    break;
+                case 3:
+                    // Documents déjà gérés par les uploads
+                    break;
+                case 4:
+                    formData.preferences = {
+                        workStart: document.getElementById('workStart')?.value || '06:00',
+                        workEnd: document.getElementById('workEnd')?.value || '22:00',
+                        workingDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].filter(day => 
+                            document.getElementById(day)?.checked
+                        ),
+                        smoking: document.querySelector('[data-pref="smoking"]')?.classList.contains('active') || false,
+                        pets: document.querySelector('[data-pref="pets"]')?.classList.contains('active') || false,
+                        music: document.querySelector('[data-pref="music"]')?.classList.contains('active') || false,
+                        ac: document.querySelector('[data-pref="ac"]')?.classList.contains('active') || false
+                    };
+                    break;
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        function validateStep() {
+            switch(currentStep) {
+                case 1:
+                    const required1 = ['firstName', 'lastName', 'phone', 'email', 'dateOfBirth', 'address', 'licenseNumber', 'licenseExpiry', 'experience'];
+                    for (let field of required1) {
+                        const input = document.getElementById(field);
+                        if (!input || !input.value.trim()) {
+                            showNotification(`Le champ ${field} est requis`, 'error');
+                            input?.focus();
+                            return false;
+                        }
+                    }
+                    break;
+                case 2:
+                    if (!formData.vehicle.type) {
+                        showNotification('Veuillez sélectionner un type de véhicule', 'error');
+                        return false;
+                    }
+                    const required2 = ['make', 'model', 'year', 'color', 'seats', 'plateNumber', 'insurance', 'registration'];
+                    for (let field of required2) {
+                        const input = document.getElementById(field);
+                        if (!input || !input.value.trim()) {
+                            showNotification(`Le champ ${field} est requis`, 'error');
+                            input?.focus();
+                            return false;
+                        }
+                    }
+                    break;
+                case 3:
+                    const requiredDocs = ['licenseDoc', 'insuranceDoc', 'registrationDoc'];
+                    for (let doc of requiredDocs) {
+                        const input = document.getElementById(doc);
+                        if (!input || !input.files.length) {
+                            showNotification(`Le document ${doc} est requis`, 'error');
+                            return false;
+                        }
+                    }
+                    break;
+            }
+            return true;
+        }
+
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (validateStep()) {
+                saveCurrentStep();
+                if (currentStep === maxSteps) {
+                    // Terminer l'inscription
+                    showNotification('Inscription envoyée avec succès !', 'success');
+                    localStorage.setItem('yobalema_driver_registration', JSON.stringify({
+                        ...formData,
+                        submittedAt: new Date().toISOString(),
+                        status: 'pending'
+                    }));
+                    setTimeout(() => {
+                        alert('Votre demande d\'inscription a été envoyée ! Vous recevrez une réponse sous 48h.');
+                    }, 1000);
+                } else {
+                    currentStep++;
+                    renderStep();
+                    showNotification('Étape validée !', 'success');
+                }
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            saveCurrentStep();
+            currentStep--;
+            renderStep();
+        });
+
+        // Initialisation
+        renderStep();
+    </script>
+</body>
+</html>
