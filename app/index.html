@@ -19,25 +19,66 @@
   </head>
   <body class="neu-container font-sans transition-colors duration-300">
     <div id="app">
-      <div class="min-h-screen flex items-center justify-center">
-        <div class="text-center">
-          <h1 class="text-3xl font-bold text-primary mb-4">Yobaléma</h1>
-          <p class="text-gray-600" id="loading-status">Chargement en cours...</p>
-          <div id="error-container" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-            <h2 class="font-bold mb-2">Erreur de chargement</h2>
-            <p id="error-message"></p>
-            <div class="mt-4 space-x-2">
-              <button onclick="location.reload()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
-                Recharger
-              </button>
-              <button onclick="window.location.href='/fix_app.html'" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-                Diagnostic
-              </button>
+      <div class="min-h-screen flex items-center justify-center neu-container">
+        <div class="neu-card text-center max-w-md mx-auto">
+          <!-- Logo animé -->
+          <div class="neu-icon w-20 h-20 mx-auto mb-6" style="animation: float 3s ease-in-out infinite;">
+            <span style="font-size: 2.5rem;">🚗</span>
+          </div>
+          
+          <!-- Titre avec dégradé -->
+          <h1 class="text-4xl font-bold mb-2 neu-gradient-text">Yobaléma</h1>
+          <p class="neu-text-secondary mb-6">Plateforme de covoiturage moderne</p>
+          
+          <!-- Barre de progression neumorphique -->
+          <div class="neu-progress mb-4">
+            <div class="neu-progress-bar" id="progress-bar" style="width: 0%; transition: width 0.5s ease;"></div>
+          </div>
+          
+          <!-- Statut de chargement -->
+          <p class="neu-text-secondary" id="loading-status">Initialisation...</p>
+          
+          <!-- Indicateur de statut -->
+          <div class="flex items-center justify-center mt-4">
+            <div class="neu-indicator-primary mr-2" style="animation: neu-pulse-primary 2s infinite;"></div>
+            <span class="text-sm neu-text-tertiary">Serveur actif</span>
+          </div>
+          
+          <!-- Container d'erreur neumorphique -->
+          <div id="error-container" class="hidden mt-6">
+            <div class="neu-card" style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #EF4444;">
+              <h2 class="font-bold mb-3 neu-text-error">⚠️ Erreur de chargement</h2>
+              <p id="error-message" class="neu-text-secondary mb-4"></p>
+              <div class="space-y-2">
+                <button onclick="location.reload()" class="neu-button-error w-full py-3">
+                  🔄 Recharger l'application
+                </button>
+                <button onclick="window.location.href='/app/debug.html'" class="neu-button w-full py-3">
+                  🔧 Page de diagnostic
+                </button>
+                <button onclick="window.location.href='/app/simple-home.html'" class="neu-button-primary w-full py-3">
+                  🏠 Page d'accueil alternative
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+    
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      
+      .neu-gradient-text {
+        background: linear-gradient(135deg, #FF7A00, #FF9500);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    </style>
     
     <script type="module">
       console.log('🚀 Démarrage de Yobaléma PWA...');
@@ -48,14 +89,42 @@
       
       function showError(message, details = '') {
         console.error('❌ Erreur:', message, details);
-        loadingStatus.style.display = 'none';
-        errorMessage.textContent = `${message}${details ? '\\n\\nDétails: ' + details : ''}`;
+        loadingStatus.textContent = 'Erreur de chargement';
+        errorMessage.textContent = `${message}${details ? '\n\nDétails: ' + details : ''}`;
         errorContainer.classList.remove('hidden');
+        
+        // Arrêter la barre de progression
+        const progressBar = document.getElementById('progress-bar');
+        if (progressBar) {
+          progressBar.style.background = 'linear-gradient(90deg, #EF4444, #DC2626)';
+          progressBar.style.width = '100%';
+        }
       }
       
       function updateStatus(message) {
         console.log('📝', message);
         loadingStatus.textContent = message;
+        
+        // Mettre à jour la barre de progression
+        const progressBar = document.getElementById('progress-bar');
+        if (progressBar) {
+          const steps = {
+            'Chargement du service de thème...': 10,
+            'Chargement du sélecteur de thème...': 20,
+            'Chargement des pages...': 40,
+            'Initialisation de l\'interface...': 80,
+            'Application prête !': 100
+          };
+          
+          const progress = steps[message] || 0;
+          progressBar.style.width = progress + '%';
+          
+          if (progress === 100) {
+            setTimeout(() => {
+              loadingStatus.textContent = 'Redirection...';
+            }, 500);
+          }
+        }
       }
       
       // Fonction pour charger les modules avec retry
@@ -186,16 +255,22 @@
           } catch (err) {
             console.error('❌ Erreur lors du rendu de la page:', err);
             outlet.innerHTML = `
-              <div class="min-h-screen flex items-center justify-center">
-                <div class="text-center text-red-600 max-w-md mx-auto p-6">
-                  <h1 class="text-2xl font-bold mb-4">Erreur de rendu</h1>
-                  <p class="mb-4">${err.message}</p>
-                  <div class="space-y-2">
-                    <button onclick="location.reload()" class="block w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90">
-                      Recharger
+              <div class="min-h-screen flex items-center justify-center neu-container">
+                <div class="neu-card text-center max-w-md mx-auto">
+                  <div class="neu-icon w-16 h-16 mx-auto mb-4" style="background: rgba(239, 68, 68, 0.1);">
+                    <span style="font-size: 2rem; color: #EF4444;">⚠️</span>
+                  </div>
+                  <h1 class="text-2xl font-bold mb-4 neu-text-error">Erreur de rendu</h1>
+                  <p class="mb-6 neu-text-secondary">${err.message}</p>
+                  <div class="space-y-3">
+                    <button onclick="location.reload()" class="neu-button-primary w-full py-3">
+                      🔄 Recharger l'application
                     </button>
-                    <button onclick="window.location.hash='#/search'" class="block w-full bg-gray-500 text-white px-4 py-2 rounded hover:bg-opacity-90">
-                      Retour à l'accueil
+                    <button onclick="window.location.hash='#/search'" class="neu-button w-full py-3">
+                      🏠 Retour à l'accueil
+                    </button>
+                    <button onclick="window.location.href='/app/debug.html'" class="neu-button-secondary w-full py-3">
+                      🔧 Diagnostic
                     </button>
                   </div>
                 </div>
@@ -216,6 +291,7 @@
           navigator.serviceWorker.register('/app/src/sw.js').catch(console.warn);
         }
         
+        updateStatus('Application prête !');
         console.log('🎉 Yobaléma PWA initialisé avec succès !');
         
       } catch (err) {
@@ -224,7 +300,7 @@
         // Diagnostic automatique
         setTimeout(() => {
           console.log('🔧 Lancement du diagnostic automatique...');
-          window.location.href = '/fix_app.html';
+          window.location.href = '/app/debug.html';
         }, 5000);
       }
     </script>
