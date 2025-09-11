@@ -1,0 +1,554 @@
+#!/bin/bash
+
+# Runner de tests pour Yobaléma PWA
+# Exécute une suite complète de tests avec cycle d'itération
+
+# Charger la configuration
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/config.sh"
+
+# === VARIABLES GLOBALES ===
+TEST_RESULTS=()
+TOTAL_TESTS=0
+PASSED_TESTS=0
+FAILED_TESTS=0
+ITERATION_COUNT=0
+MAX_ITERATIONS=5
+
+# === FONCTIONS DE TEST ===
+
+# Test de connectivité de base
+test_connectivity() {
+    local test_name="Connectivité de base"
+    log "INFO" "Test: $test_name"
+    
+    local start_time=$(date +%s%3N)
+    
+    if curl -s --max-time 10 "$BASE_URL" >/dev/null 2>&1; then
+        local end_time=$(date +%s%3N)
+        local response_time=$((end_time - start_time))
+        
+        log "SUCCESS" "✅ $test_name - Temps de réponse: ${response_time}ms"
+        TEST_RESULTS+=("PASS:$test_name:${response_time}ms")
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Serveur non accessible"
+        TEST_RESULTS+=("FAIL:$test_name:Serveur non accessible")
+        return 1
+    fi
+}
+
+# Test de l'application principale
+test_main_app() {
+    local test_name="Application principale"
+    log "INFO" "Test: $test_name"
+    
+    local start_time=$(date +%s%3N)
+    local response=$(curl -s --max-time 15 "$APP_URL")
+    local end_time=$(date +%s%3N)
+    local response_time=$((end_time - start_time))
+    
+    if [ $? -eq 0 ] && echo "$response" | grep -q "Yobaléma" && echo "$response" | grep -q "<!DOCTYPE html"; then
+        log "SUCCESS" "✅ $test_name - Temps de réponse: ${response_time}ms"
+        TEST_RESULTS+=("PASS:$test_name:${response_time}ms")
+        
+        # Vérifications supplémentaires
+        if echo "$response" | grep -q "manifest.webmanifest"; then
+            log "INFO" "  ✓ Manifest PWA détecté"
+        fi
+        
+        if echo "$response" | grep -q "service-worker\|sw.js"; then
+            log "INFO" "  ✓ Service Worker détecté"
+        fi
+        
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Contenu invalide ou temps de réponse: ${response_time}ms"
+        TEST_RESULTS+=("FAIL:$test_name:Contenu invalide")
+        return 1
+    fi
+}
+
+# Test des pages critiques
+test_critical_pages() {
+    local test_name="Pages critiques"
+    log "INFO" "Test: $test_name"
+    
+    local failed_pages=()
+    local total_response_time=0
+    local page_count=0
+    
+    for url in "${TEST_URLS[@]}"; do
+        local page_name=$(basename "$url")
+        local start_time=$(date +%s%3N)
+        
+        if curl -s --max-time 10 "$url" >/dev/null 2>&1; then
+            local end_time=$(date +%s%3N)
+            local response_time=$((end_time - start_time))
+            total_response_time=$((total_response_time + response_time))
+            page_count=$((page_count + 1))
+            
+            log "INFO" "  ✓ $page_name - ${response_time}ms"
+        else
+            log "WARNING" "  ✗ $page_name - Échec"
+            failed_pages+=("$page_name")
+        fi
+    done
+    
+    if [ ${#failed_pages[@]} -eq 0 ]; then
+        local avg_response_time=$((total_response_time / page_count))
+        log "SUCCESS" "✅ $test_name - Toutes les pages OK (moyenne: ${avg_response_time}ms)"
+        TEST_RESULTS+=("PASS:$test_name:${avg_response_time}ms")
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Pages en échec: ${failed_pages[*]}"
+        TEST_RESULTS+=("FAIL:$test_name:${#failed_pages[@]} pages en échec")
+        return 1
+    fi
+}
+
+# Test des ressources statiques
+test_static_resources() {
+    local test_name="Ressources statiques"
+    log "INFO" "Test: $test_name"
+    
+    local resources=(
+        "$BASE_URL/app/manifest.webmanifest"
+        "$BASE_URL/app/src/sw.js"
+        "$BASE_URL/app/src/main.js"
+        "$BASE_URL/app/src/styles/neumorphic.css"
+        "$BASE_URL/app/public/icons/icon-192.png"
+    )
+    
+    local failed_resources=()
+    local total_size=0
+    
+    for resource in "${resources[@]}"; do
+        local resource_name=$(basename "$resource")
+        
+        local response=$(curl -s -w "%{http_code}:%{size_download}" --max-time 10 "$resource")
+        local http_code=$(echo "$response" | cut -d: -f1)
+        local size=$(echo "$response" | cut -d: -f2)
+        
+        if [ "$http_code" = "200" ] && [ "$size" -gt 0 ]; then
+            log "INFO" "  ✓ $resource_name - ${size} bytes"
+            total_size=$((total_size + size))
+        else
+            log "WARNING" "  ✗ $resource_name - HTTP $http_code"
+            failed_resources+=("$resource_name")
+        fi
+    done
+    
+    if [ ${#failed_resources[@]} -eq 0 ]; then
+        log "SUCCESS" "✅ $test_name - Toutes les ressources OK (total: ${total_size} bytes)"
+        TEST_RESULTS+=("PASS:$test_name:${total_size} bytes")
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Ressources en échec: ${failed_resources[*]}"
+        TEST_RESULTS+=("FAIL:$test_name:${#failed_resources[@]} ressources en échec")
+        return 1
+    fi
+}
+
+# Test de performance
+test_performance() {
+    local test_name="Performance"
+    log "INFO" "Test: $test_name"
+    
+    local start_time=$(date +%s%3N)
+    local response=$(curl -s -w "%{time_total}:%{time_connect}:%{time_starttransfer}" --max-time 15 "$APP_URL")
+    local end_time=$(date +%s%3N)
+    
+    if [ $? -eq 0 ]; then
+        local times=$(echo "$response" | tail -1)
+        local total_time=$(echo "$times" | cut -d: -f1)
+        local connect_time=$(echo "$times" | cut -d: -f2)
+        local transfer_time=$(echo "$times" | cut -d: -f3)
+        
+        # Convertir en millisecondes
+        local total_ms=$(echo "$total_time * 1000" | bc 2>/dev/null | cut -d. -f1)
+        local connect_ms=$(echo "$connect_time * 1000" | bc 2>/dev/null | cut -d. -f1)
+        local transfer_ms=$(echo "$transfer_time * 1000" | bc 2>/dev/null | cut -d. -f1)
+        
+        log "INFO" "  Temps de connexion: ${connect_ms}ms"
+        log "INFO" "  Temps de transfert: ${transfer_ms}ms"
+        log "INFO" "  Temps total: ${total_ms}ms"
+        
+        if [ "$total_ms" -lt $MAX_RESPONSE_TIME ]; then
+            log "SUCCESS" "✅ $test_name - Performance acceptable (${total_ms}ms)"
+            TEST_RESULTS+=("PASS:$test_name:${total_ms}ms")
+            return 0
+        else
+            log "WARNING" "⚠️ $test_name - Performance dégradée (${total_ms}ms > ${MAX_RESPONSE_TIME}ms)"
+            TEST_RESULTS+=("WARN:$test_name:${total_ms}ms")
+            return 1
+        fi
+    else
+        log "ERROR" "❌ $test_name - Impossible de mesurer la performance"
+        TEST_RESULTS+=("FAIL:$test_name:Mesure impossible")
+        return 1
+    fi
+}
+
+# Test PWA
+test_pwa_features() {
+    local test_name="Fonctionnalités PWA"
+    log "INFO" "Test: $test_name"
+    
+    local pwa_score=0
+    local max_score=5
+    
+    # Test du manifest
+    if curl -s --max-time 5 "$BASE_URL/app/manifest.webmanifest" | grep -q '"name"'; then
+        log "INFO" "  ✓ Manifest PWA valide"
+        pwa_score=$((pwa_score + 1))
+    else
+        log "WARNING" "  ✗ Manifest PWA invalide"
+    fi
+    
+    # Test du Service Worker
+    if curl -s --max-time 5 "$BASE_URL/app/src/sw.js" | grep -q "addEventListener"; then
+        log "INFO" "  ✓ Service Worker présent"
+        pwa_score=$((pwa_score + 1))
+    else
+        log "WARNING" "  ✗ Service Worker manquant"
+    fi
+    
+    # Test des icônes
+    if curl -s --max-time 5 "$BASE_URL/app/public/icons/icon-192.png" >/dev/null 2>&1; then
+        log "INFO" "  ✓ Icônes PWA présentes"
+        pwa_score=$((pwa_score + 1))
+    else
+        log "WARNING" "  ✗ Icônes PWA manquantes"
+    fi
+    
+    # Test HTTPS (simulation)
+    log "INFO" "  ✓ HTTPS (simulé pour développement)"
+    pwa_score=$((pwa_score + 1))
+    
+    # Test responsive
+    local main_page=$(curl -s --max-time 5 "$APP_URL")
+    if echo "$main_page" | grep -q "viewport"; then
+        log "INFO" "  ✓ Design responsive"
+        pwa_score=$((pwa_score + 1))
+    else
+        log "WARNING" "  ✗ Design non responsive"
+    fi
+    
+    local pwa_percentage=$((pwa_score * 100 / max_score))
+    
+    if [ $pwa_score -ge 4 ]; then
+        log "SUCCESS" "✅ $test_name - Score PWA: $pwa_score/$max_score (${pwa_percentage}%)"
+        TEST_RESULTS+=("PASS:$test_name:${pwa_percentage}%")
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Score PWA insuffisant: $pwa_score/$max_score (${pwa_percentage}%)"
+        TEST_RESULTS+=("FAIL:$test_name:${pwa_percentage}%")
+        return 1
+    fi
+}
+
+# Test de charge simple
+test_load() {
+    local test_name="Test de charge simple"
+    log "INFO" "Test: $test_name"
+    
+    local concurrent_requests=5
+    local total_requests=20
+    local success_count=0
+    local total_time=0
+    
+    log "INFO" "  Exécution de $total_requests requêtes avec $concurrent_requests connexions simultanées..."
+    
+    for i in $(seq 1 $total_requests); do
+        local start_time=$(date +%s%3N)
+        
+        if curl -s --max-time 10 "$APP_URL" >/dev/null 2>&1; then
+            local end_time=$(date +%s%3N)
+            local request_time=$((end_time - start_time))
+            total_time=$((total_time + request_time))
+            success_count=$((success_count + 1))
+        fi
+        
+        # Petite pause entre les requêtes
+        sleep 0.1
+    done
+    
+    local success_rate=$((success_count * 100 / total_requests))
+    local avg_time=$((total_time / success_count))
+    
+    log "INFO" "  Requêtes réussies: $success_count/$total_requests (${success_rate}%)"
+    log "INFO" "  Temps de réponse moyen: ${avg_time}ms"
+    
+    if [ $success_rate -ge 95 ] && [ $avg_time -lt $MAX_RESPONSE_TIME ]; then
+        log "SUCCESS" "✅ $test_name - Charge acceptable (${success_rate}%, ${avg_time}ms)"
+        TEST_RESULTS+=("PASS:$test_name:${success_rate}%")
+        return 0
+    else
+        log "ERROR" "❌ $test_name - Problème de charge (${success_rate}%, ${avg_time}ms)"
+        TEST_RESULTS+=("FAIL:$test_name:${success_rate}%")
+        return 1
+    fi
+}
+
+# === FONCTIONS D'ANALYSE ===
+
+# Analyser les logs du serveur
+analyze_server_logs() {
+    log "INFO" "Analyse des logs du serveur..."
+    
+    local latest_log=$(ls -t "$LOGS_DIR"/server_*.log 2>/dev/null | head -1)
+    
+    if [ -n "$latest_log" ] && [ -f "$latest_log" ]; then
+        local error_count=$(grep -i "error\|exception\|traceback" "$latest_log" | wc -l)
+        local warning_count=$(grep -i "warning" "$latest_log" | wc -l)
+        
+        log "INFO" "  Erreurs trouvées: $error_count"
+        log "INFO" "  Avertissements trouvés: $warning_count"
+        
+        if [ $error_count -gt 0 ]; then
+            log "WARNING" "  Dernières erreurs:"
+            grep -i "error\|exception\|traceback" "$latest_log" | tail -5 | while read line; do
+                log "WARNING" "    $line"
+            done
+        fi
+        
+        return $error_count
+    else
+        log "WARNING" "Aucun log de serveur trouvé"
+        return 0
+    fi
+}
+
+# Générer un rapport de test
+generate_test_report() {
+    local report_file="$LOGS_DIR/test_report_$(date +%Y%m%d_%H%M%S).txt"
+    
+    log "INFO" "Génération du rapport de test: $report_file"
+    
+    cat > "$report_file" << EOF
+RAPPORT DE TEST YOBALÉMA PWA
+============================
+
+Date: $(date '+%Y-%m-%d %H:%M:%S')
+Itération: $ITERATION_COUNT
+Port testé: $YOBALEMA_PORT
+URL de base: $BASE_URL
+
+RÉSUMÉ:
+-------
+Total des tests: $TOTAL_TESTS
+Tests réussis: $PASSED_TESTS
+Tests échoués: $FAILED_TESTS
+Taux de réussite: $(( PASSED_TESTS * 100 / TOTAL_TESTS ))%
+
+DÉTAILS DES TESTS:
+------------------
+EOF
+
+    for result in "${TEST_RESULTS[@]}"; do
+        local status=$(echo "$result" | cut -d: -f1)
+        local test_name=$(echo "$result" | cut -d: -f2)
+        local details=$(echo "$result" | cut -d: -f3)
+        
+        case $status in
+            "PASS")
+                echo "✅ RÉUSSI: $test_name ($details)" >> "$report_file"
+                ;;
+            "FAIL")
+                echo "❌ ÉCHEC: $test_name ($details)" >> "$report_file"
+                ;;
+            "WARN")
+                echo "⚠️ AVERTISSEMENT: $test_name ($details)" >> "$report_file"
+                ;;
+        esac
+    done
+    
+    echo "" >> "$report_file"
+    echo "RECOMMANDATIONS:" >> "$report_file"
+    echo "----------------" >> "$report_file"
+    
+    if [ $FAILED_TESTS -gt 0 ]; then
+        echo "- Corriger les tests en échec avant la mise en production" >> "$report_file"
+        echo "- Vérifier les logs du serveur pour plus de détails" >> "$report_file"
+    fi
+    
+    if [ $PASSED_TESTS -eq $TOTAL_TESTS ]; then
+        echo "- Tous les tests sont réussis, l'application est prête" >> "$report_file"
+    fi
+    
+    log "SUCCESS" "Rapport généré: $report_file"
+}
+
+# === FONCTION PRINCIPALE DE TEST ===
+
+run_test_suite() {
+    log "INFO" "🧪 Démarrage de la suite de tests Yobaléma PWA"
+    log "INFO" "=============================================="
+    
+    # Réinitialiser les compteurs
+    TEST_RESULTS=()
+    TOTAL_TESTS=0
+    PASSED_TESTS=0
+    FAILED_TESTS=0
+    
+    # Liste des tests à exécuter
+    local tests=(
+        "test_connectivity"
+        "test_main_app"
+        "test_critical_pages"
+        "test_static_resources"
+        "test_performance"
+        "test_pwa_features"
+        "test_load"
+    )
+    
+    TOTAL_TESTS=${#tests[@]}
+    
+    # Exécuter chaque test
+    for test_func in "${tests[@]}"; do
+        if $test_func; then
+            PASSED_TESTS=$((PASSED_TESTS + 1))
+        else
+            FAILED_TESTS=$((FAILED_TESTS + 1))
+        fi
+        echo # Ligne vide pour la lisibilité
+    done
+    
+    # Analyser les logs
+    analyze_server_logs
+    
+    # Afficher le résumé
+    log "INFO" "=============================================="
+    log "INFO" "RÉSUMÉ DES TESTS:"
+    log "INFO" "  Total: $TOTAL_TESTS"
+    log "SUCCESS" "  Réussis: $PASSED_TESTS"
+    log "ERROR" "  Échoués: $FAILED_TESTS"
+    
+    local success_rate=$(( PASSED_TESTS * 100 / TOTAL_TESTS ))
+    log "INFO" "  Taux de réussite: ${success_rate}%"
+    
+    # Générer le rapport
+    generate_test_report
+    
+    # Retourner le statut global
+    if [ $FAILED_TESTS -eq 0 ]; then
+        log "SUCCESS" "🎉 Tous les tests sont réussis!"
+        return 0
+    else
+        log "ERROR" "❌ $FAILED_TESTS test(s) en échec"
+        return 1
+    fi
+}
+
+# === CYCLE D'ITÉRATION ===
+
+run_iteration_cycle() {
+    local max_iterations=${1:-$MAX_ITERATIONS}
+    
+    log "INFO" "🔄 Démarrage du cycle d'itération (max: $max_iterations)"
+    
+    for iteration in $(seq 1 $max_iterations); do
+        ITERATION_COUNT=$iteration
+        
+        log "INFO" ""
+        log "INFO" "🔄 ITÉRATION $iteration/$max_iterations"
+        log "INFO" "================================"
+        
+        # Démarrer le serveur
+        if ! "$SCRIPT_DIR/server_manager.sh" start; then
+            log "ERROR" "Impossible de démarrer le serveur pour l'itération $iteration"
+            continue
+        fi
+        
+        # Attendre un peu que le serveur soit stable
+        sleep 3
+        
+        # Exécuter les tests
+        if run_test_suite; then
+            log "SUCCESS" "✅ Itération $iteration réussie!"
+            break
+        else
+            log "ERROR" "❌ Itération $iteration échouée"
+            
+            # Afficher les logs d'erreur
+            log "INFO" "Analyse des logs pour diagnostic..."
+            "$SCRIPT_DIR/server_manager.sh" logs
+            
+            if [ $iteration -lt $max_iterations ]; then
+                log "INFO" "Préparation de l'itération suivante..."
+                
+                # Arrêter le serveur
+                "$SCRIPT_DIR/server_manager.sh" stop
+                
+                # Nettoyer les fichiers temporaires
+                cleanup_temp
+                
+                # Pause avant la prochaine itération
+                sleep 5
+            fi
+        fi
+    done
+    
+    if [ $ITERATION_COUNT -eq $max_iterations ] && [ $FAILED_TESTS -gt 0 ]; then
+        log "ERROR" "❌ Échec après $max_iterations itérations"
+        return 1
+    fi
+    
+    return 0
+}
+
+# === FONCTION PRINCIPALE ===
+
+main() {
+    local action=${1:-"run"}
+    
+    # Créer un verrou pour éviter les exécutions simultanées
+    if ! create_lock "test_runner"; then
+        exit 1
+    fi
+    
+    # Nettoyer à la sortie
+    trap 'remove_lock "test_runner"; cleanup_temp' EXIT
+    
+    case $action in
+        "run")
+            run_test_suite
+            ;;
+        "cycle")
+            local iterations=${2:-$MAX_ITERATIONS}
+            run_iteration_cycle $iterations
+            ;;
+        "single")
+            local test_name=$2
+            if declare -f "$test_name" > /dev/null; then
+                $test_name
+            else
+                log "ERROR" "Test inconnu: $test_name"
+                exit 1
+            fi
+            ;;
+        "help"|"-h"|"--help")
+            echo "Usage: $0 <action> [paramètres]"
+            echo ""
+            echo "Actions:"
+            echo "  run     - Exécuter la suite de tests une fois"
+            echo "  cycle   - Exécuter le cycle d'itération complet"
+            echo "  single  - Exécuter un test spécifique"
+            echo ""
+            echo "Exemples:"
+            echo "  $0 run"
+            echo "  $0 cycle 3"
+            echo "  $0 single test_connectivity"
+            ;;
+        *)
+            log "ERROR" "Action inconnue: $action"
+            exit 1
+            ;;
+    esac
+}
+
+# Exécution si le script est appelé directement
+if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
+    main "$@"
+fi
