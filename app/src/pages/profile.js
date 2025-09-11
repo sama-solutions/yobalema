@@ -1,3 +1,4 @@
+import { createVehicleGallery } from "../components/vehicle-gallery.js";
 // Page de profil utilisateur avec design neumorphique
 import { themeUtils } from '../services/theme.js';
 
