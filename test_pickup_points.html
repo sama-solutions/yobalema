@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Points de Collecte</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        .btn { background: #FF7A00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .demo-area { margin: 20px 0; min-height: 300px; border: 1px dashed #ccc; padding: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📍 Test Points de Collecte</h1>
+        <div id="results"></div>
+        
+        <div style="margin: 20px 0;">
+            <button class="btn" onclick="testPickupService()">🧪 Tester Service Points</button>
+            <button class="btn" onclick="testPickupSelector()">🎨 Tester Sélecteur</button>
+            <button class="btn" onclick="testGeolocation()">📍 Tester Géolocalisation</button>
+            <button class="btn" onclick="testDakarPoints()">🏙️ Points Dakar</button>
+        </div>
+        
+        <div id="demo-area" class="demo-area">
+            <p style="text-align: center; color: #666;">Zone de démonstration des points de collecte</p>
+        </div>
+    </div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function addResult(message, type = 'success') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = `<strong>[${new Date().toLocaleTimeString()}]</strong> ${message}`;
+            results.appendChild(div);
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        async function testPickupService() {
+            addResult('🔄 Test du service de points de collecte...', 'warning');
+            try {
+                const module = await import('./app/src/services/pickup-points.js');
+                if (module.pickupPointsService) {
+                    addResult('✅ Service de points de collecte chargé');
+                    
+                    // Test récupération points Dakar
+                    const result = await module.pickupPointsService.getPickupPoints('Dakar');
+                    if (result.success && result.data.length > 0) {
+                        addResult(`✅ ${result.data.length} points trouvés pour Dakar`);
+                        addResult(`✅ Premier point: ${result.data[0].name}`);
+                    } else {
+                        addResult('❌ Aucun point trouvé pour Dakar', 'error');
+                    }
+                } else {
+                    addResult('❌ Service de points de collecte manquant', 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur service points: ${err.message}`, 'error');
+            }
+        }
+        
+        async function testPickupSelector() {
+            addResult('🔄 Test du sélecteur de points...', 'warning');
+            try {
+                const module = await import('./app/src/components/pickup-point-selector.js');
+                if (module.createPickupPointSelector) {
+                    addResult('✅ Sélecteur de points chargé');
+                    
+                    // Créer une démo
+                    const demoArea = document.getElementById('demo-area');
+                    const selector = module.createPickupPointSelector({
+                        city: 'Dakar',
+                        maxPoints: 3,
+                        onPointSelected: (points) => {
+                            addResult(`✅ Points sélectionnés: ${points.map(p => p.name).join(', ')}`);
+                        }
+                    });
+                    
+                    demoArea.innerHTML = '';
+                    demoArea.appendChild(selector);
+                    addResult('✅ Sélecteur affiché dans la zone de démo');
+                } else {
+                    addResult('❌ Sélecteur de points manquant', 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur sélecteur: ${err.message}`, 'error');
+            }
+        }
+        
+        async function testGeolocation() {
+            addResult('🔄 Test de géolocalisation...', 'warning');
+            
+            if (!navigator.geolocation) {
+                addResult('❌ Géolocalisation non supportée', 'error');
+                return;
+            }
+            
+            try {
+                const position = await new Promise((resolve, reject) => {
+                    navigator.geolocation.getCurrentPosition(resolve, reject, {
+                        timeout: 5000,
+                        enableHighAccuracy: false
+                    });
+                });
+                
+                addResult(`✅ Position obtenue: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`);
+                
+                // Test calcul de distance
+                const module = await import('./app/src/services/pickup-points.js');
+                const service = module.pickupPointsService;
+                
+                const userCoords = [position.coords.latitude, position.coords.longitude];
+                const dakarCenter = [14.6937, -17.4441]; // Place de l'Indépendance
+                const distance = service.calculateDistance(userCoords, dakarCenter);
+                
+                addResult(`✅ Distance vers Dakar centre: ${service.formatDistance(distance)}`);
+                
+            } catch (err) {
+                addResult(`⚠️ Géolocalisation refusée ou indisponible: ${err.message}`, 'warning');
+            }
+        }
+        
+        async function testDakarPoints() {
+            addResult('🔄 Test des points populaires de Dakar...', 'warning');
+            try {
+                const module = await import('./app/src/services/pickup-points.js');
+                const service = module.pickupPointsService;
+                
+                // Test différents types de tri
+                const popularResult = await service.getPickupPoints('Dakar', { sortBy: 'popularity' });
+                const ratingResult = await service.getPickupPoints('Dakar', { sortBy: 'rating' });
+                
+                if (popularResult.success && ratingResult.success) {
+                    addResult(`✅ Points par popularité: ${popularResult.data[0].name} (${popularResult.data[0].usage} trajets)`);
+                    addResult(`✅ Points par note: ${ratingResult.data[0].name} (${ratingResult.data[0].rating}⭐)`);
+                    
+                    // Test recherche
+                    const searchResult = await service.searchPickupPoints('université', 'Dakar');
+                    if (searchResult.success && searchResult.data.length > 0) {
+                        addResult(`✅ Recherche "université": ${searchResult.data[0].name}`);
+                    }
+                } else {
+                    addResult('❌ Erreur lors du test des points Dakar', 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur test Dakar: ${err.message}`, 'error');
+            }
+        }
+        
+        // Test automatique au chargement
+        setTimeout(() => {
+            addResult('🚀 Démarrage des tests automatiques...');
+            testPickupService();
+        }, 1000);
+    </script>
+</body>
+</html>
