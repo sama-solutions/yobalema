@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Global - Toutes les Fonctionnalités</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .feature-card { padding: 20px; border-radius: 10px; border: 2px solid #ddd; }
+        .feature-success { border-color: #10B981; background: #F0FDF4; }
+        .feature-error { border-color: #EF4444; background: #FEF2F2; }
+        .feature-warning { border-color: #F59E0B; background: #FFFBEB; }
+        .btn { background: #FF7A00; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; margin: 5px; font-weight: 600; }
+        .btn:hover { background: #e66a00; }
+        .status { padding: 8px 12px; margin: 5px 0; border-radius: 5px; font-size: 14px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: #333; margin-bottom: 30px;">🎯 Test Global - Yobaléma</h1>
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button class="btn" onclick="runAllTests()">🚀 Lancer Tous les Tests</button>
+            <button class="btn" onclick="clearResults()">🧹 Effacer</button>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card" id="vehicle-card">
+                <h3>🚗 Galerie de Véhicule</h3>
+                <div id="vehicle-results"></div>
+                <button class="btn" onclick="testVehicleGallery()">Tester</button>
+            </div>
+            
+            <div class="feature-card" id="payment-card">
+                <h3>💳 Système de Paiement</h3>
+                <div id="payment-results"></div>
+                <button class="btn" onclick="testPaymentSystem()">Tester</button>
+            </div>
+            
+            <div class="feature-card" id="pickup-card">
+                <h3>📍 Points de Collecte</h3>
+                <div id="pickup-results"></div>
+                <button class="btn" onclick="testPickupPoints()">Tester</button>
+            </div>
+            
+            <div class="feature-card" id="trip-card">
+                <h3>🛣️ Gestion des Trajets</h3>
+                <div id="trip-results"></div>
+                <button class="btn" onclick="testTripManagement()">Tester</button>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <h3>📊 Résumé Global</h3>
+            <div id="global-summary">Cliquez sur "Lancer Tous les Tests" pour commencer</div>
+        </div>
+    </div>
+    
+    <script>
+        function addResult(containerId, message, success = true) {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `status ${success ? 'success' : 'error'}`;
+            div.textContent = message;
+            container.appendChild(div);
+            
+            // Update card style
+            const card = container.closest('.feature-card');
+            card.className = `feature-card ${success ? 'feature-success' : 'feature-error'}`;
+        }
+        
+        async function testVehicleGallery() {
+            const container = document.getElementById('vehicle-results');
+            container.innerHTML = '';
+            
+            try {
+                const module = await import('./app/src/components/vehicle-gallery.js');
+                if (module.createVehicleGallery) {
+                    addResult('vehicle-results', '✅ Composant chargé');
+                    addResult('vehicle-results', '✅ Fonction disponible');
+                } else {
+                    addResult('vehicle-results', '❌ Fonction manquante', false);
+                }
+            } catch (err) {
+                addResult('vehicle-results', `❌ ${err.message}`, false);
+            }
+        }
+        
+        async function testPaymentSystem() {
+            const container = document.getElementById('payment-results');
+            container.innerHTML = '';
+            
+            try {
+                const serviceModule = await import('./app/src/services/payment.js');
+                const interfaceModule = await import('./app/src/components/payment-interface.js');
+                
+                if (serviceModule.paymentService && interfaceModule.createPaymentInterface) {
+                    addResult('payment-results', '✅ Service chargé');
+                    addResult('payment-results', '✅ Interface chargée');
+                    addResult('payment-results', `✅ ${Object.keys(serviceModule.PAYMENT_METHODS).length} méthodes`);
+                } else {
+                    addResult('payment-results', '❌ Composants manquants', false);
+                }
+            } catch (err) {
+                addResult('payment-results', `❌ ${err.message}`, false);
+            }
+        }
+        
+        async function testPickupPoints() {
+            const container = document.getElementById('pickup-results');
+            container.innerHTML = '';
+            
+            try {
+                const serviceModule = await import('./app/src/services/pickup-points.js');
+                const selectorModule = await import('./app/src/components/pickup-point-selector.js');
+                
+                if (serviceModule.pickupPointsService && selectorModule.createPickupPointSelector) {
+                    addResult('pickup-results', '✅ Service chargé');
+                    addResult('pickup-results', '✅ Sélecteur chargé');
+                    
+                    // Test rapide
+                    const result = await serviceModule.pickupPointsService.getPickupPoints('Dakar');
+                    if (result.success) {
+                        addResult('pickup-results', `✅ ${result.data.length} points Dakar`);
+                    }
+                } else {
+                    addResult('pickup-results', '❌ Composants manquants', false);
+                }
+            } catch (err) {
+                addResult('pickup-results', `❌ ${err.message}`, false);
+            }
+        }
+        
+        async function testTripManagement() {
+            const container = document.getElementById('trip-results');
+            container.innerHTML = '';
+            
+            try {
+                const module = await import('./app/src/services/trip-management.js');
+                
+                if (module.tripManagementService && module.TRIP_STATES) {
+                    addResult('trip-results', '✅ Service chargé');
+                    addResult('trip-results', `✅ ${Object.keys(module.TRIP_STATES).length} états`);
+                    
+                    const service = module.tripManagementService;
+                    if (service.createBooking && service.confirmTripStart && service.confirmTripEnd) {
+                        addResult('trip-results', '✅ Toutes fonctions OK');
+                    }
+                } else {
+                    addResult('trip-results', '❌ Service incomplet', false);
+                }
+            } catch (err) {
+                addResult('trip-results', `❌ ${err.message}`, false);
+            }
+        }
+        
+        async function runAllTests() {
+            document.getElementById('global-summary').innerHTML = '🔄 Tests en cours...';
+            
+            await testVehicleGallery();
+            await testPaymentSystem();
+            await testPickupPoints();
+            await testTripManagement();
+            
+            // Résumé
+            const cards = document.querySelectorAll('.feature-card');
+            const successCount = document.querySelectorAll('.feature-success').length;
+            const totalCount = cards.length;
+            
+            const summary = document.getElementById('global-summary');
+            if (successCount === totalCount) {
+                summary.innerHTML = `
+                    <div style="color: #10B981; font-size: 18px; font-weight: bold;">
+                        🎉 TOUS LES TESTS RÉUSSIS ! (${successCount}/${totalCount})
+                    </div>
+                    <p>Toutes les nouvelles fonctionnalités sont opérationnelles !</p>
+                `;
+            } else {
+                summary.innerHTML = `
+                    <div style="color: #F59E0B; font-size: 18px; font-weight: bold;">
+                        ⚠️ Tests partiels (${successCount}/${totalCount})
+                    </div>
+                    <p>Certaines fonctionnalités nécessitent une vérification.</p>
+                `;
+            }
+        }
+        
+        function clearResults() {
+            document.querySelectorAll('[id$="-results"]').forEach(container => {
+                container.innerHTML = '';
+            });
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.className = 'feature-card';
+            });
+            document.getElementById('global-summary').innerHTML = 'Cliquez sur "Lancer Tous les Tests" pour commencer';
+        }
+        
+        // Test automatique au chargement
+        setTimeout(runAllTests, 2000);
+    </script>
+</body>
+</html>

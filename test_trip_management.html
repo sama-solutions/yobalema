@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Gestion des Trajets</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+        .info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .btn { background: #FF7A00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .demo-area { margin: 20px 0; min-height: 200px; border: 1px dashed #ccc; padding: 20px; border-radius: 5px; }
+        .trip-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .trip-step { padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #ddd; }
+        .step-active { border-color: #FF7A00; background: #fff7f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛣️ Test Gestion des Trajets</h1>
+        <div id="results"></div>
+        
+        <div style="margin: 20px 0;">
+            <button class="btn" onclick="testTripService()">🧪 Tester Service Trajets</button>
+            <button class="btn" onclick="testBookingFlow()">📋 Tester Réservation</button>
+            <button class="btn" onclick="testConfirmations()">✅ Tester Confirmations</button>
+            <button class="btn" onclick="testPaymentFlow()">💳 Tester Flow Paiement</button>
+            <button class="btn" onclick="simulateFullTrip()">🚗 Simuler Trajet Complet</button>
+        </div>
+        
+        <div class="trip-flow">
+            <div class="trip-step" id="step-booking">
+                <h4>📋 Réservation</h4>
+                <p>Création de la réservation</p>
+            </div>
+            <div class="trip-step" id="step-confirm">
+                <h4>✅ Confirmation</h4>
+                <p>Confirmation chauffeur</p>
+            </div>
+            <div class="trip-step" id="step-start">
+                <h4>🚀 Début</h4>
+                <p>Début du trajet</p>
+            </div>
+            <div class="trip-step" id="step-end">
+                <h4>🏁 Fin</h4>
+                <p>Fin du trajet</p>
+            </div>
+            <div class="trip-step" id="step-payment">
+                <h4>💳 Paiement</h4>
+                <p>Paiement final</p>
+            </div>
+        </div>
+        
+        <div id="demo-area" class="demo-area">
+            <p style="text-align: center; color: #666;">Zone de démonstration du flow de trajet</p>
+        </div>
+    </div>
+    
+    <script>
+        const results = document.getElementById('results');
+        let currentBooking = null;
+        
+        function addResult(message, type = 'success') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = `<strong>[${new Date().toLocaleTimeString()}]</strong> ${message}`;
+            results.appendChild(div);
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function highlightStep(stepId) {
+            // Reset all steps
+            document.querySelectorAll('.trip-step').forEach(step => {
+                step.classList.remove('step-active');
+            });
+            // Highlight current step
+            const step = document.getElementById(stepId);
+            if (step) step.classList.add('step-active');
+        }
+        
+        async function testTripService() {
+            addResult('🔄 Test du service de gestion des trajets...', 'warning');
+            try {
+                const module = await import('./app/src/services/trip-management.js');
+                if (module.tripManagementService && module.TRIP_STATES) {
+                    addResult('✅ Service de gestion des trajets chargé');
+                    addResult(`✅ États disponibles: ${Object.keys(module.TRIP_STATES).join(', ')}`);
+                    
+                    // Test des fonctions principales
+                    const service = module.tripManagementService;
+                    if (service.createBooking && service.confirmTripStart && service.confirmTripEnd) {
+                        addResult('✅ Toutes les fonctions principales disponibles');
+                    } else {
+                        addResult('❌ Certaines fonctions manquantes', 'error');
+                    }
+                } else {
+                    addResult('❌ Service de gestion des trajets incomplet', 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur service trajets: ${err.message}`, 'error');
+            }
+        }
+        
+        async function testBookingFlow() {
+            addResult('🔄 Test du flow de réservation...', 'warning');
+            highlightStep('step-booking');
+            
+            try {
+                const module = await import('./app/src/services/trip-management.js');
+                const service = module.tripManagementService;
+                
+                // Données de test
+                const tripData = {
+                    id: 'TRIP_TEST_001',
+                    from: 'Dakar',
+                    to: 'Thiès',
+                    price: 2500,
+                    driverId: 'DRIVER_001'
+                };
+                
+                const passengerInfo = {
+                    id: 'PASSENGER_001',
+                    name: 'Amadou Diallo',
+                    phone: '+221771234567',
+                    passengers: 1
+                };
+                
+                const pickupPoints = [
+                    { id: 'dakar_1', name: 'Place de l\'Indépendance' }
+                ];
+                
+                const result = await service.createBooking(tripData, passengerInfo, pickupPoints);
+                
+                if (result.success) {
+                    currentBooking = result.data;
+                    addResult(`✅ Réservation créée: ${currentBooking.id}`);
+                    addResult(`✅ Statut: ${currentBooking.status}`);
+                    addResult(`✅ Prix total: ${currentBooking.totalPrice} F CFA`);
+                    
+                    // Afficher les détails dans la zone de démo
+                    const demoArea = document.getElementById('demo-area');
+                    demoArea.innerHTML = `
+                        <h3>📋 Réservation Active</h3>
+                        <p><strong>ID:</strong> ${currentBooking.id}</p>
+                        <p><strong>Trajet:</strong> ${tripData.from} → ${tripData.to}</p>
+                        <p><strong>Passager:</strong> ${passengerInfo.name}</p>
+                        <p><strong>Statut:</strong> ${currentBooking.status}</p>
+                        <p><strong>Prix:</strong> ${currentBooking.totalPrice} F CFA</p>
+                    `;
+                } else {
+                    addResult(`❌ Erreur réservation: ${result.error}`, 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur test réservation: ${err.message}`, 'error');
+            }
+        }
+        
+        async function testConfirmations() {
+            if (!currentBooking) {
+                addResult('⚠️ Créez d\'abord une réservation', 'warning');
+                return;
+            }
+            
+            addResult('🔄 Test des confirmations...', 'warning');
+            highlightStep('step-confirm');
+            
+            try {
+                const module = await import('./app/src/services/trip-management.js');
+                const service = module.tripManagementService;
+                
+                // Confirmer le début du trajet
+                const startResult = await service.confirmTripStart(
+                    currentBooking.id, 
+                    'DRIVER_001',
+                    {
+                        location: [14.6937, -17.4441],
+                        estimatedArrival: '45 minutes'
+                    }
+                );
+                
+                if (startResult.success) {
+                    currentBooking = startResult.data;
+                    addResult('✅ Début de trajet confirmé');
+                    addResult(`✅ Nouveau statut: ${currentBooking.status}`);
+                    highlightStep('step-start');
+                    
+                    // Simuler la fin du trajet après 2 secondes
+                    setTimeout(async () => {
+                        const endResult = await service.confirmTripEnd(
+                            currentBooking.id,
+                            'DRIVER_001',
+                            {
+                                location: [14.7911, -16.9260],
+                                distance: 70,
+                                duration: 45
+                            }
+                        );
+                        
+                        if (endResult.success) {
+                            currentBooking = endResult.data;
+                            addResult('✅ Fin de trajet confirmée');
+                            addResult(`✅ Prix final: ${currentBooking.finalPrice} F CFA`);
+                            highlightStep('step-end');
+                        }
+                    }, 2000);
+                } else {
+                    addResult(`❌ Erreur confirmation: ${startResult.error}`, 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur test confirmations: ${err.message}`, 'error');
+            }
+        }
+        
+        async function testPaymentFlow() {
+            if (!currentBooking || currentBooking.status !== 'completed') {
+                addResult('⚠️ Terminez d\'abord un trajet', 'warning');
+                return;
+            }
+            
+            addResult('🔄 Test du flow de paiement...', 'warning');
+            highlightStep('step-payment');
+            
+            try {
+                const module = await import('./app/src/services/trip-management.js');
+                const service = module.tripManagementService;
+                
+                const paymentResult = await service.processPayment(currentBooking.id, {
+                    method: 'wave',
+                    phoneNumber: '+221771234567'
+                });
+                
+                if (paymentResult.success) {
+                    addResult('✅ Paiement traité avec succès');
+                    addResult(`✅ Référence: ${paymentResult.paymentReference}`);
+                    addResult('✅ Flow complet terminé !');
+                } else {
+                    addResult(`❌ Erreur paiement: ${paymentResult.error}`, 'error');
+                }
+            } catch (err) {
+                addResult(`❌ Erreur test paiement: ${err.message}`, 'error');
+            }
+        }
+        
+        async function simulateFullTrip() {
+            addResult('🔄 Simulation d\'un trajet complet...', 'info');
+            
+            // Reset
+            currentBooking = null;
+            document.querySelectorAll('.trip-step').forEach(step => {
+                step.classList.remove('step-active');
+            });
+            
+            // Séquence complète
+            await testBookingFlow();
+            
+            setTimeout(async () => {
+                await testConfirmations();
+                
+                setTimeout(async () => {
+                    await testPaymentFlow();
+                }, 3000);
+            }, 2000);
+        }
+        
+        // Test automatique au chargement
+        setTimeout(() => {
+            addResult('🚀 Démarrage des tests automatiques...');
+            testTripService();
+        }, 1000);
+    </script>
+</body>
+</html>
